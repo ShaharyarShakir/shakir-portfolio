@@ -2,7 +2,7 @@
 	import type { Component } from 'svelte';
 	import { onMount } from 'svelte';
 	import Chip from './Chip.svelte';
-	import { INTRO_MS } from './intro';
+	import { introLeft } from './intro';
 
 	/** `cover` drops the card border and the long caption, and stamps it when running. */
 	let { cover = false }: { cover?: boolean } = $props();
@@ -29,7 +29,7 @@
 		// Load behind the loading screen, but start drawing only once it has gone.
 		const timer = setTimeout(
 			() => (ready = true),
-			motion.matches ? 0 : Math.max(0, INTRO_MS - performance.now()),
+			motion.matches ? 0 : introLeft(),
 		);
 
 		let observer: IntersectionObserver | undefined;

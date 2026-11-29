@@ -1,14 +1,14 @@
 <script module lang="ts">
-	// Only the first page load has the loading screen to wait for.
+	// Coming back to the home page inside the site never waits for the loading screen.
 	let seen = false;
 </script>
 
 <script lang="ts">
 	import { browser } from '$app/environment';
 	import { onMount } from 'svelte';
-	import { INTRO_MS } from './intro';
 
-	const wait = browser && seen ? 0 : INTRO_MS;
+	// Otherwise --intro comes from app.css.
+	const again = seen;
 	onMount(() => void (seen = true));
 
 	let { name, initials }: { name: string; initials: string } = $props();
@@ -16,7 +16,7 @@
 </script>
 
 <!-- Pencil outline, then ink, then the underline, then the stamp. CSS only. -->
-<div class="name" style="--intro:{wait}ms">
+<div class="name" style:--intro={browser && again ? '0ms' : null}>
 	<h1 aria-label={name}>
 		{#each words as word, i}
 			<span class="word" style="--i:{i}" aria-hidden="true">

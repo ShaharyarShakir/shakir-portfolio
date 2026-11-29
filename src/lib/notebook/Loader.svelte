@@ -2,7 +2,7 @@
 	import { about } from '$lib/data/about';
 </script>
 
-<!-- CSS only, so it always leaves, with or without JavaScript. The page is already behind it. -->
+<!-- First visit only. CSS only, so it always leaves, with or without JavaScript. The page is already behind it. -->
 <div class="loader" aria-hidden="true">
 	<svg viewBox="0 0 120 120">
 		<circle cx="60" cy="60" r="46" pathLength="1" />
@@ -62,6 +62,9 @@
 	}
 	.mono {
 		color: var(--graphite);
+	}
+	:global(html.returning) .loader {
+		display: none;
 	}
 	@keyframes draw {
 		from {

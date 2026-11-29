@@ -18,6 +18,11 @@
 				if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
 					document.documentElement.classList.add('dark');
 			} catch (e) {}
+			// The loading screen is for the first visit only (see Loader.svelte).
+			try {
+				if (localStorage.getItem('visited')) document.documentElement.classList.add('returning');
+				else localStorage.setItem('visited', '1');
+			} catch (e) {}
 		</script>
 		%sveltekit.head%
 	</head>
