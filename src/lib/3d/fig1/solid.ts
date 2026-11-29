@@ -3,6 +3,7 @@ import { Color, ShaderMaterial } from 'three';
 /**
  * Flat paper shading with pencil hatching on the side faces. `uSweep` is the
  * "compile" wipe: nothing is drawn (or written to depth) to the right of it.
+ * With `uComic` the shading is printed as halftone dots instead, `uTint` on one side.
  */
 export function solidMaterial() {
 	return new ShaderMaterial({
@@ -11,6 +12,9 @@ export function solidMaterial() {
 			uShade: { value: new Color() },
 			uSweep: { value: -1000 },
 			uHatch: { value: 6 },
+			uComic: { value: 0 },
+			uCell: { value: 7 },
+			uTint: { value: new Color() },
 		},
 		polygonOffset: true,
 		polygonOffsetFactor: 2,
@@ -30,6 +34,9 @@ export function solidMaterial() {
 			uniform vec3 uShade;
 			uniform float uSweep;
 			uniform float uHatch;
+			uniform float uComic;
+			uniform float uCell;
+			uniform vec3 uTint;
 			varying vec3 vNormalW;
 			varying float vAcross;
 			void main() {
@@ -38,7 +45,17 @@ export function solidMaterial() {
 				float facing = step(0.5, abs(vNormalW.x));
 				float hatch = step(mod(gl_FragCoord.x + gl_FragCoord.y, uHatch), uHatch * 0.18);
 				float amount = side * (0.08 + 0.1 * facing + 0.28 * hatch);
-				gl_FragColor = vec4(mix(uColor, uShade, amount), 1.0);
+				vec3 colour = mix(uColor, uShade, amount);
+				if (uComic > 0.5) {
+					// Dots on a grid turned 45 degrees; their size carries the tone.
+					vec2 grid = mat2(0.7071, -0.7071, 0.7071, 0.7071) * gl_FragCoord.xy / uCell;
+					float tone = mix(clamp(0.1 - vAcross * 0.0012, 0.02, 0.2), 0.28 + 0.3 * facing, side);
+					float radius = sqrt(tone / 3.1416);
+					float ink = 1.0 - smoothstep(radius - 0.7 / uCell, radius + 0.7 / uCell, length(fract(grid) - 0.5));
+					vec3 flatColour = mix(uColor, uTint, side * facing * 0.85);
+					colour = mix(flatColour, uShade, ink * 0.9);
+				}
+				gl_FragColor = vec4(colour, 1.0);
 				#include <colorspace_fragment>
 			}
 		`,

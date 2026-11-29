@@ -16,6 +16,8 @@
 	let phase = $state('');
 	let part = $state<string | null>(null);
 	let run = $state(0);
+	// On trial: the comic print style, with the pencil one a click away.
+	let comic = $state(true);
 	let pointer = $state({ x: 0, y: 0 });
 	let label = $state({ x: 0, y: 0 });
 
@@ -70,7 +72,7 @@
 	}
 </script>
 
-<figure id={cover ? undefined : 'fig-1'} class:cover>
+<figure id={cover ? undefined : 'fig-1'} class:cover class:comic>
 	<div
 		class="plate"
 		bind:this={frame}
@@ -80,7 +82,7 @@
 		aria-label="Fig. 1: a CPU chip on a circuit board, with data flowing in and out along its traces."
 	>
 		{#if Stage}
-			<Stage visible={visible && ready} {still} {pointer} {run} onphase={(p: string) => (phase = p)} onpart={(p: string | null) => (part = p)} />
+			<Stage visible={visible && ready} {still} {pointer} {run} {comic} onphase={(p: string) => (phase = p)} onpart={(p: string | null) => (part = p)} />
 		{:else}
 			<div class="fallback"><Chip /></div>
 		{/if}
@@ -99,6 +101,7 @@
 		{#if Stage}
 			{#if !cover}<span class="mono phase" aria-hidden="true">{phase}</span>{/if}
 			{#if !still}<button class="btn" onclick={() => run++}>sketch again</button>{/if}
+			<button class="btn" aria-pressed={comic} onclick={() => (comic = !comic)}>comic style</button>
 		{/if}
 	</figcaption>
 </figure>
@@ -154,6 +157,28 @@
 	}
 	figcaption > div {
 		margin-right: auto;
+	}
+	/* Printed dots behind the figure, fading out towards the edges. */
+	.comic .plate::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: radial-gradient(var(--accent) 1.4px, transparent 2px) 0 0 / 11px 11px;
+		mask-image: radial-gradient(closest-side at 72% 30%, #000, transparent);
+		opacity: 0.45;
+	}
+	/* Labels become caption boxes. */
+	.comic .note {
+		font-family: var(--mono);
+		font-size: 12px;
+		font-weight: 500;
+		text-transform: uppercase;
+		color: var(--sticky-ink);
+		background: var(--sticky);
+		border: 2px solid var(--ink);
+		box-shadow: 3px 3px 0 var(--ink);
+		padding: 4px 10px;
 	}
 	.phase {
 		color: var(--graphite);
