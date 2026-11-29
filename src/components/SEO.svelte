@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { SITE_URL } from '$lib/data/contact';
+
   type Props = {
     title?: string;
     description?: string;
@@ -14,7 +16,7 @@
     description = 'Shaharyar Shakir is a Full-Stack Web Developer, DevOps Engineer, MLOps Specialist & React Native Mobile Developer based in Pakistan. Delivering scalable web apps, cloud pipelines, AI integrations, and mobile software.',
     keywords = 'Shaharyar Shakir, Web Developer Pakistan, DevOps Engineer Pakistan, MLOps Specialist, React Native Mobile Developer, Full Stack Web Development, Cloud Infrastructure, Docker, Kubernetes, SvelteKit, TypeScript, Python, Software Engineer Portfolio',
     ogImage = '/images/avatar.jpg',
-    canonicalUrl = 'https://shaharyarshakir.dev',
+    canonicalUrl = SITE_URL,
     type = 'website',
     jsonLd
   }: Props = $props();

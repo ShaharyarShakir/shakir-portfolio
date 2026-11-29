@@ -1,5 +1,6 @@
 import { goto } from '$app/navigation';
 import { about } from '$lib/data/about';
+import { contact } from '$lib/data/contact';
 import { buildLog } from '$lib/data/buildlog';
 import { stack } from '$lib/data/stack';
 import { entries, sections } from './content';
@@ -71,7 +72,7 @@ export function run(input: string): string {
 		case 'log':
 			return buildLog.map((b) => `${b.date}  ${b.title}`).join('\n');
 		case 'contact':
-			return `email     ${about.email}\ngithub    ${about.github}\nlinkedin  ${about.linkedin}`;
+			return `email     ${contact.email}\ngithub    ${contact.github}\nlinkedin  ${contact.linkedin}`;
 		case 'goto': {
 			const section = sections.find((s) => s.id === arg);
 			if (!section) return `sections: ${sections.map((s) => s.id).join(', ')}`;

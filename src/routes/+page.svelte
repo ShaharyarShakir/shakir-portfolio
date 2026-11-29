@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { about } from '$lib/data/about';
+	import { contact, SITE_URL } from '$lib/data/contact';
 	import About from '$lib/notebook/About.svelte';
 	import BuildLog from '$lib/notebook/BuildLog.svelte';
 	import CommitCity from '$lib/notebook/CommitCity.svelte';
@@ -22,11 +23,11 @@
 		'@type': 'Person',
 		name: about.name,
 		jobTitle: 'CS student and engineer',
-		sameAs: [about.github, about.linkedin],
+		sameAs: [contact.github, contact.linkedin],
 	};
 </script>
 
-<SEO ogImage="https://shaharyarshakir.dev/images/avatar-paper.jpg" {jsonLd} />
+<SEO ogImage="{SITE_URL}/images/avatar-paper.jpg" canonicalUrl={SITE_URL} {jsonLd} />
 
 <Cover />
 <About />

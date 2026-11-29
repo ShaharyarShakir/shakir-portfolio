@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { SITE_URL } from '$lib/data/contact';
 	import { layerLabel } from '$lib/notebook/content';
 	import Sketch from '$lib/notebook/Sketch.svelte';
 	import SEO from '../../../components/SEO.svelte';
@@ -7,7 +8,7 @@
 	const p = $derived(data.project);
 </script>
 
-<SEO title={p.title} description={p.description} canonicalUrl="https://shaharyarshakir.dev/projects/{p.slug}" />
+<SEO title={p.title} description={p.description} canonicalUrl="{SITE_URL}/projects/{p.slug}" />
 
 <article class="wrap section">
 	<a class="mono" href="/projects">← all projects</a>

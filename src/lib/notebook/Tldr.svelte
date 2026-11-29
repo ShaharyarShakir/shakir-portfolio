@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { about } from '$lib/data/about';
+	import { contact } from '$lib/data/contact';
 	import { credentials } from '$lib/data/credentials';
 	import { stack } from '$lib/data/stack';
 	import { entries } from './content';
@@ -37,13 +38,13 @@
 		<dd>BS Computer Science · graduating {about.graduationYear} · {#if about.university}{about.university}{:else}<span class="pending">university to be added</span>{/if}</dd>
 		<dt>LINKS</dt>
 		<dd>
-			<div><a href="mailto:{about.email}">{about.email}</a></div>
-			<div><a href={about.github}>{about.github.replace('https://', '')}</a></div>
-			<div><a href={about.linkedin}>{about.linkedin.replace('https://', '')}</a></div>
+			<div><a href="mailto:{contact.email}">{contact.email}</a></div>
+			<div><a href={contact.github}>{contact.github.replace('https://', '')}</a></div>
+			<div><a href={contact.linkedin}>{contact.linkedin.replace('https://', '')}</a></div>
 		</dd>
 	</dl>
 	<div class="actions no-print">
-		<button class="btn primary" onclick={() => copy(about.email, 'email copied')}>copy email</button>
+		<button class="btn primary" onclick={() => copy(contact.email, 'email copied')}>copy email</button>
 		{#if about.resume}
 			<a class="btn" href={about.resume} download>resume.pdf ↓</a>
 		{:else}

@@ -7,6 +7,7 @@ reference before building a section. Placeholder data in the references is fake.
 `.gemini/Agents.md` describes an earlier "Day ↔ Night" idea. The brief replaces it.
 
 ## Content
+- Contact details and the site URL live only in `src/lib/data/contact.ts`. Import them; never retype a value.
 - Real content only, from `src/lib/data/`. Never invent achievements, numbers, dates or experience; ask.
 - Rewriting existing text in the notebook voice needs approval first.
 - For now every section is shown, with missing content marked "to be added" (Shaharyar, 2026-11-29).

@@ -1,12 +1,13 @@
 import type { ProfileData } from '$lib/types';
+import { contact } from './contact';
 
 export const profileData: ProfileData = {
   name: "Shaharyar Shakir",
   role: "CS Student & Hands-on Builder",
   location: "Pakistan 🇵🇰",
   lead: "I'm Shaharyar — a CS student and hands-on builder based in Pakistan. I work across DevOps, MLOps, Full-Stack Web, and React Native. I care about shipping real things, not collecting certificates.",
-  github: "https://github.com/ShaharyarShakir",
-  linkedin: "https://linkedin.com/in/shaharyar-shakir-3674a027b",
+  github: contact.github,
+  linkedin: contact.linkedin,
   timeline: [
     {
       year: '2026 — now',

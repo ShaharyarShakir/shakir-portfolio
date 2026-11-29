@@ -8,15 +8,11 @@ export interface AboutData {
   bio: string;
   location: string;
   photo: string;
-  email: string;
-  github: string;
-  linkedin: string;
   availability: string;
   graduationYear: number;
   /** null = not in the old site; waiting for Shaharyar. */
   university: string | null;
   codingSince: string | null;
-  domain: string | null;
   resume: string | null;
 }
 

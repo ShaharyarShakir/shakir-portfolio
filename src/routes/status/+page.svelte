@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { SITE_URL } from '$lib/data/contact';
 	/* global __BUILD_TIME__, __COMMIT__ */
 	import SEO from '../../components/SEO.svelte';
 
@@ -11,7 +12,7 @@
 	];
 </script>
 
-<SEO title="Status" description="Build status of this notebook." canonicalUrl="https://shaharyarshakir.dev/status" />
+<SEO title="Status" description="Build status of this notebook." canonicalUrl="{SITE_URL}/status" />
 
 <section class="wrap section">
 	<span class="mono">THE NOTEBOOK · STATUS</span>

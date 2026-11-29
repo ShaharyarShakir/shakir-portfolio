@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { SITE_URL } from '$lib/data/contact';
 	import NoteList from '$lib/notebook/NoteList.svelte';
 	import { getAllPosts } from '$lib/utils/blog';
 	import SEO from '../../components/SEO.svelte';
@@ -10,7 +11,7 @@
 	const shown = $derived(posts.filter((p) => topic === 'all' || topicOf(p.slug) === topic));
 </script>
 
-<SEO title="Field notes" description="Technical notes by Shaharyar Shakir." canonicalUrl="https://shaharyarshakir.dev/notes" />
+<SEO title="Field notes" description="Technical notes by Shaharyar Shakir." canonicalUrl="{SITE_URL}/notes" />
 
 <section class="wrap section">
 	<span class="mono">THE NOTEBOOK · WRITING</span>

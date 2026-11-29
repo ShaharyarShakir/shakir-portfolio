@@ -9,14 +9,10 @@ export const about: AboutData = {
   bio: profileData.lead,
   location: 'Pakistan',
   photo: '/images/avatar-cutout.png',
-  email: 'shakirshaharyar125@gmail.com',
-  github: profileData.github,
-  linkedin: profileData.linkedin,
   availability: 'Remote roles & Internships',
   graduationYear: 2028,
   university: null,
   codingSince: null,
-  domain: null,
   resume: null,
 };
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { SITE_URL } from '$lib/data/contact';
 	import { formatDate } from '$lib/notebook/content';
 	import SEO from '../../../components/SEO.svelte';
 
@@ -20,7 +21,7 @@
 	title={post.title}
 	description={post.description}
 	type="article"
-	canonicalUrl="https://shaharyarshakir.dev/notes/{post.slug}"
+	canonicalUrl="{SITE_URL}/notes/{post.slug}"
 	jsonLd={{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, datePublished: post.date, author: { '@type': 'Person', name: 'Shaharyar Shakir' } }}
 />
 
