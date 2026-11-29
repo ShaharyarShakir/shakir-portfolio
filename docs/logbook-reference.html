@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logbook reference — experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f0e8;--ink:#1c1b19;--gr:#5b5850;--grid:#dcd6c7;--acc:#d9481f;--card:#ebe6da}
+:root.dk{--paper:#17160f;--ink:#ece6d6;--gr:#9b968a;--grid:#2a2820;--acc:#ff6a3d;--card:#201e16}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;transition:background .5s,color .5s}
+.grid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.margin{position:fixed;left:clamp(20px,5vw,72px);top:0;bottom:0;border-left:1px solid var(--acc);opacity:.35;pointer-events:none}
+.hand{font-family:'Reenie Beanie',cursive;color:var(--acc);line-height:1}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gr)}
+button{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--gr);border-radius:4px;padding:8px 14px;cursor:pointer}
+main{position:relative;max-width:900px;margin:0 auto;padding:48px clamp(36px,7vw,110px) 80px}
+.head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:40px}
+h2{font-family:'Fraunces',serif;font-size:clamp(40px,5vw,68px);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin-top:8px}
+
+/* Entry */
+.e{position:relative;padding:0 0 48px 44px;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;cursor:pointer}
+.e.on{opacity:1;transform:none}
+.ln{position:absolute;left:7px;top:20px;width:1.5px;height:0;background:var(--ink);transition:height 1s ease}
+.e.on .ln{height:calc(100% - 8px)}
+.e:last-child .ln{display:none}
+.dot{position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);transform:scale(0);transition:transform .3s .2s}
+.e.on .dot{transform:scale(1)}
+.e.cur .dot{background:var(--acc);border-color:var(--acc);animation:pulse 2s infinite 1.5s}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 25%,transparent)}}
+.stp{position:absolute;right:0;top:0;border:2px solid var(--acc);color:var(--acc);font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;padding:4px 10px;transform:rotate(-7deg) scale(1.8);opacity:0;transition:opacity .2s,transform .25s}
+.stp.on{opacity:1;transform:rotate(-7deg) scale(1)}
+.ttl{font-family:'Fraunces',serif;font-size:clamp(26px,3vw,38px);font-weight:500;line-height:1.15;margin-top:6px;min-height:1.15em;padding-right:140px}
+.co{font-size:17px;color:var(--gr);margin-top:2px}
+.note{font-size:26px;margin-top:6px;transform:rotate(-2deg);display:inline-block}
+.dt{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.e.open .dt{max-height:320px}
+.dt ul{list-style:none;font-size:16px;line-height:1.8;padding-top:12px}
+.dt li::before{content:'— ';color:var(--acc)}
+.tag{display:inline-block;border:1px solid var(--grid);border-radius:4px;padding:2px 9px;margin:8px 6px 0 0;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gr)}
+.foot{display:flex;justify-content:space-between;align-items:center}
+@media(prefers-reduced-motion:reduce){.e,.ln,.dot,.stp{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="grid" aria-hidden="true"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="0.7"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+<div class="margin"></div>
+
+<main>
+  <div class="head">
+    <div>
+      <span class="mono">ENTRY 006 · LOGBOOK</span>
+      <h2>Logbook</h2>
+      <div class="hand" style="font-size:30px;margin-top:4px">where I've been, newest first</div>
+    </div>
+    <button id="tg">dark</button>
+  </div>
+  <div id="list"></div>
+  <div class="foot">
+    <button id="rp">replay</button>
+    <span class="hand" style="font-size:26px;transform:rotate(-3deg)">click an entry to read it →</span>
+  </div>
+</main>
+
+<script>
+const root=document.documentElement;
+document.getElementById('tg').onclick=e=>{root.classList.toggle('dk');e.target.textContent=root.classList.contains('dk')?'light':'dark'};
+
+// Placeholder data — replace with real roles
+const E=[
+ {d:'2025 — present',id:'#0042',r:'Software Engineer',co:'Company A',s:'IN PROGRESS',cur:true,note:'the big one!',
+  b:['Built the ML deployment platform used by 4 teams','Cut model release time from 2 days to 40 minutes','Owns the Kubernetes and Terraform setup'],t:['Go','Kubernetes','MLflow','Terraform']},
+ {d:'2024 — 2025',id:'#0031',r:'Full-stack Developer',co:'Company B',s:'SHIPPED',
+  b:['Shipped a Svelte web app and a Flutter mobile app','Designed the Postgres schema and REST APIs','Added an LLM-powered search feature'],t:['Svelte','Flutter','PostgreSQL','LLMs']},
+ {d:'2023',id:'#0017',r:'Systems Intern',co:'Company C',s:'COMPLETE',
+  b:['Profiled and sped up a C++ service by 3×','Wrote Linux tooling for build diagnostics'],t:['C++','Linux','perf']},
+ {d:'2022',id:'#0001',r:'First commit',co:'BS Computer Science, University',s:'INIT',note:'where it began',
+  b:['Started CS and wrote my first kernel module for fun'],t:['C','Python']}
+];
+
+const list=document.getElementById('list');
+
+function animate(el,i){
+  if(el.dataset.done)return;el.dataset.done=1;
+  el.classList.add('on');
+  const ttl=el.querySelector('.ttl'),txt=E[i].r;let k=0;
+  const iv=setInterval(()=>{ttl.textContent=txt.slice(0,++k)+(k<txt.length?'|':'');if(k>=txt.length)clearInterval(iv)},40);
+  setTimeout(()=>el.querySelector('.stp').classList.add('on'),txt.length*40+250);
+}
+
+function build(){
+  list.innerHTML=E.map((e,i)=>`
+  <article class="e ${e.cur?'cur':''}">
+    <div class="ln"></div><div class="dot"></div>
+    <div class="stp">${e.s}</div>
+    <div class="mono">${e.d} · log ${e.id}</div>
+    <h3 class="ttl"></h3>
+    <div class="co">${e.co}</div>
+    ${e.note?`<div class="hand note">← ${e.note}</div>`:''}
+    <div class="dt">
+      <ul>${e.b.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <div>${e.t.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+    </div>
+  </article>`).join('');
+
+  // Each entry writes itself in when it scrolls into view
+  const els=[...list.children];
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){const i=els.indexOf(en.target);setTimeout(()=>animate(en.target,i),150);io.unobserve(en.target)}
+  }),{threshold:0.4});
+  els.forEach(el=>{io.observe(el);el.onclick=()=>el.classList.toggle('open')});
+}
+build();
+document.getElementById('rp').onclick=()=>{build();scrollTo({top:0,behavior:'smooth'})};
+</script>
+</body>
+</html>

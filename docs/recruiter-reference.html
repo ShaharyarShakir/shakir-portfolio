@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recruiter mode reference — TL;DR index card</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f0e8;--ink:#1c1b19;--gr:#5b5850;--grid:#dcd6c7;--acc:#d9481f;--ic:#fdfcf8;--rule:#bfd0e6;--red:#e08a8a;--ok:#3aa05a}
+:root.dk{--paper:#17160f;--ink:#ece6d6;--gr:#9b968a;--grid:#2a2820;--acc:#ff6a3d;--ic:#22201a;--rule:#2f3a48;--red:#7a3a3a;--ok:#5cc47c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;transition:background .5s,color .5s;min-height:100vh}
+.grid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.margin{position:fixed;left:clamp(20px,5vw,72px);top:0;bottom:0;border-left:1px solid var(--acc);opacity:.35;pointer-events:none}
+.hand{font-family:'Reenie Beanie',cursive;color:var(--acc);line-height:1}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gr)}
+.btn{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--gr);border-radius:4px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.pri{color:var(--paper);background:var(--acc);border-color:var(--acc)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(36px,7vw,110px);background:var(--paper)}
+header .acts{display:flex;gap:8px}
+
+/* Full notebook (stand-in for the real site) */
+#nbv{max-width:1100px;margin:0 auto;padding:60px clamp(36px,7vw,110px);transition:opacity .35s,transform .45s}
+body.tl #nbv{opacity:0;transform:scale(.94) rotate(-2deg);pointer-events:none;position:absolute;left:0;right:0}
+#nbv h1{font-family:'Fraunces',serif;font-size:clamp(64px,11vw,160px);font-weight:500;line-height:.9;letter-spacing:-.04em}
+.ph{margin-top:40px;height:40vh;border:1px dashed var(--gr);border-radius:4px;display:flex;align-items:center;justify-content:center}
+
+/* Index card */
+#card{max-width:760px;margin:40px auto 80px;padding:0 24px;display:none}
+body.tl #card{display:block;animation:flip .6s cubic-bezier(.3,1.1,.4,1)}
+@keyframes flip{from{opacity:0;transform:perspective(1200px) rotateY(70deg)}to{opacity:1;transform:none}}
+.ic{background:var(--ic);border:1px solid var(--grid);border-radius:3px;padding:0 clamp(20px,4vw,40px) 28px}
+#tmr{height:3px;background:var(--acc);width:0}
+body.tl #tmr{width:100%;transition:width 60s linear .8s}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:22px 0 14px;border-bottom:2px solid var(--red)}
+.top h2{font-family:'Fraunces',serif;font-size:clamp(32px,4vw,44px);font-weight:500;line-height:1.05}
+.status{display:flex;align-items:center;gap:8px;padding:16px 0 8px;font-size:16px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok)}
+.sec{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.6}
+.sec:last-of-type{border-bottom:none}
+.sec>span:first-child{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gr);padding-top:4px;letter-spacing:.06em}
+.sec b{font-weight:500}
+.acts2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+#cpm{min-height:20px;margin-top:8px;color:var(--acc)}
+@media(max-width:560px){.sec{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){body.tl #card{animation:none}#nbv{transition:none}body.tl #tmr{transition:none}}
+
+/* Print: the card becomes a clean one-page summary */
+@media print{
+  .grid,.margin,header,#nbv,.noprint,#tmr{display:none!important}
+  body{background:#fff;color:#000}
+  #card{display:block!important;margin:0;max-width:none;padding:0;animation:none}
+  .ic{border:none;padding:0;background:#fff}
+  .btn{display:none}
+  a[data-print]::after{content:" — " attr(data-print);font-family:'IBM Plex Mono',monospace;font-size:12px}
+}
+</style>
+</head>
+<body>
+<svg class="grid" aria-hidden="true"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="0.7"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+<div class="margin"></div>
+
+<header>
+  <span class="mono" id="mode">ENTRY 001 · FULL NOTEBOOK</span>
+  <div class="acts">
+    <button class="btn" id="tg">dark</button>
+    <button class="btn pri" id="tl" aria-pressed="false" title="Recruiter mode (T)">TL;DR</button>
+  </div>
+</header>
+
+<!-- Stand-in for the full site -->
+<section id="nbv">
+  <h1>Shaharyar<br>Shakir</h1>
+  <p class="mono" style="font-size:16px;margin-top:20px">DevOps, full-stack, AI, web, mobile, MLOps and systems engineer.</p>
+  <div class="ph mono">[ 3D journey, stack tower, projects, build log… ]</div>
+  <div class="hand" style="font-size:32px;margin-top:28px;transform:rotate(-3deg);display:inline-block">recruiter in a hurry? ↗ hit TL;DR (or press T)</div>
+</section>
+
+<!-- Recruiter mode: placeholder content, replace with real details -->
+<section id="card" aria-label="One-card summary">
+  <div class="ic">
+    <div id="tmr"></div>
+    <div class="top">
+      <div>
+        <h2>Shaharyar Shakir</h2>
+        <div style="font-size:16px;color:var(--gr);margin-top:4px">CS student · DevOps, MLOps &amp; full-stack</div>
+      </div>
+      <span class="mono" style="text-align:right">60s<br>read</span>
+    </div>
+    <div class="status"><span class="dot"></span><b style="font-weight:500">Open to internships</b><span style="color:var(--gr)">· summer 2027 · remote or [City]</span></div>
+
+    <div class="sec"><span>STACK</span><span>Go · TypeScript · Python · C · Rust<br>Kubernetes · Terraform · Docker · CI/CD<br>SvelteKit · Flutter · PyTorch · RAG</span></div>
+    <div class="sec"><span>BUILT</span><span>
+      <b>homelab-k8s</b> — 3-node GitOps cluster hosting all my projects, 99.5% uptime<br>
+      <b>ask-my-notes</b> — RAG app for lecture notes, used by 40+ classmates<br>
+      <b>tiny-kernel</b> — x86 kernel with paging and a round-robin scheduler</span></div>
+    <div class="sec"><span>WINS</span><span>CKA certified · 1st place, [Hackathon] 2025 · speaker at [Dev club]</span></div>
+    <div class="sec"><span>EDU</span><span>BS Computer Science, [University] · graduating 2027</span></div>
+    <div class="sec"><span>LINKS</span><span>
+      <a data-print="you@example.com" href="mailto:you@example.com" style="color:var(--acc)">email</a> ·
+      <a data-print="github.com/yourname" href="https://github.com/yourname" style="color:var(--acc)">github</a> ·
+      <a data-print="linkedin.com/in/yourname" href="https://linkedin.com/in/yourname" style="color:var(--acc)">linkedin</a> ·
+      <a data-print="shaharyar.dev" href="/" style="color:var(--acc)">portfolio</a></span></div>
+
+    <div class="acts2">
+      <button class="btn pri" id="cp">copy email</button>
+      <a class="btn" href="resume.pdf" download>resume.pdf ↓</a>
+      <button class="btn" id="pr">print / save PDF</button>
+      <button class="btn" id="sh">copy this link</button>
+    </div>
+    <div class="mono" id="cpm" aria-live="polite"></div>
+  </div>
+  <div class="hand noprint" style="font-size:28px;margin-top:18px;text-align:center">← back to the full notebook: click "full notebook" above</div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id),body=document.body,root=document.documentElement;
+const EMAIL='you@example.com';
+$('tg').onclick=e=>{root.classList.toggle('dk');e.target.textContent=root.classList.contains('dk')?'light':'dark'};
+
+function setMode(on,push=true){
+  body.classList.toggle('tl',on);
+  $('tl').textContent=on?'full notebook':'TL;DR';
+  $('tl').setAttribute('aria-pressed',on);
+  $('mode').textContent=on?'RECRUITER MODE · INDEX CARD':'ENTRY 001 · FULL NOTEBOOK';
+  $('cpm').textContent='';
+  if(push){const u=new URL(location);on?u.searchParams.set('mode','tldr'):u.searchParams.delete('mode');history.replaceState(null,'',u)}
+  scrollTo({top:0});
+}
+$('tl').onclick=()=>setMode(!body.classList.contains('tl'));
+addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!e.target.closest('input,textarea'))setMode(!body.classList.contains('tl'))});
+if(new URLSearchParams(location.search).get('mode')==='tldr')setMode(true,false);
+
+function note(msg){$('cpm').textContent=msg;setTimeout(()=>$('cpm').textContent='',2500)}
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(EMAIL);note('copied: '+EMAIL)}catch{note(EMAIL)}};
+$('sh').onclick=async()=>{const u=new URL(location);u.searchParams.set('mode','tldr');try{await navigator.clipboard.writeText(u.href);note('link copied — it opens straight to this card')}catch{note(u.href)}};
+$('pr').onclick=()=>print();
+</script>
+</body>
+</html>

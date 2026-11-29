@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Older notebooks reference — version archive</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f0e8;--ink:#1c1b19;--gr:#5b5850;--grid:#dcd6c7;--acc:#d9481f;--card:#ebe6da}
+:root.dk{--paper:#17160f;--ink:#ece6d6;--gr:#9b968a;--grid:#2a2820;--acc:#ff6a3d;--card:#201e16}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;transition:background .5s,color .5s}
+.grid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.margin{position:fixed;left:clamp(20px,5vw,72px);top:0;bottom:0;border-left:1px solid var(--acc);opacity:.35;pointer-events:none}
+.hand{font-family:'Reenie Beanie',cursive;color:var(--acc);line-height:1}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gr)}
+button,a.btn{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--gr);border-radius:4px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+main{position:relative;max-width:1200px;margin:0 auto;padding:48px clamp(36px,7vw,110px) 80px}
+.head{display:flex;justify-content:space-between;align-items:start;gap:16px}
+h2{font-family:'Fraunces',serif;font-size:clamp(40px,5vw,68px);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin-top:8px}
+.layout{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:clamp(32px,5vw,72px);margin-top:48px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+
+/* Shelf */
+.shelfbox{overflow:hidden;padding-top:30px}
+#shelf{display:flex;align-items:flex-end;gap:14px;padding-left:18px;height:320px}
+.sp{position:relative;width:84px;border:none;border-radius:4px 4px 0 0;cursor:pointer;color:#f3f0e8;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0 16px;transform:translateY(140%);transition:transform .65s cubic-bezier(.3,1.3,.5,1)}
+.sp.in{transform:translateY(0)}
+.sp.sel{transform:translateY(-24px)}
+.sp:hover:not(.sel){transform:translateY(-8px)}
+.sp .lab{width:52px;border:1px solid rgba(243,240,232,.6);font-family:'IBM Plex Mono',monospace;font-size:12px;text-align:center;padding:4px 0}
+.sp .vt{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Fraunces',serif;font-size:22px;font-weight:500}
+.sp .yr{font-family:'IBM Plex Mono',monospace;font-size:12px}
+.plank{height:14px;background:var(--gr);border-radius:2px}
+.legs{display:flex;justify-content:space-between;padding:0 10px}
+.legs div{width:14px;height:20px;background:var(--gr)}
+.space{flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
+
+/* Cover */
+#cv{background:var(--card);border:1px solid var(--grid);border-radius:4px;padding:clamp(20px,3vw,32px);opacity:0;transform:perspective(1100px) rotateY(-12deg) translateX(-10px);transform-origin:left;transition:opacity .45s,transform .45s}
+#cv.on{opacity:1;transform:none}
+.cvt{font-family:'Fraunces',serif;font-size:clamp(30px,3vw,40px);font-weight:500;margin-top:4px}
+.headstamp{border:2px solid var(--acc);color:var(--acc);font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;padding:3px 10px;transform:rotate(-7deg)}
+.ln{font-family:'IBM Plex Mono',monospace;font-size:15px;line-height:2;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
+.ln.on{opacity:1;transform:none}
+.ln span{color:var(--acc)}
+.co{color:var(--acc);border-color:var(--acc);margin-top:18px}
+@media(prefers-reduced-motion:reduce){.sp,#cv,.ln{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="grid" aria-hidden="true"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="0.7"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+<div class="margin"></div>
+
+<main>
+  <div class="head">
+    <div>
+      <span class="mono">ENTRY 012 · ARCHIVE</span>
+      <h2>Older notebooks</h2>
+      <div class="hand" style="font-size:30px;margin-top:4px">every version of this site, kept</div>
+    </div>
+    <button id="tg">dark</button>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="shelfbox">
+        <div id="shelf" role="tablist" aria-label="Portfolio versions"></div>
+        <div class="plank"></div>
+        <div class="legs"><div></div><div></div></div>
+      </div>
+      <div class="hand" id="hint" style="font-size:28px;margin-top:12px">↑ pull one off the shelf</div>
+    </div>
+    <section id="cv" role="tabpanel" aria-live="polite"></section>
+  </div>
+</main>
+
+<script>
+const root=document.documentElement,$=id=>document.getElementById(id);
+$('tg').onclick=e=>{root.classList.toggle('dk');e.target.textContent=root.classList.contains('dk')?'light':'dark'};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Placeholder versions — replace with your real past portfolios.
+// url: where the archived build is served (/v1/, /v2/); head: the current site
+const V=[
+ {v:'v1',y:'2022',t:'first site',color:'#8a7f6a',h:210,stack:'plain HTML + CSS',note:'be kind, it was my first',url:'/v1/',sk:1,
+  log:[['19ac3e8','init: hello world, one HTML file'],['2b7d104','add: projects list (3 of them)'],['3e01f9a','fix: everything broke on mobile']]},
+ {v:'v2',y:'2024',t:'react portfolio',color:'#45566a',h:255,stack:'React + Tailwind',note:'peak dark-mode era',url:'/v2/',sk:2,
+  log:[['7be1d04','feat: rewrite in React'],['8c4a2e1','feat: dark mode toggle'],['9f17b30','feat: blog (2 posts, oops)']]},
+ {v:'v3',y:'2026',t:'the lab notebook',color:'var(--acc)',h:290,stack:'SvelteKit + Threlte',note:'you are here',url:'/',sk:3,head:true,
+  log:[['a3f9c21','feat: 3D sketch → render journey'],['b81e4d7','feat: everything is a notebook page'],['c0d93f2','feat: ask my notebook (AI)']]}
+];
+
+// Small sketch of what each version looked like (replace with real screenshots if you like)
+function sketch(k){
+  const base=`<rect x="2" y="2" width="276" height="150" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/><path d="M2 20 H278" stroke="var(--ink)"/><circle cx="12" cy="11" r="2.5" fill="none" stroke="var(--ink)"/><circle cx="21" cy="11" r="2.5" fill="none" stroke="var(--ink)"/><circle cx="30" cy="11" r="2.5" fill="none" stroke="var(--ink)"/>`;
+  const body={
+    1:`<text x="20" y="48" font-family="Fraunces" font-size="16" fill="var(--ink)">Hello, world!</text><path d="M20 62 H200 M20 72 H180 M20 82 H190" stroke="var(--gr)"/><path d="M20 102 H70 M20 114 H70 M20 126 H70" stroke="var(--acc)" stroke-dasharray="2 2"/>`,
+    2:`<rect x="14" y="30" width="252" height="50" rx="3" fill="none" stroke="var(--gr)"/><text x="26" y="60" font-family="Fraunces" font-size="15" fill="var(--ink)">Hi, I build things</text><rect x="14" y="90" width="78" height="50" rx="3" fill="none" stroke="var(--gr)"/><rect x="101" y="90" width="78" height="50" rx="3" fill="none" stroke="var(--gr)"/><rect x="188" y="90" width="78" height="50" rx="3" fill="none" stroke="var(--gr)"/>`,
+    3:`<g stroke="var(--grid)" stroke-width=".6">${[...Array(13)].map((_,i)=>`<path d="M${10+i*21} 20 V152"/>`).join('')}</g><text x="20" y="62" font-family="Fraunces" font-size="22" font-weight="500" fill="var(--ink)">Shaharyar</text><text x="20" y="86" font-family="Fraunces" font-size="22" font-weight="500" fill="var(--ink)">Shakir</text><path d="M20 96 C60 92 100 100 130 94" stroke="var(--acc)" stroke-width="2" fill="none"/><path d="M190 60 L230 40 L270 60 L230 80Z M190 60 V70 L230 90 V80 M270 60 V70 L230 90" fill="none" stroke="var(--ink)"/><circle cx="230" cy="60" r="3" fill="var(--acc)"/>`
+  }[k];
+  return `<svg viewBox="0 0 280 154" style="display:block;width:100%;margin:18px 0" aria-hidden="true">${base}${body}</svg>`;
+}
+
+$('shelf').innerHTML=V.map((b,i)=>`
+  <button class="sp" role="tab" aria-selected="false" data-i="${i}" style="height:${b.h}px;background:${b.color}" aria-label="Notebook ${b.v}, ${b.y}: ${b.t}">
+    <span class="lab">${b.v}</span><span class="vt">${b.t}</span><span class="yr">${b.y}</span>
+  </button>`).join('')+`<div class="space"><span class="hand" style="font-size:26px;transform:rotate(-6deg);color:var(--gr)">space for v4…</span></div>`;
+
+const sps=[...$('shelf').querySelectorAll('.sp')];
+let cur=-1;
+
+function open(i){
+  cur=i;
+  sps.forEach((s,j)=>{s.classList.toggle('sel',j===i);s.setAttribute('aria-selected',j===i)});
+  const b=V[i],cv=$('cv');
+  cv.classList.remove('on');
+  setTimeout(()=>{
+    cv.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:12px">
+        <div>
+          <div class="mono">NOTEBOOK ${b.v.toUpperCase()} · ${b.y}</div>
+          <div class="cvt">${b.t}</div>
+          <div class="mono" style="margin-top:2px">${b.stack}</div>
+        </div>
+        ${b.head?'<span class="headstamp">HEAD</span>':''}
+      </div>
+      ${sketch(b.sk)}
+      <div class="hand" style="font-size:28px;transform:rotate(-2deg);display:inline-block;margin-bottom:12px">← ${b.note}</div>
+      <div class="mono">$ git log ${b.v} --oneline</div>
+      ${b.log.map(l=>`<div class="ln"><span>${l[0]}</span> ${l[1]}</div>`).join('')}
+      ${b.head?'<div class="mono" style="margin-top:18px">you\'re reading this one</div>':`<a class="btn co" href="${b.url}">git checkout ${b.v} →</a>`}`;
+    cv.classList.add('on');
+    $('hint').textContent='↑ pick another notebook';
+    [...cv.querySelectorAll('.ln')].forEach((l,j)=>setTimeout(()=>l.classList.add('on'),reduced?0:300+j*200));
+  },reduced?0:180);
+}
+
+sps.forEach((s,i)=>{
+  setTimeout(()=>s.classList.add('in'),reduced?0:200+i*220);
+  s.onclick=()=>open(i);
+  s.onkeydown=e=>{
+    if(e.key==='ArrowRight'){e.preventDefault();const n=(i+1)%sps.length;sps[n].focus();open(n)}
+    if(e.key==='ArrowLeft'){e.preventDefault();const n=(i-1+sps.length)%sps.length;sps[n].focus();open(n)}
+  };
+});
+setTimeout(()=>open(V.length-2),reduced?0:1100);
+</script>
+</body>
+</html>
