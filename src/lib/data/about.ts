@@ -9,8 +9,7 @@ export const about: AboutData = {
   bio: profileData.lead,
   location: 'Pakistan',
   photo: '/images/avatar-cutout.png',
-  // Copied as published. The "@email.com" domain looks wrong: confirm.
-  email: 'shakirshaharyar125@email.com',
+  email: 'shakirshaharyar125@gmail.com',
   github: profileData.github,
   linkedin: profileData.linkedin,
   availability: 'Remote roles & Internships',
