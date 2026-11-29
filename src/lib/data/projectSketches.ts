@@ -100,8 +100,8 @@ export const projectSketches: ProjectSketch[] = [
     title: 'VProfile',
     layer: 'devops',
     also: [],
-    nodes: ['Jenkins', 'Docker', 'AWS EKS', 'RDS', 'Route 53'],
-    edges: [['Jenkins', 'Docker'], ['Docker', 'AWS EKS'], ['AWS EKS', 'RDS'], ['Route 53', 'AWS EKS']],
+    nodes: ['GitHub Actions', 'Tests + SonarQube', 'Amazon ECR', 'Helm', 'Amazon EKS'],
+    edges: [['GitHub Actions', 'Tests + SonarQube'], ['Tests + SonarQube', 'Amazon ECR'], ['Amazon ECR', 'Helm'], ['Helm', 'Amazon EKS']],
     confirmed: false,
   },
   {

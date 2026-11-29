@@ -13,9 +13,9 @@ export const about: AboutData = {
   photo: '/images/avatar-cutout.png',
   availability: 'Remote roles & Internships',
   graduationYear: 2028,
-  university: null,
+  university: 'KFUEIT',
   codingSince: null,
-  resume: null,
+  resume: '/resume.pdf',
 };
 
 /** "How I think about building", from the current projects page. */
