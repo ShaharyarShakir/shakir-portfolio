@@ -92,7 +92,7 @@
 		padding-inline: var(--gutter);
 	}
 	.section {
-		padding-block: 80px 24px;
+		padding-block: 44px 8px;
 	}
 	.mono {
 		font-family: var(--mono);

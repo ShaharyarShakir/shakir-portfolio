@@ -19,12 +19,11 @@
 
 <style>
 	.cover {
-		min-height: calc(100svh - 60px);
 		display: grid;
 		grid-template-columns: 1.2fr 1fr;
 		align-items: center;
 		gap: 32px;
-		padding-block: 48px;
+		padding-block: 36px 8px;
 	}
 	.lead {
 		font-size: clamp(17px, 1.6vw, 21px);
@@ -33,7 +32,7 @@
 		max-width: 520px;
 	}
 	.available {
-		margin-bottom: 40px;
+		margin-bottom: 20px;
 	}
 	.dot {
 		display: inline-block;
