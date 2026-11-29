@@ -18,8 +18,8 @@ export const profileData: ProfileData = {
     {
       year: '2025',
       title: 'went deep on cloud & infra',
-      body: 'built vprofile — an end-to-end devops pipeline with jenkins, docker, kubernetes on aws eks, rds, and route 53. this is where infra clicked for me.',
-      tags: ['aws', 'kubernetes', 'jenkins', 'docker'],
+      body: 'built vprofile: a github actions pipeline that ships a java app to aws eks with docker, ecr and helm. this is where infra clicked for me.',
+      tags: ['aws', 'kubernetes', 'github actions', 'docker'],
     },
     {
       year: '2026',
