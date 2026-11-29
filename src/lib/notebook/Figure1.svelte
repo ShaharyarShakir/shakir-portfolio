@@ -3,6 +3,9 @@
 	import { onMount } from 'svelte';
 	import Chip from './Chip.svelte';
 
+	/** `cover` drops the card border and the long caption, and stamps it when running. */
+	let { cover = false }: { cover?: boolean } = $props();
+
 	let Stage = $state.raw<Component<Record<string, unknown>>>();
 	let frame: HTMLElement;
 	let visible = $state(false);
@@ -57,7 +60,7 @@
 	}
 </script>
 
-<figure id="fig-1">
+<figure id={cover ? undefined : 'fig-1'} class:cover>
 	<div
 		class="plate"
 		bind:this={frame}
@@ -75,13 +78,16 @@
 			<span class="hand note" style="left:{label.x}px; top:{label.y}px">{part}</span>
 		{/if}
 	</div>
+	{#if cover && (!Stage || phase.startsWith('running'))}
+		<span class="stamp deployed">DEPLOYED</span>
+	{/if}
 	<figcaption>
 		<div>
-			<span class="hand">fig. 1 — systems</span>
-			<p class="muted">A CPU chip, with data pulsing along its traces.</p>
+			<span class="hand">fig. 1 — {cover ? 'the chip' : 'systems'}</span>
+			{#if !cover}<p class="muted">A CPU chip, with data pulsing along its traces.</p>{/if}
 		</div>
 		{#if Stage}
-			<span class="mono phase" aria-hidden="true">{phase}</span>
+			{#if !cover}<span class="mono phase" aria-hidden="true">{phase}</span>{/if}
 			{#if !still}<button class="btn" onclick={() => run++}>sketch again</button>{/if}
 		{/if}
 	</figcaption>
@@ -89,7 +95,21 @@
 
 <style>
 	figure {
+		position: relative;
 		margin-top: 28px;
+		min-width: 0;
+	}
+	figure.cover {
+		margin-top: 0;
+	}
+	.cover .plate {
+		border: 0;
+	}
+	.deployed {
+		position: absolute;
+		right: 0;
+		top: 8px;
+		pointer-events: none;
 	}
 	.plate {
 		position: relative;

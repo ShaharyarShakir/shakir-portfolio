@@ -2,7 +2,7 @@
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { interactivity } from '@threlte/extras';
 	import { onDestroy } from 'svelte';
-	import { Color, InstancedMesh, MeshBasicMaterial, Object3D, SphereGeometry } from 'three';
+	import { Color, InstancedMesh, MeshBasicMaterial, Object3D, SphereGeometry, type PerspectiveCamera } from 'three';
 	import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 	import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 	import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
@@ -102,7 +102,15 @@
 					: 'running · data flowing';
 		if (next !== phase) onphase((phase = next));
 
-		if (group) group.rotation.set(tilt.y * 0.12, tilt.x * 0.22, 0);
+		if (group) {
+			// A slow turn so the depth reads without touching it, plus the pointer.
+			const sway = still ? 0 : Math.sin(time * 0.45) * 0.32;
+			group.rotation.set(tilt.y * 0.35, sway + tilt.x * 0.9, 0);
+			// It lies flat while sketched, then rises off the page as it compiles.
+			const eased = compiled * compiled * (3 - 2 * compiled);
+			group.scale.y = 0.12 + 0.88 * eased;
+			group.position.y = Math.sin(eased * Math.PI) * 14;
+		}
 	}
 
 	useTask(
@@ -146,8 +154,13 @@
 		pulses.dispose();
 	});
 
-	// Isometric view; zoom keeps the whole board inside the canvas.
-	const zoom = $derived(Math.min($size.width / 405, $size.height / 215));
+	// Perspective view, backed off far enough to keep the whole board inside the canvas.
+	const FOV = 30;
+	const distance = $derived.by(() => {
+		const half = Math.tan((FOV * Math.PI) / 360);
+		return Math.max(215 / (2 * half), 385 / (2 * half * ($size.width / $size.height || 1)));
+	});
+	const direction = [0.6, 0.53, 0.6];
 	const part = (name: string) => ({
 		// Only the nearest part under the pointer answers.
 		onpointerover: (event: { stopPropagation: () => void }) => {
@@ -158,13 +171,14 @@
 	});
 </script>
 
-<T.OrthographicCamera
+<T.PerspectiveCamera
 	makeDefault
-	position={[500, 408, 500]}
-	{zoom}
+	position={direction.map((d) => d * distance) as Point}
+	fov={FOV}
 	near={1}
-	far={2000}
+	far={6000}
 	oncreate={(camera) => camera.lookAt(0, 0, 0)}
+	onupdate={(camera: PerspectiveCamera) => camera.lookAt(0, 0, 0)}
 />
 
 <T.Group oncreate={(ref) => void (group = ref)}>

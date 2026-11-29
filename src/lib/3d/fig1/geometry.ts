@@ -2,8 +2,8 @@
 export type Point = [number, number, number];
 type Segment = [Point, Point];
 
-export const BASE = { half: 80, height: 12 };
-export const DIE = { half: 40, height: 10 };
+export const BASE = { half: 80, height: 24 };
+export const DIE = { half: 40, height: 18 };
 const PIN_OFFSETS = [-60, -40, -20, 0, 20, 40, 60];
 const PIN_END = 104;
 
@@ -20,10 +20,10 @@ function box(half: number, height: number, y0: number): Segment[] {
 }
 
 const pins: Segment[] = PIN_OFFSETS.flatMap((k) => [
-	[[k, 6, -BASE.half], [k, 0, -PIN_END]],
-	[[-BASE.half, 6, k], [-PIN_END, 0, k]],
-	[[k, 6, BASE.half], [k, 0, PIN_END]],
-	[[BASE.half, 6, k], [PIN_END, 0, k]],
+	[[k, BASE.height / 2, -BASE.half], [k, 0, -PIN_END]],
+	[[-BASE.half, BASE.height / 2, k], [-PIN_END, 0, k]],
+	[[k, BASE.height / 2, BASE.half], [k, 0, PIN_END]],
+	[[BASE.half, BASE.height / 2, k], [PIN_END, 0, k]],
 ] as Segment[]);
 
 /** Board traces: in from the left (-x), out to the right (-z), each with one 45° bend. */

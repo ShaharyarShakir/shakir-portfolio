@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { about } from '$lib/data/about';
-	import Chip from './Chip.svelte';
+	import Figure1 from './Figure1.svelte';
 	import { entryNo } from './content';
 </script>
 
@@ -13,11 +13,7 @@
 		<p class="available"><span class="dot"></span> Open to {about.availability.toLowerCase()}</p>
 		<p class="hand">scroll to turn the page ↓</p>
 	</div>
-	<figure>
-		<Chip />
-		<span class="stamp">DEPLOYED</span>
-		<figcaption class="hand">fig. 1 — the chip</figcaption>
-	</figure>
+	<Figure1 cover />
 </section>
 
 <style>
@@ -54,15 +50,6 @@
 		border-radius: 50%;
 		background: var(--accent);
 		margin-right: 6px;
-	}
-	figure {
-		position: relative;
-		text-align: center;
-	}
-	.stamp {
-		position: absolute;
-		right: 0;
-		bottom: 40px;
 	}
 	@media (max-width: 860px) {
 		.cover {
