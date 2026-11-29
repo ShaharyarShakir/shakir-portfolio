@@ -4,7 +4,9 @@
 	import { entries, layerLabel } from './content';
 	import Sketch from './Sketch.svelte';
 
+	const PAGE = 6;
 	let filter = $state('all');
+	let limit = $state(PAGE);
 	let picked = $state(entries[0].slug);
 	let redraws = $state(0);
 	// Nothing draws until the spread is on screen.
@@ -16,6 +18,8 @@
 	const shown = $derived(entries.filter((e) => filter === 'all' || e.layer === filter || e.also.some((l) => l === filter)));
 	const index = $derived(Math.max(0, shown.findIndex((e) => e.slug === picked)));
 	const entry = $derived(shown[index]);
+	// Turning past the last listed entry lists the next batch too.
+	const listed = $derived(Math.min(shown.length, Math.max(limit, Math.ceil((index + 1) / PAGE) * PAGE)));
 
 	onMount(() => {
 		const observer = new IntersectionObserver(
@@ -44,24 +48,34 @@
 		picked = slug;
 	}
 
+	function show(next: string) {
+		filter = next;
+		limit = PAGE;
+	}
+
 	function turn(step: number) {
 		picked = shown[(index + step + shown.length) % shown.length].slug;
 	}
 </script>
 
 <div class="filters" role="group" aria-label="Filter projects by layer">
-	<button class="chip" aria-pressed={filter === 'all'} onclick={() => (filter = 'all')}>all</button>
+	<button class="chip" aria-pressed={filter === 'all'} onclick={() => show('all')}>all</button>
 	{#each layers as l}
-		<button class="chip" aria-pressed={filter === l.id} onclick={() => (filter = l.id)}>{layerLabel(l.id)}</button>
+		<button class="chip" aria-pressed={filter === l.id} onclick={() => show(l.id)}>{layerLabel(l.id)}</button>
 	{/each}
 </div>
+
+<svelte:head>
+	<noscript><style>#projects li { display: list-item !important; }</style></noscript>
+</svelte:head>
 
 <div class="spread" bind:this={spread}>
 	<nav class="left" aria-label="Project contents">
 		<p class="mono">CONTENTS · {shown.length}</p>
 		<ol bind:this={contents}>
-			{#each shown as e (e.slug)}
-				<li>
+			{#each shown as e, i (e.slug)}
+				<!-- Every link stays in the page, for search engines and for readers without JavaScript. -->
+				<li class:later={i >= listed}>
 					<a href="/projects/{e.slug}" aria-current={e.slug === entry.slug ? 'true' : undefined} onclick={(event) => open(event, e.slug)}>
 						<span class="mono">{e.no}</span>
 						<span class="name">{e.title}</span>
@@ -71,7 +85,10 @@
 				</li>
 			{/each}
 		</ol>
-		<a class="mono all" href="/projects">see them all as cards →</a>
+		{#if listed < shown.length}
+			<button class="btn more" onclick={() => (limit = listed + PAGE)}>load more ({shown.length - listed} left) ↓</button>
+		{/if}
+		<a class="mono all" href="/projects">browse as cards →</a>
 	</nav>
 
 	<div class="right">
@@ -187,6 +204,12 @@
 	ol a[aria-current] {
 		background: var(--paper);
 		box-shadow: inset 3px 0 0 var(--accent);
+	}
+	.later {
+		display: none;
+	}
+	.more {
+		align-self: flex-start;
 	}
 	.all {
 		margin-top: auto;
