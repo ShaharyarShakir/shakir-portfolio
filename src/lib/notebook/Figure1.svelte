@@ -16,8 +16,17 @@
 	let phase = $state('');
 	let part = $state<string | null>(null);
 	let run = $state(0);
-	// On trial: the comic print style, with the pencil one a click away.
+	// Two styles for the figure; each visitor's pick is remembered.
 	let comic = $state(true);
+
+	function restyle() {
+		comic = !comic;
+		try {
+			localStorage.setItem('figure-style', comic ? 'comic' : 'pencil');
+		} catch {
+			// Without storage the pick lasts until the page is left.
+		}
+	}
 	let pointer = $state({ x: 0, y: 0 });
 	let label = $state({ x: 0, y: 0 });
 
@@ -26,6 +35,11 @@
 		const motion = matchMedia('(prefers-reduced-motion: reduce)');
 		const readMotion = () => (still = motion.matches);
 		readMotion();
+		try {
+			comic = localStorage.getItem('figure-style') !== 'pencil';
+		} catch {
+			// Blocked storage: keep the default.
+		}
 		motion.addEventListener('change', readMotion);
 
 		// Load behind the loading screen, but start drawing only once it has gone.
@@ -101,7 +115,7 @@
 		{#if Stage}
 			{#if !cover}<span class="mono phase" aria-hidden="true">{phase}</span>{/if}
 			{#if !still}<button class="btn" onclick={() => run++}>sketch again</button>{/if}
-			<button class="btn" aria-pressed={comic} onclick={() => (comic = !comic)}>comic style</button>
+			<button class="btn" aria-pressed={comic} onclick={restyle}>comic style</button>
 		{/if}
 	</figcaption>
 </figure>
