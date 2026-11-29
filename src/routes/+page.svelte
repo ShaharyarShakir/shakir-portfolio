@@ -11,7 +11,7 @@
 	import Letter from '$lib/notebook/Letter.svelte';
 	import NoteList from '$lib/notebook/NoteList.svelte';
 	import Notebooks from '$lib/notebook/Notebooks.svelte';
-	import Projects from '$lib/notebook/Projects.svelte';
+	import ProjectSpread from '$lib/notebook/ProjectSpread.svelte';
 	import Scratchpad from '$lib/notebook/Scratchpad.svelte';
 	import Stack from '$lib/notebook/Stack.svelte';
 	import { getAllPosts } from '$lib/utils/blog';
@@ -35,7 +35,7 @@
 <Journey />
 <section id="projects" class="wrap section">
 	<Heading id="projects" note="things I've built, sketched first" />
-	<Projects />
+	<ProjectSpread />
 </section>
 <BuildLog />
 <Credentials />
