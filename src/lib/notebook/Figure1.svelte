@@ -2,6 +2,7 @@
 	import type { Component } from 'svelte';
 	import { onMount } from 'svelte';
 	import Chip from './Chip.svelte';
+	import { INTRO_MS } from './intro';
 
 	/** `cover` drops the card border and the long caption, and stamps it when running. */
 	let { cover = false }: { cover?: boolean } = $props();
@@ -10,6 +11,8 @@
 	let frame: HTMLElement;
 	let visible = $state(false);
 	let still = $state(false);
+	let ready = $state(false);
+	let noWebgl = $state(false);
 	let phase = $state('');
 	let part = $state<string | null>(null);
 	let run = $state(0);
@@ -22,6 +25,12 @@
 		const readMotion = () => (still = motion.matches);
 		readMotion();
 		motion.addEventListener('change', readMotion);
+
+		// Load behind the loading screen, but start drawing only once it has gone.
+		const timer = setTimeout(
+			() => (ready = true),
+			motion.matches ? 0 : Math.max(0, INTRO_MS - performance.now()),
+		);
 
 		let observer: IntersectionObserver | undefined;
 		if (document.createElement('canvas').getContext('webgl2')) {
@@ -40,9 +49,10 @@
 				{ threshold: 0.2 },
 			);
 			observer.observe(frame);
-		}
+		} else noWebgl = true;
 
 		return () => {
+			clearTimeout(timer);
 			observer?.disconnect();
 			motion.removeEventListener('change', readMotion);
 		};
@@ -70,7 +80,7 @@
 		aria-label="Fig. 1: a CPU chip on a circuit board, with data flowing in and out along its traces."
 	>
 		{#if Stage}
-			<Stage {visible} {still} {pointer} {run} onphase={(p: string) => (phase = p)} onpart={(p: string | null) => (part = p)} />
+			<Stage visible={visible && ready} {still} {pointer} {run} onphase={(p: string) => (phase = p)} onpart={(p: string | null) => (part = p)} />
 		{:else}
 			<div class="fallback"><Chip /></div>
 		{/if}
@@ -78,7 +88,7 @@
 			<span class="hand note" style="left:{label.x}px; top:{label.y}px">{part}</span>
 		{/if}
 	</div>
-	{#if cover && (!Stage || phase.startsWith('running'))}
+	{#if cover && (noWebgl || phase.startsWith('running'))}
 		<span class="stamp deployed">DEPLOYED</span>
 	{/if}
 	<figcaption>

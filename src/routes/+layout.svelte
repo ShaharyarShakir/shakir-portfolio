@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import Footer from '$lib/notebook/Footer.svelte';
+	import Loader from '$lib/notebook/Loader.svelte';
 	import Header from '$lib/notebook/Header.svelte';
 	import Palette from '$lib/notebook/Palette.svelte';
 	import Tldr from '$lib/notebook/Tldr.svelte';
@@ -13,6 +15,13 @@
 	onMount(() => {
 		if (new URLSearchParams(location.search).get('mode') === 'tldr') site.tldr = true;
 		return theme.init();
+	});
+
+	// A reload of the home page starts at the cover, so its animations are seen again.
+	afterNavigate(({ type, to }) => {
+		const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+		if (type === 'enter' && to?.url.pathname === '/' && entry?.type === 'reload')
+			requestAnimationFrame(() => scrollTo({ top: 0, behavior: 'instant' }));
 	});
 
 	function onkeydown(e: KeyboardEvent) {
@@ -28,6 +37,7 @@
 
 <svelte:window {onkeydown} />
 
+<Loader />
 <Header />
 {#if site.tldr}<main class="wrap"><Tldr /></main>{/if}
 <!-- Hidden, not removed, so scroll position and form drafts survive recruiter mode. -->

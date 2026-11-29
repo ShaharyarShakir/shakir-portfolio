@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { about } from '$lib/data/about';
+	import CoverName from './CoverName.svelte';
 	import Figure1 from './Figure1.svelte';
 	import { entryNo } from './content';
 </script>
@@ -7,7 +8,7 @@
 <section id="cover" class="wrap cover">
 	<div>
 		<span class="mono">ENTRY {entryNo('cover')} · SKETCH IT. BUILD IT. SHIP IT.</span>
-		<h1>{#each about.name.split(' ') as word}<span>{word} </span>{/each}</h1>
+		<CoverName name={about.name} initials={about.initials} />
 		<p class="title mono">{about.title}</p>
 		<p class="lead">{about.tagline}</p>
 		<p class="available"><span class="dot"></span> Open to {about.availability.toLowerCase()}</p>
@@ -24,15 +25,6 @@
 		align-items: center;
 		gap: 32px;
 		padding-block: 48px;
-	}
-	h1 {
-		font-size: clamp(60px, 10vw, 150px);
-		line-height: 0.92;
-		letter-spacing: -0.035em;
-		margin: 16px 0 24px;
-	}
-	h1 span {
-		display: block;
 	}
 	.lead {
 		font-size: clamp(17px, 1.6vw, 21px);
