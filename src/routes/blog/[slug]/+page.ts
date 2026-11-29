@@ -1,11 +1,9 @@
-import { getPost } from '$lib/utils/blog';
-import { error } from '@sveltejs/kit';
-import type { PageLoad } from './$types';
+import { redirect } from '@sveltejs/kit';
+import { getAllPosts } from '$lib/utils/blog';
+import type { EntryGenerator, PageLoad } from './$types';
+
+export const entries: EntryGenerator = () => getAllPosts().map(({ slug }) => ({ slug }));
 
 export const load: PageLoad = ({ params }) => {
-	const post = getPost(params.slug);
-	if (!post) {
-		error(404, 'Post not found');
-	}
-	return { post };
+	redirect(308, `/notes/${params.slug}`);
 };

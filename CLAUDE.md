@@ -9,7 +9,9 @@ reference before building a section. Placeholder data in the references is fake.
 ## Content
 - Real content only, from `src/lib/data/`. Never invent achievements, numbers, dates or experience; ask.
 - Rewriting existing text in the notebook voice needs approval first.
-- A section with no real content stays hidden.
+- For now every section is shown, with missing content marked "to be added" (Shaharyar, 2026-11-29).
+- Projects: only the ones in `projects.ts`. A tiny kernel is in progress; Shaharyar will add it later.
+- Current phase: rough site first. 3D and animations come after.
 
 ## Design
 - Light: paper #f3f0e8, ink #1c1b19, graphite #5b5850, grid #dcd6c7, card #ebe6da, accent #d9481f, cert blue #2b4bb0.
@@ -25,4 +27,5 @@ reference before building a section. Placeholder data in the references is fake.
 - Package manager: bun. Dev server: `bun run dev --port 5173`.
 - After each section and each 3D figure, stop and show it. Check it in the browser against its reference.
 - Commit after each working phase. Checks: `bun run check`, `bun run lint`, `bun run build`.
+- `bun run build` fails if `.svelte-kit/cloudflare` is left from an earlier build; delete that folder first.
 - Old versions: `scripts/archive-version.sh <tag> <vN>` writes `static/versions/vN/` (generated; don't edit).

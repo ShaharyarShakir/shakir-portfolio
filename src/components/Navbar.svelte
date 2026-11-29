@@ -2,7 +2,7 @@
   import ThemeToggle from "./ThemeToggle.svelte";
   import "../lib/stores/theme";
 
-  let { scrolled = false } = $props<{ scrolled?: boolean }>();
+  let { scrolled = false }: { scrolled?: boolean } = $props();
 
   let drawerOpen = $state(false);
 

@@ -32,7 +32,7 @@ export const socialsData: SocialLink[] = [
   },
   {
     label: "WhatsApp",
-    handle: "+92 03326724511",
+    handle: "+92 332 6724511",
     href: "https://wa.me/923326724511",
     desc: "fastest way to reach me",
     icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
