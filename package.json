@@ -11,6 +11,7 @@
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",
 		"prepare": "svelte-kit sync || true && husky",
+		"github-data": "node scripts/fetch-github.mjs",
 		"deploy": "bun run build && wrangler deploy",
 		"cf-typegen": "wrangler types"
 	},
