@@ -37,7 +37,7 @@ export interface Credential {
   issuer: string;
   date: string;
   kind: 'win' | 'talk' | 'certification';
-  learned: string;
+  learned?: string;
   link: string;
 }
 

@@ -4,10 +4,11 @@
 	import type { Credential } from '$lib/types/notebook';
 	import Heading from './Heading.svelte';
 
-	// Empty slots until real certificates arrive. Nothing here is an achievement claim.
-	const slots: { kind: Credential['kind']; data?: Credential }[] = credentials.length
-		? credentials.map((data) => ({ kind: data.kind, data }))
-		: [{ kind: 'certification' }, { kind: 'win' }, { kind: 'talk' }];
+	// A kind with nothing in it keeps an empty slot. An empty slot claims no achievement.
+	const slots: { kind: Credential['kind']; data?: Credential }[] = (['certification', 'win', 'talk'] as const).flatMap((kind) => {
+		const found = credentials.filter((c) => c.kind === kind);
+		return found.length ? found.map((data) => ({ kind, data })) : [{ kind }];
+	});
 	let selected = $state(0);
 	const current = $derived(slots[selected]);
 </script>
@@ -31,7 +32,7 @@
 				<dt>title</dt><dd>{current.data?.title ?? '—'}</dd>
 				<dt>issuer</dt><dd>{current.data?.issuer ?? '—'}</dd>
 				<dt>date</dt><dd>{current.data?.date ?? '—'}</dd>
-				<dt>what I learned</dt><dd>{current.data?.learned ?? '—'}</dd>
+				<dt>what I learned</dt><dd>{#if current.data && !current.data.learned}<span class="pending">to be added</span>{:else}{current.data?.learned ?? '—'}{/if}</dd>
 				<dt>verify</dt>
 				<dd>{#if current.data?.link}<a href={current.data.link} target="_blank" rel="noopener">verify credential ↗</a>{:else}—{/if}</dd>
 			</dl>
