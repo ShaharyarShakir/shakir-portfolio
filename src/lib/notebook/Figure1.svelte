@@ -1,0 +1,132 @@
+<script lang="ts">
+	import type { Component } from 'svelte';
+	import { onMount } from 'svelte';
+	import Chip from './Chip.svelte';
+
+	let Stage = $state.raw<Component<Record<string, unknown>>>();
+	let frame: HTMLElement;
+	let visible = $state(false);
+	let still = $state(false);
+	let phase = $state('');
+	let part = $state<string | null>(null);
+	let run = $state(0);
+	let pointer = $state({ x: 0, y: 0 });
+	let label = $state({ x: 0, y: 0 });
+
+	// The SVG sketch is what renders first, and what stays without WebGL.
+	onMount(() => {
+		const motion = matchMedia('(prefers-reduced-motion: reduce)');
+		const readMotion = () => (still = motion.matches);
+		readMotion();
+		motion.addEventListener('change', readMotion);
+
+		let observer: IntersectionObserver | undefined;
+		if (document.createElement('canvas').getContext('webgl2')) {
+			let loading = false;
+			observer = new IntersectionObserver(
+				([entry]) => {
+					visible = entry.isIntersecting;
+					if (visible && !loading) {
+						loading = true;
+						import('$lib/3d/fig1/ChipStage.svelte').then(
+							(module) => (Stage = module.default as unknown as Component<Record<string, unknown>>),
+							() => (loading = false),
+						);
+					}
+				},
+				{ threshold: 0.2 },
+			);
+			observer.observe(frame);
+		}
+
+		return () => {
+			observer?.disconnect();
+			motion.removeEventListener('change', readMotion);
+		};
+	});
+
+	function move(event: PointerEvent) {
+		const box = frame.getBoundingClientRect();
+		label = { x: event.clientX - box.left, y: event.clientY - box.top };
+		pointer = { x: label.x / box.width - 0.5, y: label.y / box.height - 0.5 };
+	}
+
+	function leave() {
+		pointer = { x: 0, y: 0 };
+		part = null;
+	}
+</script>
+
+<figure id="fig-1">
+	<div
+		class="plate"
+		bind:this={frame}
+		onpointermove={move}
+		onpointerleave={leave}
+		role="img"
+		aria-label="Fig. 1: a CPU chip on a circuit board, with data flowing in and out along its traces."
+	>
+		{#if Stage}
+			<Stage {visible} {still} {pointer} {run} onphase={(p: string) => (phase = p)} onpart={(p: string | null) => (part = p)} />
+		{:else}
+			<div class="fallback"><Chip /></div>
+		{/if}
+		{#if part}
+			<span class="hand note" style="left:{label.x}px; top:{label.y}px">{part}</span>
+		{/if}
+	</div>
+	<figcaption>
+		<div>
+			<span class="hand">fig. 1 — systems</span>
+			<p class="muted">A CPU chip, with data pulsing along its traces.</p>
+		</div>
+		{#if Stage}
+			<span class="mono phase" aria-hidden="true">{phase}</span>
+			{#if !still}<button class="btn" onclick={() => run++}>sketch again</button>{/if}
+		{/if}
+	</figcaption>
+</figure>
+
+<style>
+	figure {
+		margin-top: 28px;
+	}
+	.plate {
+		position: relative;
+		height: clamp(240px, min(62svh, 80vw), 600px);
+		border: 1px solid var(--grid);
+		touch-action: pan-y;
+	}
+	.fallback {
+		height: 100%;
+		display: grid;
+		place-items: center;
+		padding: 16px;
+	}
+	.fallback :global(svg) {
+		max-height: 100%;
+		max-width: 520px;
+	}
+	.note {
+		position: absolute;
+		transform: translate(-50%, -130%) rotate(-3deg);
+		white-space: nowrap;
+		pointer-events: none;
+		background: var(--paper);
+		padding: 0 6px;
+	}
+	figcaption {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 20px;
+		margin-top: 8px;
+	}
+	figcaption > div {
+		margin-right: auto;
+	}
+	.phase {
+		color: var(--graphite);
+		font-size: 13px;
+	}
+</style>

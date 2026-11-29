@@ -1,8 +1,8 @@
 <script lang="ts">
+	import Figure1 from './Figure1.svelte';
 	import Heading from './Heading.svelte';
 
 	const figures = [
-		['Systems', 'A CPU chip, with data pulsing along its traces.'],
 		['Full-stack', 'A server rack and a database, with request packets flowing.'],
 		['Web + mobile', 'Browser windows and phones showing my project screenshots.'],
 		['AI', 'Tokens flowing into a transformer as attention lines draw.'],
@@ -14,12 +14,13 @@
 
 <section id="journey" class="wrap section">
 	<Heading id="journey" note="seven figures, sketched then compiled" />
+	<Figure1 />
 	<div class="grid-cards">
 		{#each figures as [title, caption], i}
-			<figure id="fig-{i + 1}">
+			<figure id="fig-{i + 2}">
 				<div class="plate"><span class="pending">3D figure to come</span></div>
 				<figcaption>
-					<span class="hand">fig. {i + 1} — {title.toLowerCase()}</span>
+					<span class="hand">fig. {i + 2} — {title.toLowerCase()}</span>
 					<p class="muted">{caption}</p>
 				</figcaption>
 			</figure>
