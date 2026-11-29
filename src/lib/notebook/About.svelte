@@ -1,7 +1,31 @@
 <script lang="ts">
 	import { about, principles } from '$lib/data/about';
 	import { profileData } from '$lib/data/profile';
+	import { onMount } from 'svelte';
 	import Heading from './Heading.svelte';
+	import Polaroid from './Polaroid.svelte';
+
+	// Splitting on a captured group puts the phrases at the odd positions.
+	const bio = about.bio.split(new RegExp(`(${about.underline.join('|')})`));
+
+	// Underlined in the prerendered page; erased only if they can be drawn again.
+	let text: HTMLElement;
+	let erased = $state(false);
+
+	onMount(() => {
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		erased = true;
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (!entry.isIntersecting) return;
+				erased = false;
+				observer.disconnect();
+			},
+			{ threshold: 0.6 },
+		);
+		observer.observe(text);
+		return () => observer.disconnect();
+	});
 
 	const spec = [
 		['name', about.name],
@@ -17,12 +41,11 @@
 <section id="about" class="wrap section">
 	<Heading id="about" title="Hi, I'm Shaharyar" />
 	<div class="layout">
-		<figure class="polaroid">
-			<img src={about.photo} alt={about.name} width="420" height="540" />
-			<figcaption>that's me</figcaption>
-		</figure>
+		<Polaroid src={about.photo} name={about.name} caption="that's me" />
 		<div>
-			<p class="bio">{about.bio}</p>
+			<p class="bio" class:erased bind:this={text}>
+				{#each bio as part, i}{#if i % 2}<span class="u" style:--i={(i - 1) / 2}>{part}</span>{:else}{part}{/if}{/each}
+			</p>
 			<aside class="sticky">
 				<div class="mono">CURRENTLY</div>
 				{#each profileData.currently as item}
@@ -59,34 +82,18 @@
 		margin-top: 40px;
 		align-items: start;
 	}
-	.polaroid {
-		background: #fbfaf6;
-		border: 1px solid var(--grid);
-		padding: 14px 14px 12px;
-		transform: rotate(-3deg);
-		text-align: center;
-	}
-	.polaroid img {
-		display: block;
-		width: 100%;
-		height: auto;
-		aspect-ratio: 1;
-		object-fit: cover;
-		object-position: top;
-		background: #ebe6da;
-	}
-	:global(.dark) .polaroid img {
-		background: #201e16;
-	}
-	figcaption {
-		font-family: var(--hand);
-		font-size: 30px;
-		color: #1c1b19;
-		margin-top: 8px;
-	}
 	.bio {
 		font-size: clamp(18px, 1.6vw, 21px);
 		line-height: 1.8;
+	}
+	.u {
+		background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 100% 2px;
+		/* Starts as the photo is coming through, one phrase after another. */
+		transition: background-size 0.8s calc(1.2s + var(--i) * 0.45s) ease;
+	}
+	.erased .u {
+		background-size: 0% 2px;
+		transition: none;
 	}
 	.sticky {
 		background: var(--sticky);
@@ -122,10 +129,6 @@
 	@media (max-width: 760px) {
 		.layout {
 			grid-template-columns: 1fr;
-		}
-		.polaroid {
-			max-width: 300px;
-			justify-self: center;
 		}
 	}
 </style>

@@ -11,6 +11,8 @@
 	--blue: #2b4bb0;
 	--sticky: #f6e7a8;
 	--sticky-ink: #3b3418;
+	--polaroid: #fbfaf6;
+	--tape: rgba(217, 72, 31, 0.22);
 	--serif: 'Fraunces', Georgia, serif;
 	--sans: 'IBM Plex Sans', system-ui, sans-serif;
 	--mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -33,6 +35,8 @@
 	--blue: #7d96ea;
 	--sticky: #5a4d1f;
 	--sticky-ink: #f3e7b8;
+	--polaroid: #e9e4d6;
+	--tape: rgba(255, 106, 61, 0.3);
 	color-scheme: dark;
 }
 

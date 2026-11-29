@@ -8,6 +8,8 @@ export const about: AboutData = {
   tagline: 'I sketch it, build it, and ship it, at every layer of the stack.',
   bio: profileData.lead,
   location: 'Pakistan',
+  // Phrases of the bio that get pencil underlines.
+  underline: ['CS student and hands-on builder', 'DevOps, MLOps, Full-Stack Web, and React Native', 'shipping real things'],
   photo: '/images/avatar-cutout.png',
   availability: 'Remote roles & Internships',
   graduationYear: 2028,

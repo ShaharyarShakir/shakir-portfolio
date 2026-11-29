@@ -1,6 +1,7 @@
 export type Layer = 'systems' | 'full-stack' | 'web' | 'mobile' | 'ai' | 'mlops' | 'devops';
 
 export interface AboutData {
+  underline: string[];
   name: string;
   initials: string;
   title: string;
