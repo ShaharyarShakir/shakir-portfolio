@@ -1,0 +1,28 @@
+# The Lab Notebook
+
+Rebuild of this portfolio as an engineer's lab notebook. "Sketch it. Build it. Ship it."
+`docs/BRIEF.md` is the spec; `docs/*-reference.html` define look and behaviour. Read the matching
+reference before building a section. Placeholder data in the references is fake.
+
+`.gemini/Agents.md` describes an earlier "Day ↔ Night" idea. The brief replaces it.
+
+## Content
+- Real content only, from `src/lib/data/`. Never invent achievements, numbers, dates or experience; ask.
+- Rewriting existing text in the notebook voice needs approval first.
+- A section with no real content stays hidden.
+
+## Design
+- Light: paper #f3f0e8, ink #1c1b19, graphite #5b5850, grid #dcd6c7, card #ebe6da, accent #d9481f, cert blue #2b4bb0.
+- Dark: paper #17160f, ink #ece6d6, graphite #9b968a, grid #2a2820, card #201e16, accent #ff6a3d, blue #7d96ea.
+- Fraunces (headings), IBM Plex Sans (body), IBM Plex Mono (labels, code), Reenie Beanie (short margin notes only).
+- One set of CSS variables, shared with the 3D materials. Accent used sparingly.
+- No neon terminal, purple/blue gradients, glassmorphism, glowing blobs, Inter/Space Grotesk/JetBrains Mono, emoji icons.
+- 60fps, readable before 3D loads, reduced motion respected, WCAG AA in both themes.
+- Photo: `static/images/avatar-cutout.png` (transparent) over a theme token.
+
+## Working
+- Work on `rebuild`. `main` is the live site. Never force-push, rewrite history or delete files without asking.
+- Package manager: bun. Dev server: `bun run dev --port 5173`.
+- After each section and each 3D figure, stop and show it. Check it in the browser against its reference.
+- Commit after each working phase. Checks: `bun run check`, `bun run lint`, `bun run build`.
+- Old versions: `scripts/archive-version.sh <tag> <vN>` writes `static/versions/vN/` (generated; don't edit).

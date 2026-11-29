@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+	<head><meta name="robots" content="noindex">
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/jpg" href="/versions/v2/images/avatar.jpg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#040612" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#040612" media="(prefers-color-scheme: dark)" />
+		<link rel="preconnect" href="https://cdn.simpleicons.org" crossorigin />
+		<link rel="dns-prefetch" href="https://cdn.simpleicons.org" />
+		<link href="/versions/v2/_app/immutable/entry/start.DHOh0_3C.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/NNPpgl1g.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/ByNLz2hM.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/CKCzpNDO.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/entry/app.ClvHMl6k.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/xihTtKlq.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/nodes/0.CzCaupE-.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/DWxn8li7.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/CZzCKr0M.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/Dqk6ucYK.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/CRmFChqA.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/nodes/5.CscOLbff.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/1LsqPEt7.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/C2U3sSLf.js" rel="modulepreload">
+		<!--ie66xt--><meta name="description" content="Architecture techniques for handling 10,000+ requests per second using Redis distributed caching layer, cache stampede protection, and PostgreSQL connection pooling."/> <meta name="keywords" content="Shaharyar Shakir, Web Developer Pakistan, DevOps Engineer Pakistan, MLOps Specialist, React Native Mobile Developer, Full Stack Web Development, Cloud Infrastructure, Docker, Kubernetes, SvelteKit, TypeScript, Python, Software Engineer Portfolio"/> <meta name="author" content="Shaharyar Shakir"/> <link rel="canonical" href="https://shaharyarshakir.dev"/> <meta name="geo.region" content="PK"/> <meta name="geo.placename" content="Pakistan"/> <meta name="address" content="Pakistan"/> <meta property="og:type" content="article"/> <meta property="og:title" content="Scaling High-Throughput APIs with Redis Caching &amp; Database Connection Pooling | Shaharyar Shakir"/> <meta property="og:description" content="Architecture techniques for handling 10,000+ requests per second using Redis distributed caching layer, cache stampede protection, and PostgreSQL connection pooling."/> <meta property="og:image" content="/versions/v2/images/avatar.jpg"/> <meta property="og:url" content="https://shaharyarshakir.dev"/> <meta property="og:site_name" content="Shaharyar Shakir — Web Dev, DevOps &amp; MLOps Services"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:title" content="Scaling High-Throughput APIs with Redis Caching &amp; Database Connection Pooling | Shaharyar Shakir"/> <meta name="twitter:description" content="Architecture techniques for handling 10,000+ requests per second using Redis distributed caching layer, cache stampede protection, and PostgreSQL connection pooling."/> <meta name="twitter:image" content="/versions/v2/images/avatar.jpg"/> <!--[0--><script type="application/ld+json">
+      {@html JSON.stringify(jsonLd)}
+    </script><!----><!--]--><!----><title>Scaling High-Throughput APIs with Redis Caching &amp; Database Connection Pooling | Shaharyar Shakir</title>
+		<link href="/versions/v2/_app/immutable/assets/0.DURuc6_e.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><div class="relative bg-[#071322] dark:bg-[#08090D] min-h-screen overflow-x-hidden"><div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#071322] dark:bg-[#08090D] transition-colors duration-600" aria-hidden="true"><!--[-1--><!--]--> <div class="absolute inset-0 pointer-events-none transition-all duration-800 bg-[radial-gradient(circle_at_75%_15%,rgba(245,251,255,0.48)_0%,rgba(200,234,255,0.28)_35%,rgba(157,222,255,0.12)_60%,transparent_80%),radial-gradient(circle_at_20%_85%,rgba(7,19,34,0.65)_0%,transparent_70%)] dark:bg-[radial-gradient(circle_at_25%_18%,rgba(198,168,92,0.28)_0%,rgba(128,96,42,0.20)_25%,rgba(58,37,12,0.14)_50%,transparent_75%),radial-gradient(circle_at_80%_85%,rgba(8,9,13,0.85)_0%,transparent_60%)]"></div></div><!----> <div class="top-0 right-0 left-0 z-50 fixed flex justify-center pointer-events-none"><div class="px-4 pt-2 w-full max-w-4xl pointer-events-auto"><nav class="flex items-center justify-between transition-all duration-500 ease-out border-none w-[92%] px-6 py-2 rounded-none"><a href="/versions/v2/" aria-label="Home" class="flex items-center shrink-0 no-underline group"><div class="relative flex items-center justify-center transition-all duration-400 ease-out w-12 h-12"><div class="absolute -inset-1 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 dark:from-amber-600 dark:via-yellow-500 dark:to-amber-400 opacity-45 dark:opacity-40 blur-sm animate-aura-spin transition-all duration-300 group-hover:opacity-95 group-hover:blur-md group-hover:scale-110"></div> <img src="/versions/v2/images/avatar.jpg" alt="Shaharyar Shakir" class="relative z-10 w-full h-full rounded-full object-cover border-2 border-white dark:border-slate-900 shadow-sm transition-transform duration-350 ease-out group-hover:scale-110 group-hover:rotate-6"/> <span class="absolute z-20 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900 animate-status-pulse w-2.5 h-2.5 bottom-0.5 right-0.5" title="Available for work"></span></div></a> <div class="hidden md:flex gap-6 items-center font-medium text-slate-700 dark:text-slate-200"><a href="/versions/v2/about" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">About <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <a href="/versions/v2/project" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">Projects <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <a href="/versions/v2/blog" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">Blog <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <a href="/versions/v2/contact" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">Contact <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <button class="btn btn-ghost btn-circle btn-sm relative text-slate-700 dark:text-slate-200 border border-slate-300/60 dark:border-amber-400/20 hover:scale-110 active:scale-95 transition-all duration-300 group overflow-hidden" aria-label="Toggle celestial day night theme" title="Switch to Night (Dark) mode"><div class="absolute -inset-1 rounded-full bg-radial from-amber-400/40 dark:from-indigo-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div> <div class="relative z-10 flex items-center justify-center transition-transform duration-450"><!--[-1--><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-sky-700"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><!--]--></div></button><!----></div> <div class="md:hidden flex items-center gap-2"><button class="btn btn-ghost btn-circle btn-sm relative text-slate-700 dark:text-slate-200 border border-slate-300/60 dark:border-amber-400/20 hover:scale-110 active:scale-95 transition-all duration-300 group overflow-hidden" aria-label="Toggle celestial day night theme" title="Switch to Night (Dark) mode"><div class="absolute -inset-1 rounded-full bg-radial from-amber-400/40 dark:from-indigo-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div> <div class="relative z-10 flex items-center justify-center transition-transform duration-450"><!--[-1--><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-sky-700"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><!--]--></div></button><!----> <button class="btn btn-ghost btn-circle btn-sm text-slate-700 dark:text-slate-200" aria-label="Open navigation"><svg width="22" height="18" viewBox="0 0 22 18" fill="none"><line x1="1" y1="3" x2="21" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="1" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="1" y1="15" x2="21" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line></svg></button></div></nav></div></div> <!--[-1--><!--]--> <div class="fixed top-0 right-0 z-50 w-72 h-dvh flex flex-col p-8 pt-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-l border-slate-200 dark:border-slate-800 shadow-2xl transition-transform duration-300 ease-out translate-x-full"><button class="btn btn-ghost btn-circle btn-sm absolute top-5 right-5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><line x1="2" y1="2" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="18" y1="2" x2="2" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line></svg></button> <nav class="flex flex-col mt-4 divide-y divide-slate-200/60 dark:divide-slate-800"><a href="/versions/v2/about" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">About <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a> <a href="/versions/v2/project" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">Projects <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a> <a href="/versions/v2/blog" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">Blog <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a> <a href="/versions/v2/contact" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">Contact <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></nav></div><!----> <div class="relative mx-auto w-full max-w-4xl min-h-screen z-10 bg-[var(--bg-card)] text-[var(--text-primary)] backdrop-blur-xl border-x border-sky-300/40 dark:border-amber-400/20 shadow-2xl shadow-sky-950/20 dark:shadow-amber-500/10"><main class="px-4 md:px-8 pt-20 pb-10"><!----><div class="animate-page-fade-slide"><!--[--><!--[0--><!----> <div class="py-8 pb-16 max-w-2xl mx-auto relative"><a href="/versions/v2/blog" class="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] no-underline mb-8 hover:-translate-x-1 transition-all duration-200"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"></path></svg> all posts</a> <header class="mb-10 pb-8 border-b border-[var(--border)]"><div class="flex items-center gap-2 mb-3 text-xs text-[var(--text-muted)]"><span>July 12, 2026</span> <span>·</span> <span>3 min read</span></div> <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight leading-snug mb-3">Scaling High-Throughput APIs with Redis Caching &amp; Database Connection Pooling</h1> <p class="text-base leading-relaxed text-[var(--text-secondary)] mb-4">Architecture techniques for handling 10,000+ requests per second using Redis distributed caching layer, cache stampede protection, and PostgreSQL connection pooling.</p> <div class="flex flex-wrap gap-1.5"><!--[--><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">fullstack</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">redis</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">performance</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">api</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">nodejs</span><!--]--></div></header> <article class="prose-article text-[var(--text-primary)]"><!----><h2 id="the-database-bottleneck-at-scale">The Database Bottleneck at Scale</h2><p>When application traffic spikes, primary SQL relational databases hit connection and CPU limits. Executing expensive multi-table JOIN operations on every incoming HTTP request degrades system response times from 30ms to 4000ms+.</p>
+<p>To maintain ultra-low latency, high-throughput systems deploy an in-memory <strong>Redis Caching Layer</strong> combined with <strong>PgBouncer Connection Pooling</strong>.</p>
+<h2 id="high-throughput-caching-architecture">High-Throughput Caching Architecture</h2>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">plaintext</span>
+        <button class="copy-btn" data-code="%20%20Incoming%20API%20Traffic%20(10%2C000%20req%2Fsec)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20v%0A%20%20%20%20%20%20%20%5B%20Node.js%20API%20Cluster%20%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%20%20%20%20%20%201.%20Query%20Redis%20Cache%0A%20%20%20%20%20%20%20%20%E2%94%8C%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%B4%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%90%0A%20%20%20%20Cache%20HIT%20%20%20%20%20%20%20%20%20%20%20Cache%20MISS%0A%20%20(0.8ms%20response)%20%20%20%20%20%20%20%20%20%20%E2%94%82%0A%20%20%20%20%20%20%20%20%E2%94%82%20%20%20%20%20%20%20%20%20%20%20%20%202.%20Acquire%20Pooled%20Conn%0A%20%20%20%20%20%20%20%20%E2%94%82%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%E2%94%82%0A%20%20%20%20%20%20%20%20%E2%94%82%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20v%0A%20%20%20%20%20%20%20%20%E2%94%82%20%20%20%20%20%20%20%20%20%5B%20PgBouncer%20Connection%20Pool%20%5D%0A%20%20%20%20%20%20%20%20%E2%94%82%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%E2%94%82%0A%20%20%20%20%20%20%20%20%E2%94%82%20%20%20%20%20%20%20%20%20%20%20%20%203.%20Query%20Postgres%20DB%0A%20%20%20%20%20%20%20%20%E2%94%82%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%E2%94%82%0A%20%20%20%20%20%20%20%20%E2%94%82%20%20%20%20%20%20%20%20%20%20%20%20%204.%20Populate%20Redis%20Cache%20(TTL)%0A%20%20%20%20%20%20%20%20%E2%94%94%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%98">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-plaintext">  Incoming API Traffic (10,000 req/sec)
+                  |
+                  v
+       [ Node.js API Cluster ]
+                  |
+        1. Query Redis Cache
+        ┌─────────┴─────────┐
+    Cache HIT           Cache MISS
+  (0.8ms response)          │
+        │             2. Acquire Pooled Conn
+        │                   │
+        │                   v
+        │         [ PgBouncer Connection Pool ]
+        │                   │
+        │             3. Query Postgres DB
+        │                   │
+        │             4. Populate Redis Cache (TTL)
+        └───────────────────┘</code></pre>
+    </div>
+  <h2 id="step-1-cache-aside-pattern-with-mutex-stampede-prevention">Step 1 — Cache-Aside Pattern with Mutex (Stampede Prevention)</h2><p>Implement the Cache-Aside pattern enhanced with locks to avoid <strong>Cache Stampedes</strong> (where 1,000 simultaneous cache misses overload the database concurrently):</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">typescript</span>
+        <button class="copy-btn" data-code="import%20%7B%20createClient%20%7D%20from%20'redis'%3B%0Aimport%20%7B%20Pool%20%7D%20from%20'pg'%3B%0A%0Aconst%20redis%20%3D%20createClient(%7B%20url%3A%20process.env.REDIS_URL%20%7C%7C%20'redis%3A%2F%2Flocalhost%3A6379'%20%7D)%3B%0Aredis.connect()%3B%0A%0Aconst%20pgPool%20%3D%20new%20Pool(%7B%0A%20%20host%3A%20process.env.DB_HOST%20%7C%7C%20'localhost'%2C%0A%20%20port%3A%205432%2C%0A%20%20user%3A%20'app_user'%2C%0A%20%20password%3A%20'db_password'%2C%0A%20%20database%3A%20'production_db'%2C%0A%20%20max%3A%2020%2C%20%2F%2F%20Connection%20pool%20limit%0A%20%20idleTimeoutMillis%3A%2030000%2C%0A%7D)%3B%0A%0Aexport%20async%20function%20getCachedData%3CT%3E(%0A%20%20cacheKey%3A%20string%2C%0A%20%20ttlSeconds%3A%20number%2C%0A%20%20dbQueryFn%3A%20()%20%3D%3E%20Promise%3CT%3E%0A)%3A%20Promise%3CT%3E%20%7B%0A%20%20%2F%2F%201.%20Check%20Redis%20cache%20first%0A%20%20const%20cachedVal%20%3D%20await%20redis.get(cacheKey)%3B%0A%20%20if%20(cachedVal)%20%7B%0A%20%20%20%20return%20JSON.parse(cachedVal)%20as%20T%3B%0A%20%20%7D%0A%0A%20%20%2F%2F%202.%20Acquire%20lock%20key%20to%20prevent%20cache%20stampede%0A%20%20const%20lockKey%20%3D%20%60lock%3A%24%7BcacheKey%7D%60%3B%0A%20%20const%20acquiredLock%20%3D%20await%20redis.set(lockKey%2C%20'locked'%2C%20%7B%0A%20%20%20%20NX%3A%20true%2C%0A%20%20%20%20EX%3A%205%20%2F%2F%20Lock%20expires%20in%205s%0A%20%20%7D)%3B%0A%0A%20%20if%20(!acquiredLock)%20%7B%0A%20%20%20%20%2F%2F%20Another%20worker%20is%20populating%20the%20cache%3B%20sleep%20and%20retry%0A%20%20%20%20await%20new%20Promise((res)%20%3D%3E%20setTimeout(res%2C%2050))%3B%0A%20%20%20%20return%20getCachedData(cacheKey%2C%20ttlSeconds%2C%20dbQueryFn)%3B%0A%20%20%7D%0A%0A%20%20try%20%7B%0A%20%20%20%20%2F%2F%203.%20Execute%20expensive%20DB%20query%20safely%0A%20%20%20%20const%20dbResult%20%3D%20await%20dbQueryFn()%3B%0A%0A%20%20%20%20%2F%2F%204.%20Save%20result%20into%20Redis%20with%20TTL%0A%20%20%20%20await%20redis.set(cacheKey%2C%20JSON.stringify(dbResult)%2C%20%7B%20EX%3A%20ttlSeconds%20%7D)%3B%0A%20%20%20%20return%20dbResult%3B%0A%20%20%7D%20finally%20%7B%0A%20%20%20%20await%20redis.del(lockKey)%3B%0A%20%20%7D%0A%7D">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { createClient } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;redis&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Pool</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;pg&#x27;</span>;
+
+<span class="hljs-keyword">const</span> redis = <span class="hljs-title function_">createClient</span>({ <span class="hljs-attr">url</span>: process.<span class="hljs-property">env</span>.<span class="hljs-property">REDIS_URL</span> || <span class="hljs-string">&#x27;redis://localhost:6379&#x27;</span> });
+redis.<span class="hljs-title function_">connect</span>();
+
+<span class="hljs-keyword">const</span> pgPool = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Pool</span>({
+  <span class="hljs-attr">host</span>: process.<span class="hljs-property">env</span>.<span class="hljs-property">DB_HOST</span> || <span class="hljs-string">&#x27;localhost&#x27;</span>,
+  <span class="hljs-attr">port</span>: <span class="hljs-number">5432</span>,
+  <span class="hljs-attr">user</span>: <span class="hljs-string">&#x27;app_user&#x27;</span>,
+  <span class="hljs-attr">password</span>: <span class="hljs-string">&#x27;db_password&#x27;</span>,
+  <span class="hljs-attr">database</span>: <span class="hljs-string">&#x27;production_db&#x27;</span>,
+  <span class="hljs-attr">max</span>: <span class="hljs-number">20</span>, <span class="hljs-comment">// Connection pool limit</span>
+  <span class="hljs-attr">idleTimeoutMillis</span>: <span class="hljs-number">30000</span>,
+});
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> getCachedData&lt;T&gt;(
+  <span class="hljs-attr">cacheKey</span>: <span class="hljs-built_in">string</span>,
+  <span class="hljs-attr">ttlSeconds</span>: <span class="hljs-built_in">number</span>,
+  <span class="hljs-attr">dbQueryFn</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">Promise</span>&lt;T&gt;
+): <span class="hljs-title class_">Promise</span>&lt;T&gt; {
+  <span class="hljs-comment">// 1. Check Redis cache first</span>
+  <span class="hljs-keyword">const</span> cachedVal = <span class="hljs-keyword">await</span> redis.<span class="hljs-title function_">get</span>(cacheKey);
+  <span class="hljs-keyword">if</span> (cachedVal) {
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(cachedVal) <span class="hljs-keyword">as</span> T;
+  }
+
+  <span class="hljs-comment">// 2. Acquire lock key to prevent cache stampede</span>
+  <span class="hljs-keyword">const</span> lockKey = <span class="hljs-string">`lock:<span class="hljs-subst">${cacheKey}</span>`</span>;
+  <span class="hljs-keyword">const</span> acquiredLock = <span class="hljs-keyword">await</span> redis.<span class="hljs-title function_">set</span>(lockKey, <span class="hljs-string">&#x27;locked&#x27;</span>, {
+    <span class="hljs-attr">NX</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-attr">EX</span>: <span class="hljs-number">5</span> <span class="hljs-comment">// Lock expires in 5s</span>
+  });
+
+  <span class="hljs-keyword">if</span> (!acquiredLock) {
+    <span class="hljs-comment">// Another worker is populating the cache; sleep and retry</span>
+    <span class="hljs-keyword">await</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">res</span>) =&gt;</span> <span class="hljs-built_in">setTimeout</span>(res, <span class="hljs-number">50</span>));
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_">getCachedData</span>(cacheKey, ttlSeconds, dbQueryFn);
+  }
+
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-comment">// 3. Execute expensive DB query safely</span>
+    <span class="hljs-keyword">const</span> dbResult = <span class="hljs-keyword">await</span> <span class="hljs-title function_">dbQueryFn</span>();
+
+    <span class="hljs-comment">// 4. Save result into Redis with TTL</span>
+    <span class="hljs-keyword">await</span> redis.<span class="hljs-title function_">set</span>(cacheKey, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(dbResult), { <span class="hljs-attr">EX</span>: ttlSeconds });
+    <span class="hljs-keyword">return</span> dbResult;
+  } <span class="hljs-keyword">finally</span> {
+    <span class="hljs-keyword">await</span> redis.<span class="hljs-title function_">del</span>(lockKey);
+  }
+}</code></pre>
+    </div>
+  <h2 id="step-2-high-performance-fastify-api-route">Step 2 — High-Performance Fastify API Route</h2><p>Build an optimized HTTP route utilizing the caching engine:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">typescript</span>
+        <button class="copy-btn" data-code="import%20Fastify%20from%20'fastify'%3B%0Aimport%20%7B%20getCachedData%20%7D%20from%20'.%2FcacheEngine'%3B%0Aimport%20%7B%20pgPool%20%7D%20from%20'.%2Fdb'%3B%0A%0Aconst%20app%20%3D%20Fastify(%7B%20logger%3A%20true%20%7D)%3B%0A%0Aapp.get('%2Fapi%2Fv1%2Fproducts%2F%3Aid'%2C%20async%20(request%2C%20reply)%20%3D%3E%20%7B%0A%20%20const%20%7B%20id%20%7D%20%3D%20request.params%20as%20%7B%20id%3A%20string%20%7D%3B%0A%20%20const%20cacheKey%20%3D%20%60product%3A%24%7Bid%7D%60%3B%0A%0A%20%20try%20%7B%0A%20%20%20%20const%20product%20%3D%20await%20getCachedData(cacheKey%2C%20300%2C%20async%20()%20%3D%3E%20%7B%0A%20%20%20%20%20%20const%20%7B%20rows%20%7D%20%3D%20await%20pgPool.query(%0A%20%20%20%20%20%20%20%20'SELECT%20id%2C%20name%2C%20price%2C%20stock%2C%20specs%20FROM%20products%20WHERE%20id%20%3D%20%241'%2C%0A%20%20%20%20%20%20%20%20%5Bid%5D%0A%20%20%20%20%20%20)%3B%0A%20%20%20%20%20%20return%20rows%5B0%5D%3B%0A%20%20%20%20%7D)%3B%0A%0A%20%20%20%20if%20(!product)%20%7B%0A%20%20%20%20%20%20return%20reply.status(404).send(%7B%20error%3A%20'Product%20not%20found'%20%7D)%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20return%20reply.header('X-Cache-Status'%2C%20'HIT').send(product)%3B%0A%20%20%7D%20catch%20(err)%20%7B%0A%20%20%20%20app.log.error(err)%3B%0A%20%20%20%20return%20reply.status(500).send(%7B%20error%3A%20'Internal%20Server%20Error'%20%7D)%3B%0A%20%20%7D%0A%7D)%3B%0A%0Aapp.listen(%7B%20port%3A%203000%2C%20host%3A%20'0.0.0.0'%20%7D%2C%20()%20%3D%3E%20%7B%0A%20%20console.log('Fastify%20API%20cluster%20listening%20on%20port%203000')%3B%0A%7D)%3B">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> <span class="hljs-title class_">Fastify</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;fastify&#x27;</span>;
+<span class="hljs-keyword">import</span> { getCachedData } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./cacheEngine&#x27;</span>;
+<span class="hljs-keyword">import</span> { pgPool } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./db&#x27;</span>;
+
+<span class="hljs-keyword">const</span> app = <span class="hljs-title class_">Fastify</span>({ <span class="hljs-attr">logger</span>: <span class="hljs-literal">true</span> });
+
+app.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;/api/v1/products/:id&#x27;</span>, <span class="hljs-title function_">async</span> (request, reply) =&gt; {
+  <span class="hljs-keyword">const</span> { id } = request.<span class="hljs-property">params</span> <span class="hljs-keyword">as</span> { <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span> };
+  <span class="hljs-keyword">const</span> cacheKey = <span class="hljs-string">`product:<span class="hljs-subst">${id}</span>`</span>;
+
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">const</span> product = <span class="hljs-keyword">await</span> <span class="hljs-title function_">getCachedData</span>(cacheKey, <span class="hljs-number">300</span>, <span class="hljs-title function_">async</span> () =&gt; {
+      <span class="hljs-keyword">const</span> { rows } = <span class="hljs-keyword">await</span> pgPool.<span class="hljs-title function_">query</span>(
+        <span class="hljs-string">&#x27;SELECT id, name, price, stock, specs FROM products WHERE id = $1&#x27;</span>,
+        [id]
+      );
+      <span class="hljs-keyword">return</span> rows[<span class="hljs-number">0</span>];
+    });
+
+    <span class="hljs-keyword">if</span> (!product) {
+      <span class="hljs-keyword">return</span> reply.<span class="hljs-title function_">status</span>(<span class="hljs-number">404</span>).<span class="hljs-title function_">send</span>({ <span class="hljs-attr">error</span>: <span class="hljs-string">&#x27;Product not found&#x27;</span> });
+    }
+
+    <span class="hljs-keyword">return</span> reply.<span class="hljs-title function_">header</span>(<span class="hljs-string">&#x27;X-Cache-Status&#x27;</span>, <span class="hljs-string">&#x27;HIT&#x27;</span>).<span class="hljs-title function_">send</span>(product);
+  } <span class="hljs-keyword">catch</span> (err) {
+    app.<span class="hljs-property">log</span>.<span class="hljs-title function_">error</span>(err);
+    <span class="hljs-keyword">return</span> reply.<span class="hljs-title function_">status</span>(<span class="hljs-number">500</span>).<span class="hljs-title function_">send</span>({ <span class="hljs-attr">error</span>: <span class="hljs-string">&#x27;Internal Server Error&#x27;</span> });
+  }
+});
+
+app.<span class="hljs-title function_">listen</span>({ <span class="hljs-attr">port</span>: <span class="hljs-number">3000</span>, <span class="hljs-attr">host</span>: <span class="hljs-string">&#x27;0.0.0.0&#x27;</span> }, <span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Fastify API cluster listening on port 3000&#x27;</span>);
+});</code></pre>
+    </div>
+  <h2 id="step-3-pgbouncer-connection-pooling-configuration-pgbouncerini">Step 3 — PgBouncer Connection Pooling Configuration (`pgbouncer.ini`)</h2><p>Manage thousands of transient API client queries using PgBouncer transaction pooling:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">ini</span>
+        <button class="copy-btn" data-code="%5Bdatabases%5D%0Aproduction_db%20%3D%20host%3D127.0.0.1%20port%3D5432%20dbname%3Dproduction_db%0A%0A%5Bpgbouncer%5D%0Alisten_addr%20%3D%200.0.0.0%0Alisten_port%20%3D%206432%0Aauth_type%20%3D%20md5%0Aauth_file%20%3D%20%2Fetc%2Fpgbouncer%2Fuserlist.txt%0A%0A%23%20Transaction%20pooling%20maps%20client%20queries%20to%20a%20small%20pool%20of%20persistent%20DB%20connections%0Apool_mode%20%3D%20transaction%0Amax_client_conn%20%3D%205000%0Adefault_pool_size%20%3D%2025%0Amin_pool_size%20%3D%2010%0Areserve_pool_size%20%3D%205">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-ini"><span class="hljs-section">[databases]</span>
+<span class="hljs-attr">production_db</span> = host=<span class="hljs-number">127.0</span>.<span class="hljs-number">0.1</span> port=<span class="hljs-number">5432</span> dbname=production_db
+
+<span class="hljs-section">[pgbouncer]</span>
+<span class="hljs-attr">listen_addr</span> = <span class="hljs-number">0.0</span>.<span class="hljs-number">0.0</span>
+<span class="hljs-attr">listen_port</span> = <span class="hljs-number">6432</span>
+<span class="hljs-attr">auth_type</span> = md5
+<span class="hljs-attr">auth_file</span> = /etc/pgbouncer/userlist.txt
+
+<span class="hljs-comment"># Transaction pooling maps client queries to a small pool of persistent DB connections</span>
+<span class="hljs-attr">pool_mode</span> = transaction
+<span class="hljs-attr">max_client_conn</span> = <span class="hljs-number">5000</span>
+<span class="hljs-attr">default_pool_size</span> = <span class="hljs-number">25</span>
+<span class="hljs-attr">min_pool_size</span> = <span class="hljs-number">10</span>
+<span class="hljs-attr">reserve_pool_size</span> = <span class="hljs-number">5</span></code></pre>
+    </div>
+  <h2 id="benchmarks-performance-impact">Benchmarks & Performance Impact</h2><ul>
+<li><strong>Database CPU Utilization</strong>: Drops from 94% down to 12% under 10,000 req/sec loads.</li>
+<li><strong>p99 API Response Latency</strong>: Reduced from 420ms down to <strong>1.2ms</strong> for cache hits.</li>
+<li><strong>Connection Overhead</strong>: PgBouncer multiplexes 5,000 API clients into 25 persistent Postgres sockets.</li>
+</ul>
+<!----></article></div><!--]--><!--]--><!----></div><!----></main> <footer class="relative flex justify-between items-center mx-7 mt-16 py-6 border-t border-sky-300/40 dark:border-amber-400/20"><span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 text-sm font-medium">Built with <span aria-label="love" class="inline-block text-rose-500 animate-heartbeat">♥</span> by Shaharyar Shakir</span> <div class="flex items-center gap-5"><a href="https://github.com/ShaharyarShakir" target="_blank" rel="noopener" aria-label="GitHub" class="flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:-translate-y-0.5 duration-200"><svg width="18" height="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a> <a href="https://linkedin.com/in/shaharyar-shakir-3674a027b" target="_blank" rel="noopener" aria-label="LinkedIn" class="flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:-translate-y-0.5 duration-200"><svg width="18" height="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 8C7.32843 8 8 7.32843 8 6.5C8 5.67157 7.32843 5 6.5 5C5.67157 5 5 5.67157 5 6.5C5 7.32843 5.67157 8 6.5 8Z" fill="currentColor"></path><path d="M5 10C5 9.44772 5.44772 9 6 9H7C7.55228 9 8 9.44771 8 10V18C8 18.5523 7.55228 19 7 19H6C5.44772 19 5 18.5523 5 18V10Z" fill="currentColor"></path><path d="M11 19H12C12.5523 19 13 18.5523 13 18V13.5C13 12 16 11 16 13V18.0004C16 18.5527 16.4477 19 17 19H18C18.5523 19 19 18.5523 19 18V12C19 10 17.5 9 15.5 9C13.5 9 13 10.5 13 10.5V10C13 9.44771 12.5523 9 12 9H11C10.4477 9 10 9.44772 10 10V18C10 18.5523 10.4477 19 11 19Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M20 1C21.6569 1 23 2.34315 23 4V20C23 21.6569 21.6569 23 20 23H4C2.34315 23 1 21.6569 1 20V4C1 2.34315 2.34315 1 4 1H20ZM20 3C20.5523 3 21 3.44772 21 4V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20Z" fill="currentColor"></path></svg></a> <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter / X" class="flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:-translate-y-0.5 duration-200"><svg width="18" height="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"></path></svg></a></div></footer><!----> <div class="toast toast-end toast-bottom z-50 p-4 max-w-sm pointer-events-none" aria-live="polite"><!--[--><!--]--></div><!----></div></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_mdvkz8 = {
+						base: "/versions/v2",
+						assets: "/versions/v2"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/versions/v2/_app/immutable/entry/start.DHOh0_3C.js"),
+						import("/versions/v2/_app/immutable/entry/app.ClvHMl6k.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 5],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	<div role="note" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;padding:10px 16px;text-align:center;background:#1c1b19;color:#f3f0e8;font:14px/1.4 monospace">You're reading an older notebook (v2). <a href="/" rel="external" data-sveltekit-reload style="color:#ff6a3d">Back to the latest →</a></div></body>
+</html>
