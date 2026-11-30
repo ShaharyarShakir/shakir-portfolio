@@ -2,15 +2,17 @@
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { interactivity } from '@threlte/extras';
 	import { onDestroy } from 'svelte';
-	import { BackSide, Color, InstancedMesh, MeshBasicMaterial, Object3D, SphereGeometry, type PerspectiveCamera } from 'three';
+	import { BackSide, BoxGeometry, Color, InstancedMesh, MeshBasicMaterial, Object3D, SphereGeometry, type PerspectiveCamera } from 'three';
 	import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 	import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 	import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 	import { theme } from '$lib/notebook/theme.svelte';
-	import { BASE, DIE, inPaths, outPaths, strokes, type Point } from './geometry';
 	import { solidMaterial } from './solid';
+	import { strokes } from './strokes';
+	import type { FigureDef, Point } from './types';
 
 	let {
+		figure,
 		visible,
 		still,
 		pointer,
@@ -19,6 +21,7 @@
 		onpart,
 		comic,
 	}: {
+		figure: FigureDef;
 		visible: boolean;
 		/** Reduced motion: show the finished figure and do not animate. */
 		still: boolean;
@@ -36,11 +39,15 @@
 	const COMPILE_AT = 3.9;
 	const RUNNING_AT = 5.1;
 
+	// A canvas draws one figure for its whole life.
+	// svelte-ignore state_referenced_locally
+	const def = figure;
+
 	const { size, invalidate } = useThrelte();
 	interactivity();
 
 	const line = (wobble: number, width: number) => {
-		const geometry = new LineSegmentsGeometry().setPositions(strokes(wobble));
+		const geometry = new LineSegmentsGeometry().setPositions(strokes(def.segments, wobble));
 		const material = new LineMaterial({ linewidth: width, transparent: true });
 		const object = new LineSegments2(geometry, material);
 		return { geometry, material, object, count: geometry.attributes.instanceStart.count };
@@ -56,27 +63,30 @@
 	const body = solidMaterial();
 	const die = solidMaterial();
 
-	const PULSES = 18;
-	const dotGeometry = new SphereGeometry(2.8, 10, 8);
+	const count = def.packets.length;
+	const dotGeometry = def.shape === 'cube' ? new BoxGeometry(6, 6, 6) : new SphereGeometry(2.8, 10, 8);
 	const dotMaterial = new MeshBasicMaterial();
-	const pulses = new InstancedMesh(dotGeometry, dotMaterial, PULSES);
+	const pulses = new InstancedMesh(dotGeometry, dotMaterial, count);
 	pulses.frustumCulled = false;
 	const dummy = new Object3D();
-	// A slightly larger copy seen from inside gives each dot an ink rim.
+	// A slightly larger copy seen from inside gives each packet an ink rim.
 	const rimMaterial = new MeshBasicMaterial({ side: BackSide });
-	const rims = new InstancedMesh(dotGeometry, rimMaterial, PULSES);
+	const rims = new InstancedMesh(dotGeometry, rimMaterial, count);
 	rims.frustumCulled = false;
+	const lampGeometry = new SphereGeometry(2.4, 10, 8);
+	const lampMaterial = new MeshBasicMaterial();
 
-	function along(path: Point[], t: number) {
-		const lengths = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[2] - path[i][2]));
+	function along(path: Point[], t: number): Point {
+		const lengths = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1], p[2] - path[i][2]));
 		let left = t * lengths.reduce((a, b) => a + b, 0);
 		let i = 0;
 		while (i < lengths.length - 1 && left > lengths[i]) left -= lengths[i++];
 		const k = lengths[i] ? left / lengths[i] : 0;
 		const [a, b] = [path[i], path[i + 1]];
-		return [a[0] + (b[0] - a[0]) * k, a[2] + (b[2] - a[2]) * k];
+		return [0, 1, 2].map((n) => a[n] + (b[n] - a[n]) * k) as Point;
 	}
 
+	let running = $state(false);
 	let time = 0;
 	let phase = '';
 	const tilt = { x: 0, y: 0 };
@@ -109,18 +119,20 @@
 		loose.object.visible = comic && compiled > 0;
 		body.uniforms.uSweep.value = die.uniforms.uSweep.value = -190 + 380 * compiled;
 
-		pulses.visible = pose >= RUNNING_AT;
-		rims.visible = comic && pulses.visible;
-		for (let i = 0; i < PULSES; i++) {
-			const t = (pose * 0.42 + i / PULSES) % 1;
-			const lane = (i * 3) % inPaths.length;
-			// Half the dots arrive on the left, half leave on the right.
-			const [x, z] = along(i % 2 ? outPaths[lane] : inPaths[lane], (t * 2) % 1);
-			dummy.position.set(x, 2, z);
+		// Write `running` but never read it here: the restart effect calls paint, and would loop.
+		const live = pose >= RUNNING_AT;
+		running = live;
+		pulses.visible = live;
+		rims.visible = comic && live;
+		const lift = def.shape === 'cube' ? 4 : 2;
+		for (const [i, packet] of def.packets.entries()) {
+			const t = (pose * 0.42 + i / count) % 1;
+			const [x, y, z] = along(packet.path, (t * 2) % 1);
+			dummy.position.set(x, y + lift, z);
 			dummy.scale.setScalar(comic ? 1.25 : 1);
 			dummy.updateMatrix();
 			pulses.setMatrixAt(i, dummy.matrix);
-			dummy.scale.setScalar(1.8);
+			dummy.scale.setScalar(def.shape === 'cube' ? 1.55 : 1.8);
 			dummy.updateMatrix();
 			rims.setMatrixAt(i, dummy.matrix);
 		}
@@ -184,7 +196,10 @@
 		die.uniforms.uColor.value = token('--ink');
 		body.uniforms.uShade.value = token('--ink');
 		die.uniforms.uShade.value = token('--paper');
-		dotMaterial.color = token('--accent');
+		const colours = { accent: token('--accent'), blue: token('--blue') };
+		for (const [i, packet] of def.packets.entries()) pulses.setColorAt(i, colours[packet.colour]);
+		if (pulses.instanceColor) pulses.instanceColor.needsUpdate = true;
+		lampMaterial.color = colours.accent;
 		rimMaterial.color = token('--ink');
 		loose.material.color = token('--ink');
 		plates[0].material.color = token('--accent');
@@ -199,7 +214,7 @@
 			stroke.geometry.dispose();
 			stroke.material.dispose();
 		}
-		for (const item of [body, die, dotGeometry, dotMaterial, rimMaterial]) item.dispose();
+		for (const item of [body, die, dotGeometry, dotMaterial, rimMaterial, lampGeometry, lampMaterial]) item.dispose();
 		pulses.dispose();
 		rims.dispose();
 	});
@@ -208,7 +223,7 @@
 	const FOV = 30;
 	const distance = $derived.by(() => {
 		const half = Math.tan((FOV * Math.PI) / 360);
-		return Math.max(215 / (2 * half), 385 / (2 * half * ($size.width / $size.height || 1)));
+		return Math.max(def.frame.height / (2 * half), def.frame.width / (2 * half * ($size.width / $size.height || 1)));
 	});
 	const direction = [0.6, 0.53, 0.6];
 	const part = (name: string) => ({
@@ -232,26 +247,32 @@
 />
 
 <T.Group oncreate={(ref) => void (group = ref)}>
-	<T.Mesh position.y={BASE.height / 2} material={body} {...part('the package')}>
-		<T.BoxGeometry args={[BASE.half * 2, BASE.height, BASE.half * 2]} />
-	</T.Mesh>
-	<T.Mesh position.y={BASE.height + DIE.height / 2} material={die} {...part('the die')}>
-		<T.BoxGeometry args={[DIE.half * 2, DIE.height, DIE.half * 2]} />
-	</T.Mesh>
+	<T.Group position.y={-def.centre}>
+		{#each def.solids as solid}
+			<T.Mesh position={solid.position} material={solid.material === 'die' ? die : body} {...solid.part ? part(solid.part) : {}}>
+				{#if solid.box}
+					<T.BoxGeometry args={solid.box} />
+				{:else if solid.cylinder}
+					<T.CylinderGeometry args={[solid.cylinder[0], solid.cylinder[0], solid.cylinder[1], 48]} />
+				{/if}
+			</T.Mesh>
+		{/each}
 
-	<!-- Invisible strips so the thin traces are easy to hover. -->
-	<T.Mesh position={[-132, 0, 0]} {...part('traces — data in')}>
-		<T.BoxGeometry args={[56, 2, 170]} />
-		<T.MeshBasicMaterial visible={false} />
-	</T.Mesh>
-	<T.Mesh position={[0, 0, -132]} {...part('traces — data out')}>
-		<T.BoxGeometry args={[170, 2, 56]} />
-		<T.MeshBasicMaterial visible={false} />
-	</T.Mesh>
+		{#each def.hotspots as spot}
+			<T.Mesh position={spot.position} {...part(spot.part)}>
+				<T.BoxGeometry args={spot.box} />
+				<T.MeshBasicMaterial visible={false} />
+			</T.Mesh>
+		{/each}
 
-	{#each [...pencil, ...plates, clean, loose] as stroke (stroke.object.uuid)}
-		<T is={stroke.object} />
-	{/each}
-	<T is={rims} />
-	<T is={pulses} />
+		{#each def.lights as light}
+			<T.Mesh position={light} geometry={lampGeometry} material={lampMaterial} visible={running} />
+		{/each}
+
+		{#each [...pencil, ...plates, clean, loose] as stroke (stroke.object.uuid)}
+			<T is={stroke.object} />
+		{/each}
+		<T is={rims} />
+		<T is={pulses} />
+	</T.Group>
 </T.Group>

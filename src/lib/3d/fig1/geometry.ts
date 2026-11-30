@@ -1,6 +1,5 @@
 /** Fig. 1 as plain numbers. y is up; the chip sits on the y = 0 plane. */
-export type Point = [number, number, number];
-type Segment = [Point, Point];
+import type { FigureDef, Point, Segment } from '../figure/types';
 
 export const BASE = { half: 80, height: 24 };
 export const DIE = { half: 40, height: 18 };
@@ -68,26 +67,25 @@ const segments: Segment[] = [
 	...pads,
 ];
 
-// Seeded so the hand-drawn wobble is the same on every visit.
-let seed = 7;
-const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+const PACKETS = 18;
 
-/** Flat xyz pairs for LineSegmentsGeometry. `wobble` > 0 gives a pencil stroke. */
-export function strokes(wobble: number): number[] {
-	const out: number[] = [];
-	for (const [a, b] of segments) {
-		const length = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-		const steps = Math.max(1, Math.ceil(length / 16));
-		const at = (i: number): Point => {
-			const t = i / steps;
-			return [0, 1, 2].map((k) => a[k] + (b[k] - a[k]) * t + random() * wobble) as Point;
-		};
-		let previous = at(0);
-		for (let i = 1; i <= steps; i++) {
-			const next = at(i);
-			out.push(...previous, ...next);
-			previous = next;
-		}
-	}
-	return out;
-}
+export const chip: FigureDef = {
+	segments,
+	solids: [
+		{ position: [0, BASE.height / 2, 0], box: [BASE.half * 2, BASE.height, BASE.half * 2], material: 'body', part: 'the package' },
+		{ position: [0, BASE.height + DIE.height / 2, 0], box: [DIE.half * 2, DIE.height, DIE.half * 2], material: 'die', part: 'the die' },
+	],
+	hotspots: [
+		{ position: [-132, 0, 0], box: [56, 2, 170], part: 'traces — data in' },
+		{ position: [0, 0, -132], box: [170, 2, 56], part: 'traces — data out' },
+	],
+	// Half the dots arrive on the left, half leave on the right.
+	packets: Array.from({ length: PACKETS }, (_, i) => ({
+		path: (i % 2 ? outPaths : inPaths)[(i * 3) % inPaths.length],
+		colour: 'accent',
+	})),
+	shape: 'dot',
+	lights: [],
+	frame: { width: 385, height: 215 },
+	centre: 0,
+};

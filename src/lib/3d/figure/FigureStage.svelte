@@ -2,11 +2,11 @@
 	import { Canvas } from '@threlte/core';
 	import type { ComponentProps } from 'svelte';
 	import { NoToneMapping } from 'three';
-	import ChipScene from './ChipScene.svelte';
+	import FigureScene from './FigureScene.svelte';
 
-	let props: ComponentProps<typeof ChipScene> = $props();
+	let props: ComponentProps<typeof FigureScene> = $props();
 </script>
 
 <Canvas toneMapping={NoToneMapping} dpr={Math.min(devicePixelRatio, 2)}>
-	<ChipScene {...props} />
+	<FigureScene {...props} />
 </Canvas>
