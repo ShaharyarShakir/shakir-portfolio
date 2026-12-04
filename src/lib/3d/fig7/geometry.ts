@@ -16,7 +16,7 @@ const SHAPE: [number, number][] = [
 const NAMED = [0, 2, 4, 5, 6, 8, 10];
 
 /** The first S is the seven layers of the stack, the second the things drawn on the way here. */
-const letters = [
+export const letters = [
 	{ u: -APART, names: stack.map((layer) => layer.id) },
 	{ u: APART, names: ['chip', 'server', 'database', 'browser', 'model', 'container', 'pods'] },
 ];

@@ -15,6 +15,7 @@
 		fallback,
 		cover = false,
 		stamp = cover ? 'DEPLOYED' : '',
+		keys = [],
 	}: {
 		def: FigureDef;
 		number: number;
@@ -26,6 +27,8 @@
 		fallback: Snippet;
 		cover?: boolean;
 		stamp?: string;
+		/** The words printed in the figure, repeated as text where they are too small to read. */
+		keys?: string[];
 	} = $props();
 
 	let Stage = $state.raw<Component<Record<string, unknown>>>();
@@ -70,6 +73,7 @@
 		);
 
 		let observer: IntersectionObserver | undefined;
+		let far: IntersectionObserver | undefined;
 		if (document.createElement('canvas').getContext('webgl2')) {
 			let loading = false;
 			observer = new IntersectionObserver(
@@ -78,7 +82,8 @@
 					if (visible && !loading) {
 						loading = true;
 						import('$lib/3d/figure/FigureStage.svelte').then(
-							(module) => (Stage = module.default as unknown as Component<Record<string, unknown>>),
+							// It may have been scrolled far away again while loading.
+							(module) => loading && (Stage = module.default as unknown as Component<Record<string, unknown>>),
 							() => (loading = false),
 						);
 					}
@@ -86,11 +91,24 @@
 				{ threshold: 0.2 },
 			);
 			observer.observe(frame);
+			// Phones allow only a few live WebGL canvases, so a figure left far behind gives up its own.
+			far = new IntersectionObserver(
+				([entry]) => {
+					if (entry.isIntersecting) return;
+					loading = false;
+					Stage = undefined;
+					phase = '';
+					part = null;
+				},
+				{ rootMargin: '100% 0px' },
+			);
+			far.observe(frame);
 		} else noWebgl = true;
 
 		return () => {
 			clearTimeout(timer);
 			observer?.disconnect();
+			far?.disconnect();
 			motion.removeEventListener('change', readMotion);
 		};
 	});
@@ -132,6 +150,7 @@
 		<div>
 			<span class="hand">fig. {number} — {name}</span>
 			{#if !cover}<p class="muted">{caption}</p>{/if}
+			{#each keys as key}<p class="mono keys">{key}</p>{/each}
 		</div>
 		{#if Stage}
 			{#if !cover}<span class="mono phase" aria-hidden="true">{phase}</span>{/if}
@@ -214,6 +233,15 @@
 		border: 2px solid var(--ink);
 		box-shadow: 3px 3px 0 var(--ink);
 		padding: 4px 10px;
+	}
+	.keys {
+		display: none;
+		font-size: 12px;
+	}
+	@media (max-width: 760px) {
+		.keys {
+			display: block;
+		}
 	}
 	.phase {
 		color: var(--graphite);
