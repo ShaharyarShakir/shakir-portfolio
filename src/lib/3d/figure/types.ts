@@ -24,11 +24,18 @@ export type Screen = {
 	slides: { src: string; name: string }[];
 };
 
+/** A line of words written one at a time. The first `prompt` words are there from the start. */
+export type Sentence = {
+	prompt: number;
+	tokens: { text: string; position: Point; size: [number, number]; yaw: number; attention: Segment[] }[];
+};
+
 export type FigureDef = {
 	/** Ink lines, in drawing order. */
 	segments: Segment[];
 	solids: Solid[];
 	screens?: Screen[];
+	sentence?: Sentence;
 	/** Invisible boxes that make thin lines easy to hover. */
 	hotspots: { position: Point; box: Point; part: string }[];
 	/** One entry per moving packet: the route it repeats, and its colour token. */
