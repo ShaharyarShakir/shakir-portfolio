@@ -2,7 +2,7 @@
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { interactivity } from '@threlte/extras';
 	import { onDestroy } from 'svelte';
-	import { BackSide, BoxGeometry, Color, InstancedMesh, Mesh, MeshBasicMaterial, Object3D, SphereGeometry, SRGBColorSpace, Texture, TextureLoader, type PerspectiveCamera } from 'three';
+	import { BackSide, BoxGeometry, Color, Float32BufferAttribute, InstancedMesh, Mesh, MeshBasicMaterial, Object3D, SphereGeometry, SRGBColorSpace, Texture, TextureLoader, type PerspectiveCamera } from 'three';
 	import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 	import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 	import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
@@ -138,6 +138,55 @@
 		lit = compiled === 1 ? from : -1;
 	}
 
+	/** Seconds between failures, and the moments within one: broken, gone, back. */
+	const EVERY = 3;
+	const GONE = 1;
+	const BACK = 1.5;
+	const places = def.pods?.places ?? [];
+	const podSize = def.pods?.size ?? 0;
+	const podMaterial = new MeshBasicMaterial({ vertexColors: true });
+	const podRimMaterial = new MeshBasicMaterial({ side: BackSide });
+	const podGeometry = new BoxGeometry(podSize, podSize, podSize);
+	// Flat shading by face: +x, -x, +y, -y, +z, -z, four corners each.
+	const tones = [0.5, 0.5, 1, 0.5, 0.78, 0.78].flatMap((tone) => Array.from({ length: 12 }, () => tone));
+	podGeometry.setAttribute('color', new Float32BufferAttribute(tones, 3));
+	const healthy = new Color();
+	const broken = new Color();
+	const pods = new InstancedMesh(podGeometry, podMaterial, places.length);
+	const podRims = new InstancedMesh(podGeometry, podRimMaterial, places.length);
+	pods.frustumCulled = podRims.frustumCulled = false;
+
+	/** `since` is the time the figure has been running. */
+	function heal(since: number) {
+		if (!places.length) return;
+		const turn = Math.floor(since / EVERY);
+		const t = since - turn * EVERY;
+		// A different pod each time, not in reading order.
+		const victim = (turn * 5 + 2) % places.length;
+		for (const [i, place] of places.entries()) {
+			const failing = !still && since > 0 && i === victim && t < GONE + BACK;
+			let scale = 1;
+			let drop = 0;
+			if (failing && t > GONE / 2) {
+				scale = t < GONE ? 1 - (t - GONE / 2) / (GONE / 2) : (t - GONE) / BACK;
+				// The replacement drops in from above.
+				if (t >= GONE) drop = (1 - scale) * 40;
+			}
+			dummy.position.set(place[0], place[1] + drop, place[2]);
+			dummy.rotation.set(0, Math.PI / 4, failing && t < GONE ? Math.sin(t * 30) * 0.12 : 0);
+			dummy.scale.setScalar(scale);
+			dummy.updateMatrix();
+			pods.setMatrixAt(i, dummy.matrix);
+			dummy.scale.setScalar(scale * 1.1);
+			dummy.updateMatrix();
+			podRims.setMatrixAt(i, dummy.matrix);
+			pods.setColorAt(i, failing && t < GONE ? broken : healthy);
+		}
+		dummy.rotation.set(0, 0, 0);
+		pods.instanceMatrix.needsUpdate = podRims.instanceMatrix.needsUpdate = true;
+		if (pods.instanceColor) pods.instanceColor.needsUpdate = true;
+	}
+
 	const count = def.packets.length;
 	const dotGeometry = def.shape === 'cube' ? new BoxGeometry(6, 6, 6) : new SphereGeometry(2.8, 10, 8);
 	const dotMaterial = new MeshBasicMaterial();
@@ -263,6 +312,8 @@
 			item.material.uniforms.uSweep.value = sweep;
 		}
 		carry(Math.max(0, pose - RUNNING_AT), compiled);
+		heal(Math.max(0, pose - RUNNING_AT));
+		pods.visible = podRims.visible = compiled === 1;
 
 		// Write `running` but never read it here: the restart effect calls paint, and would loop.
 		const live = pose >= RUNNING_AT;
@@ -355,6 +406,11 @@
 		rimMaterial.color = token('--ink');
 		loose.material.color = token('--ink');
 		if (crate) crate.material.color = token('--accent');
+		healthy.copy(token('--card'));
+		broken.copy(token('--accent'));
+		podRimMaterial.color = token('--ink');
+		// The theme can change while nothing is animating.
+		paint();
 		plates[0].material.color = token('--accent');
 		plates[1].material.color = token('--blue');
 		for (const screen of screens) screen.material.uniforms.uEdge.value = colours.accent;
@@ -383,6 +439,9 @@
 			item.texture.dispose();
 			item.material.dispose();
 		}
+		pods.dispose();
+		podRims.dispose();
+		for (const item of [podGeometry, podMaterial, podRimMaterial]) item.dispose();
 		crate?.geometry.dispose();
 		crate?.material.dispose();
 		core?.geometry.dispose();
@@ -461,6 +520,11 @@
 			{#each carrier.lamps as lamp, i}
 				<T.Mesh position={lamp} geometry={lampGeometry} material={lampMaterial} visible={i <= lit} />
 			{/each}
+		{/if}
+
+		{#if places.length}
+			<T is={podRims} />
+			<T is={pods} {...part('a pod')} />
 		{/if}
 
 		{#each tokens as token, i}

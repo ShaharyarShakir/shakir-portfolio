@@ -60,6 +60,8 @@ export type FigureDef = {
 	/** Words shown once the figure has compiled. */
 	labels?: Label[];
 	carrier?: Carrier;
+	/** Cubes that take turns failing and being replaced. */
+	pods?: { places: Point[]; size: number };
 	/** Invisible boxes that make thin lines easy to hover. */
 	hotspots: { position: Point; box: Point; part: string }[];
 	/** One entry per moving packet: the route it repeats, and its colour token. */
