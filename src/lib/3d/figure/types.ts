@@ -7,15 +7,28 @@ export type Solid = {
 	/** A box of [width, height, depth], or an upright cylinder of [radius, height]. */
 	box?: Point;
 	cylinder?: [number, number];
+	/** Turn about the upright axis, in radians. */
+	yaw?: number;
 	material: 'body' | 'die';
+	/** Leave the +z face unshaded, for the front of a device. */
+	flatFront?: boolean;
 	/** Handwritten label shown on hover. */
 	part?: string;
+};
+
+/** A flat picture facing +z before `yaw`. With several slides it changes between them. */
+export type Screen = {
+	position: Point;
+	size: [number, number];
+	yaw: number;
+	slides: { src: string; name: string }[];
 };
 
 export type FigureDef = {
 	/** Ink lines, in drawing order. */
 	segments: Segment[];
 	solids: Solid[];
+	screens?: Screen[];
 	/** Invisible boxes that make thin lines easy to hover. */
 	hotspots: { position: Point; box: Point; part: string }[];
 	/** One entry per moving packet: the route it repeats, and its colour token. */

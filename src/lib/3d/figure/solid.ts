@@ -5,7 +5,7 @@ import { Color, ShaderMaterial } from 'three';
  * "compile" wipe: nothing is drawn (or written to depth) to the right of it.
  * With `uComic` the shading is printed as halftone dots instead, `uTint` on one side.
  */
-export function solidMaterial() {
+export function solidMaterial(flatFront = false) {
 	return new ShaderMaterial({
 		uniforms: {
 			uColor: { value: new Color() },
@@ -13,6 +13,7 @@ export function solidMaterial() {
 			uSweep: { value: -1000 },
 			uHatch: { value: 6 },
 			uComic: { value: 0 },
+			uFlatFront: { value: flatFront ? 1 : 0 },
 			uCell: { value: 7 },
 			uTint: { value: new Color() },
 		},
@@ -20,11 +21,11 @@ export function solidMaterial() {
 		polygonOffsetFactor: 2,
 		polygonOffsetUnits: 2,
 		vertexShader: /* glsl */ `
-			varying vec3 vNormalW;
+			varying vec3 vFace;
 			varying float vAcross;
 			void main() {
 				vec4 world = modelMatrix * vec4(position, 1.0);
-				vNormalW = normalize(mat3(modelMatrix) * normal);
+				vFace = normal;
 				vAcross = (world.x - world.z) * 0.7071;
 				gl_Position = projectionMatrix * viewMatrix * world;
 			}
@@ -35,14 +36,15 @@ export function solidMaterial() {
 			uniform float uSweep;
 			uniform float uHatch;
 			uniform float uComic;
+			uniform float uFlatFront;
 			uniform float uCell;
 			uniform vec3 uTint;
-			varying vec3 vNormalW;
+			varying vec3 vFace;
 			varying float vAcross;
 			void main() {
 				if (vAcross > uSweep) discard;
-				float side = 1.0 - step(0.5, vNormalW.y);
-				float facing = step(0.5, abs(vNormalW.x));
+				float side = 1.0 - max(step(0.5, vFace.y), uFlatFront * step(0.5, vFace.z));
+				float facing = step(0.5, abs(vFace.x));
 				float hatch = step(mod(gl_FragCoord.x + gl_FragCoord.y, uHatch), uHatch * 0.18);
 				float amount = side * (0.08 + 0.1 * facing + 0.28 * hatch);
 				vec3 colour = mix(uColor, uShade, amount);

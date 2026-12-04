@@ -2,11 +2,12 @@
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { interactivity } from '@threlte/extras';
 	import { onDestroy } from 'svelte';
-	import { BackSide, BoxGeometry, Color, InstancedMesh, MeshBasicMaterial, Object3D, SphereGeometry, type PerspectiveCamera } from 'three';
+	import { BackSide, BoxGeometry, Color, InstancedMesh, MeshBasicMaterial, Object3D, SphereGeometry, SRGBColorSpace, Texture, TextureLoader, type PerspectiveCamera } from 'three';
 	import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 	import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 	import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 	import { theme } from '$lib/notebook/theme.svelte';
+	import { screenMaterial } from './screen';
 	import { solidMaterial } from './solid';
 	import { strokes } from './strokes';
 	import type { FigureDef, Point } from './types';
@@ -62,6 +63,27 @@
 
 	const body = solidMaterial();
 	const die = solidMaterial();
+	const bodyFront = solidMaterial(true);
+	const dieFront = solidMaterial(true);
+	const solidsOf = { body: [body, bodyFront], die: [die, dieFront] };
+	const materials = [...solidsOf.body, ...solidsOf.die];
+
+	/** How long each screenshot stays up, and how long the change takes. */
+	const HOLD = 4;
+	const WIPE = 0.5;
+	const loader = new TextureLoader();
+	const screens = (def.screens ?? []).map((screen) => {
+		const material = screenMaterial();
+		const textures: Texture[] = screen.slides.map((slide) => {
+			// A figure at rest is not redrawing, so ask for one when the picture lands.
+			const texture = loader.load(slide.src, () => invalidate());
+			texture.colorSpace = SRGBColorSpace;
+			texture.anisotropy = 8;
+			return texture;
+		});
+		material.uniforms.uMap.value = material.uniforms.uNext.value = textures[0];
+		return { ...screen, material, textures, shown: 0 };
+	});
 
 	const count = def.packets.length;
 	const dotGeometry = def.shape === 'cube' ? new BoxGeometry(6, 6, 6) : new SphereGeometry(2.8, 10, 8);
@@ -117,7 +139,23 @@
 		}
 		loose.material.opacity = compiled * 0.7;
 		loose.object.visible = comic && compiled > 0;
-		body.uniforms.uSweep.value = die.uniforms.uSweep.value = -190 + 380 * compiled;
+		const sweep = -190 + 380 * compiled;
+		for (const material of materials) material.uniforms.uSweep.value = sweep;
+
+		for (const [i, screen] of screens.entries()) {
+			const { uniforms } = screen.material;
+			uniforms.uSweep.value = sweep;
+			// Neighbouring screens change a second apart, not all at once.
+			const since = still ? 0 : Math.max(0, pose - RUNNING_AT - i) / HOLD;
+			const turn = Math.floor(since);
+			const length = screen.textures.length;
+			const wiping = turn > 0 && length > 1;
+			const wipe = wiping ? Math.min(1, ((since - turn) * HOLD) / WIPE) : 0;
+			uniforms.uMap.value = screen.textures[(wiping ? turn - 1 : 0) % length];
+			uniforms.uNext.value = screen.textures[turn % length];
+			uniforms.uWipe.value = wipe;
+			screen.shown = turn % length;
+		}
 
 		// Write `running` but never read it here: the restart effect calls paint, and would loop.
 		const live = pose >= RUNNING_AT;
@@ -177,7 +215,7 @@
 
 	$effect(() => {
 		clean.material.linewidth = comic ? 3 : 1.4;
-		for (const material of [body, die]) {
+		for (const material of [...materials, ...screens.map((screen) => screen.material)]) {
 			material.uniforms.uComic.value = comic ? 1 : 0;
 			material.uniforms.uCell.value = 7 * Math.min(devicePixelRatio, 2);
 		}
@@ -192,10 +230,14 @@
 		const token = (name: string) => new Color(styles.getPropertyValue(name).trim());
 		for (const stroke of pencil) stroke.material.color = token('--graphite');
 		clean.material.color = token('--ink');
-		body.uniforms.uColor.value = token('--card');
-		die.uniforms.uColor.value = token('--ink');
-		body.uniforms.uShade.value = token('--ink');
-		die.uniforms.uShade.value = token('--paper');
+		for (const [name, group] of Object.entries(solidsOf)) {
+			const dark = name === 'die';
+			for (const { uniforms } of group) {
+				uniforms.uColor.value = token(dark ? '--ink' : '--card');
+				uniforms.uShade.value = token(dark ? '--paper' : '--ink');
+				uniforms.uTint.value = token('--accent');
+			}
+		}
 		const colours = { accent: token('--accent'), blue: token('--blue') };
 		for (const [i, packet] of def.packets.entries()) pulses.setColorAt(i, colours[packet.colour]);
 		if (pulses.instanceColor) pulses.instanceColor.needsUpdate = true;
@@ -204,8 +246,7 @@
 		loose.material.color = token('--ink');
 		plates[0].material.color = token('--accent');
 		plates[1].material.color = token('--blue');
-		body.uniforms.uTint.value = token('--accent');
-		die.uniforms.uTint.value = token('--accent');
+		for (const screen of screens) screen.material.uniforms.uEdge.value = colours.accent;
 		invalidate();
 	});
 
@@ -214,9 +255,13 @@
 			stroke.geometry.dispose();
 			stroke.material.dispose();
 		}
-		for (const item of [body, die, dotGeometry, dotMaterial, rimMaterial, lampGeometry, lampMaterial]) item.dispose();
+		for (const item of [...materials, dotGeometry, dotMaterial, rimMaterial, lampGeometry, lampMaterial]) item.dispose();
 		pulses.dispose();
 		rims.dispose();
+		for (const screen of screens) {
+			screen.material.dispose();
+			for (const texture of screen.textures) texture.dispose();
+		}
 	});
 
 	// Perspective view, backed off far enough to keep the whole board inside the canvas.
@@ -226,11 +271,11 @@
 		return Math.max(def.frame.height / (2 * half), def.frame.width / (2 * half * ($size.width / $size.height || 1)));
 	});
 	const direction = [0.6, 0.53, 0.6];
-	const part = (name: string) => ({
+	const part = (name: string | (() => string)) => ({
 		// Only the nearest part under the pointer answers.
 		onpointerover: (event: { stopPropagation: () => void }) => {
 			event.stopPropagation();
-			onpart(name);
+			onpart(typeof name === 'function' ? name() : name);
 		},
 		onpointerout: () => onpart(null),
 	});
@@ -249,12 +294,18 @@
 <T.Group oncreate={(ref) => void (group = ref)}>
 	<T.Group position.y={-def.centre}>
 		{#each def.solids as solid}
-			<T.Mesh position={solid.position} material={solid.material === 'die' ? die : body} {...solid.part ? part(solid.part) : {}}>
+			<T.Mesh position={solid.position} rotation.y={solid.yaw ?? 0} material={solidsOf[solid.material][solid.flatFront ? 1 : 0]} {...solid.part ? part(solid.part) : {}}>
 				{#if solid.box}
 					<T.BoxGeometry args={solid.box} />
 				{:else if solid.cylinder}
 					<T.CylinderGeometry args={[solid.cylinder[0], solid.cylinder[0], solid.cylinder[1], 48]} />
 				{/if}
+			</T.Mesh>
+		{/each}
+
+		{#each screens as screen}
+			<T.Mesh position={screen.position} rotation.y={screen.yaw} material={screen.material} {...part(() => screen.slides[screen.shown].name)}>
+				<T.PlaneGeometry args={screen.size} />
 			</T.Mesh>
 		{/each}
 
