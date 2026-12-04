@@ -4,12 +4,13 @@ export type Segment = [Point, Point];
 
 export type Solid = {
 	position: Point;
-	/** A box of [width, height, depth], or an upright cylinder of [radius, height]. */
+	/** A box of [width, height, depth], an upright cylinder of [radius, height], or a ball. */
 	box?: Point;
 	cylinder?: [number, number];
+	sphere?: number;
 	/** Turn about the upright axis, in radians. */
 	yaw?: number;
-	material: 'body' | 'die';
+	material: 'body' | 'die' | 'node';
 	/** Leave the +z face unshaded, for the front of a device. */
 	flatFront?: boolean;
 	/** Handwritten label shown on hover. */
@@ -33,6 +34,10 @@ export type Sentence = {
 export type FigureDef = {
 	/** Ink lines, in drawing order. */
 	segments: Segment[];
+	/** Fine lines that stay light, drawn along with the ink ones. */
+	thin?: Segment[];
+	/** Balls that light up column by column while a word is worked out. */
+	neurons?: { position: Point; radius: number; layer: number }[];
 	solids: Solid[];
 	screens?: Screen[];
 	sentence?: Sentence;

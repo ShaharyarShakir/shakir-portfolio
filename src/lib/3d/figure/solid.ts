@@ -5,7 +5,7 @@ import { Color, ShaderMaterial } from 'three';
  * "compile" wipe: nothing is drawn (or written to depth) to the right of it.
  * With `uComic` the shading is printed as halftone dots instead, `uTint` on one side.
  */
-export function solidMaterial(flatFront = false) {
+export function solidMaterial(flatFront = false, plain = false) {
 	return new ShaderMaterial({
 		uniforms: {
 			uColor: { value: new Color() },
@@ -15,6 +15,7 @@ export function solidMaterial(flatFront = false) {
 			uComic: { value: 0 },
 			uFlatFront: { value: flatFront ? 1 : 0 },
 			uCell: { value: 7 },
+			uPlain: { value: plain ? 1 : 0 },
 			uTint: { value: new Color() },
 		},
 		polygonOffset: true,
@@ -38,12 +39,15 @@ export function solidMaterial(flatFront = false) {
 			uniform float uComic;
 			uniform float uFlatFront;
 			uniform float uCell;
+			uniform float uPlain;
 			uniform vec3 uTint;
 			varying vec3 vFace;
 			varying float vAcross;
 			void main() {
 				if (vAcross > uSweep) discard;
 				float side = 1.0 - max(step(0.5, vFace.y), uFlatFront * step(0.5, vFace.z));
+				// Balls take no side shading, so only a firing neuron stands out.
+				side *= 1.0 - uPlain;
 				float facing = step(0.5, abs(vFace.x));
 				float hatch = step(mod(gl_FragCoord.x + gl_FragCoord.y, uHatch), uHatch * 0.18);
 				float amount = side * (0.08 + 0.1 * facing + 0.28 * hatch);

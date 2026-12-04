@@ -6,7 +6,7 @@
 
 	const project = ([x, y, z]: Point) => [(x - z) * 0.707, (x + z) * 0.375 - y * 0.85];
 	const view = $derived.by(() => {
-		const lines = def.segments.map(([a, b]) => [project(a), project(b)]);
+		const lines = [...def.segments, ...(def.thin ?? [])].map(([a, b]) => [project(a), project(b)]);
 		const xs = lines.flatMap(([a, b]) => [a[0], b[0]]);
 		const ys = lines.flatMap(([a, b]) => [a[1], b[1]]);
 		const [left, top] = [Math.min(...xs) - 4, Math.min(...ys) - 4];

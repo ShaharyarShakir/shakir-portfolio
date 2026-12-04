@@ -48,14 +48,15 @@
 	const { size, invalidate } = useThrelte();
 	interactivity();
 
-	const line = (wobble: number, width: number) => {
-		const geometry = new LineSegmentsGeometry().setPositions(strokes(def.segments, wobble));
+	const line = (wobble: number, width: number, segments = def.segments) => {
+		const geometry = new LineSegmentsGeometry().setPositions(strokes(segments, wobble));
 		const material = new LineMaterial({ linewidth: width, transparent: true });
 		const object = new LineSegments2(geometry, material);
 		return { geometry, material, object, count: geometry.attributes.instanceStart.count };
 	};
 	const pencil = [line(1.4, 1), line(2.2, 0.7)];
 	const clean = line(0, 1.4);
+	const thin = def.thin ? line(0.5, 0.8, def.thin) : null;
 	// Two colour plates that print slightly off the ink one, and a loose second ink pass.
 	const plates = [line(0, 2.6), line(0, 2.6)];
 	const loose = line(0.9, 1.1);
@@ -66,8 +67,9 @@
 	const die = solidMaterial();
 	const bodyFront = solidMaterial(true);
 	const dieFront = solidMaterial(true);
-	const solidsOf = { body: [body, bodyFront], die: [die, dieFront] };
-	const materials = [...solidsOf.body, ...solidsOf.die];
+	const node = solidMaterial(false, true);
+	const solidsOf = { body: [body, bodyFront], die: [die, dieFront], node: [node, node] };
+	const materials = [body, bodyFront, die, dieFront, node];
 
 	/** How long each screenshot stays up, and how long the change takes. */
 	const HOLD = 4;
@@ -113,6 +115,23 @@
 	const rimMaterial = new MeshBasicMaterial({ side: BackSide });
 	const rims = new InstancedMesh(dotGeometry, rimMaterial, count);
 	rims.frustumCulled = false;
+	const neurons = def.neurons ?? [];
+	const columns = Math.max(0, ...neurons.map((neuron) => neuron.layer)) + 1;
+	const fireGeometry = new SphereGeometry(1.03, 24, 16);
+	const fireMaterial = new MeshBasicMaterial();
+	const fired = new InstancedMesh(fireGeometry, fireMaterial, neurons.length);
+	fired.frustumCulled = false;
+	/** Light about every other neuron of one column; `word` changes which. */
+	function fire(column: number, word: number) {
+		for (const [i, neuron] of neurons.entries()) {
+			const lit = neuron.layer === column && (i * 7 + word * 3) % 5 < 2;
+			dummy.position.set(...neuron.position);
+			dummy.scale.setScalar(lit ? neuron.radius : 0);
+			dummy.updateMatrix();
+			fired.setMatrixAt(i, dummy.matrix);
+		}
+		fired.instanceMatrix.needsUpdate = true;
+	}
 	const lampGeometry = new SphereGeometry(2.4, 10, 8);
 	const lampMaterial = new MeshBasicMaterial();
 
@@ -148,6 +167,10 @@
 		}
 		clean.material.opacity = compiled;
 		clean.object.visible = compiled > 0;
+		if (thin) {
+			thin.geometry.instanceCount = Math.floor(thin.count * progress);
+			thin.material.opacity = 0.55;
+		}
 		for (const [i, plate] of plates.entries()) {
 			const shift = (i ? -1 : 1) * (1.6 + 6 * hit);
 			plate.object.position.set(RIGHT[0] * shift, 0, RIGHT[2] * shift);
@@ -189,6 +212,12 @@
 				if (!token.arcs || !token.geometry) continue;
 				token.arcs.visible = compiled === 1 && i === arcsOf;
 				token.geometry.instanceCount = Math.ceil(token.count * Math.min(1, still ? 1 : drawn));
+			}
+			// The signal crosses the network, column by column, before the word lands.
+			if (neurons.length) {
+				const wave = compiled === 1 && turn < writes && !still ? Math.floor(drawn * columns) : -1;
+				fire(still ? columns - 1 : wave, turn);
+				fired.visible = compiled === 1;
 			}
 			const key = shown.join();
 			if (key !== written) {
@@ -271,6 +300,8 @@
 		const token = (name: string) => new Color(styles.getPropertyValue(name).trim());
 		for (const stroke of pencil) stroke.material.color = token('--graphite');
 		clean.material.color = token('--ink');
+		if (thin) thin.material.color = token('--graphite');
+		fireMaterial.color = token('--accent');
 		for (const [name, group] of Object.entries(solidsOf)) {
 			const dark = name === 'die';
 			for (const { uniforms } of group) {
@@ -301,7 +332,10 @@
 	});
 
 	onDestroy(() => {
-		for (const stroke of [...pencil, clean, ...plates, loose]) {
+		fired.dispose();
+		fireGeometry.dispose();
+		fireMaterial.dispose();
+		for (const stroke of [...pencil, clean, ...plates, loose, ...(thin ? [thin] : [])]) {
 			stroke.geometry.dispose();
 			stroke.material.dispose();
 		}
@@ -355,6 +389,8 @@
 					<T.BoxGeometry args={solid.box} />
 				{:else if solid.cylinder}
 					<T.CylinderGeometry args={[solid.cylinder[0], solid.cylinder[0], solid.cylinder[1], 48]} />
+				{:else if solid.sphere}
+					<T.SphereGeometry args={[solid.sphere, 24, 16]} />
 				{/if}
 			</T.Mesh>
 		{/each}
@@ -386,6 +422,8 @@
 		{#each [...pencil, ...plates, clean, loose] as stroke (stroke.object.uuid)}
 			<T is={stroke.object} />
 		{/each}
+		{#if thin}<T is={thin.object} />{/if}
+		{#if neurons.length}<T is={fired} />{/if}
 		<T is={rims} />
 		<T is={pulses} />
 	</T.Group>

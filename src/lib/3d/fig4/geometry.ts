@@ -1,4 +1,4 @@
-/** Fig. 4: the tagline's tokens, a transformer behind them, and attention arcs as it writes. */
+/** Fig. 4: the tagline's tokens, a neural network behind them, and attention arcs as it writes. */
 import { about } from '$lib/data/about';
 import type { FigureDef, Point, Segment, Solid } from '../figure/types';
 
@@ -32,18 +32,56 @@ const PROMPT = 2;
 const TILE = { width: 42, height: 28, depth: 8, step: 47, w: 60 };
 const spot = (i: number) => (i - (words.length - 1) / 2) * TILE.step;
 
-const LAYER = { width: 230, height: 20, depth: 28, w: -45, bottom: 62, step: 36 };
-const LAYERS = ['embedding', 'self-attention', 'feed-forward', 'next-token output'];
-const layerY = (i: number) => LAYER.bottom + i * LAYER.step;
-const layerFront = LAYER.w + LAYER.depth / 2;
-const top = layerY(LAYERS.length - 1) + LAYER.height;
+/** The network: columns of neurons, each joined to every neuron in the next column. */
+const NET = { w: -30, y: 170, gap: 34, radius: 11 };
+const LAYERS = [
+	{ u: -135, size: 4, name: 'input layer' },
+	{ u: -45, size: 6, name: 'hidden layer' },
+	{ u: 45, size: 6, name: 'hidden layer' },
+	{ u: 135, size: 3, name: 'output layer: the next word' },
+];
+const neurons = LAYERS.flatMap(({ u, size, name }, layer) =>
+	Array.from({ length: size }, (_, i) => ({ u, y: NET.y + (i - (size - 1) / 2) * NET.gap, layer, name })),
+);
+const column = (layer: number) => neurons.filter((n) => n.layer === layer);
 
-/** Words go from the sentence into the stack and climb its face. */
-const routes = [-70, 0, 70].map((u): Point[] => [
-	at(u, 0, TILE.w - 8),
-	at(u, 0, layerFront + 4),
-	at(u, top, layerFront + 4),
-]);
+// The camera looks down by this much; outlines are drawn square to it.
+const TILT = Math.atan2(0.53, 0.6 * Math.SQRT2);
+function outline(u: number, y: number): Segment[] {
+	const centre = at(u, y, NET.w);
+	const point = (i: number): Point => {
+		const angle = (i / 20) * Math.PI * 2;
+		const across = Math.cos(angle) * NET.radius;
+		const up = Math.sin(angle) * NET.radius;
+		const lean = -up * Math.sin(TILT) * k;
+		return [centre[0] + across * k + lean, centre[1] + up * Math.cos(TILT), centre[2] - across * k + lean];
+	};
+	return Array.from({ length: 20 }, (_, i): Segment => [point(i), point(i + 1)]);
+}
+
+const connections: Segment[] = LAYERS.slice(1).flatMap((_, i) =>
+	column(i).flatMap((from) =>
+		column(i + 1).map((to): Segment => [at(from.u + NET.radius, from.y, NET.w), at(to.u - NET.radius, to.y, NET.w)]),
+	),
+);
+
+/** Words enter under the input layer; the next word comes down from the output layer. */
+const lowest = (layer: number) => column(layer)[0];
+const feed = (layer: number): Point[] => [
+	at(lowest(layer).u, TILE.height, TILE.w),
+	at(lowest(layer).u, lowest(layer).y - NET.radius, NET.w),
+];
+const into = feed(0);
+const out = feed(LAYERS.length - 1).reverse();
+
+/** Signals take different ways through the network, one neuron per column. */
+const signals = Array.from({ length: 9 }, (_, i) =>
+	LAYERS.map((_, layer) => {
+		const nodes = column(layer);
+		const node = nodes[(i * (layer + 2) + layer) % nodes.length];
+		return at(node.u, node.y, NET.w);
+	}),
+);
 
 /** One arc from the newest token back to each earlier one; farther back arcs higher. */
 function arc(from: number, to: number): Segment[] {
@@ -55,17 +93,20 @@ function arc(from: number, to: number): Segment[] {
 	return Array.from({ length: 16 }, (_, i): Segment => [point(i), point(i + 1)]);
 }
 
-export const transformer: FigureDef = {
-	/** In drawing order: the tokens, the layers, then the routes between them. */
+export const network: FigureDef = {
+	/** In drawing order: the tokens, the neurons, then the way in and out. */
 	segments: [
 		...words.flatMap((_, i) => box(spot(i), 0, TILE.w, TILE.width, TILE.height, TILE.depth)),
-		...LAYERS.flatMap((_, i) => box(0, layerY(i), LAYER.w, LAYER.width, LAYER.height, LAYER.depth)),
-		...routes.flatMap((path) => path.slice(1).map((p, i): Segment => [path[i], p])),
+		...neurons.flatMap((n) => outline(n.u, n.y)),
+		[into[0], into[1]],
+		[out[0], out[1]],
 	],
+	thin: connections,
 	solids: [
 		...words.map((_, i) => slab(spot(i), 0, TILE.w, TILE.width, TILE.height, TILE.depth, 'a token')),
-		...LAYERS.map((name, i) => slab(0, layerY(i), LAYER.w, LAYER.width, LAYER.height, LAYER.depth, name)),
+		...neurons.map((n): Solid => ({ position: at(n.u, n.y, NET.w), sphere: NET.radius, material: 'node', part: n.name })),
 	],
+	neurons: neurons.map((n) => ({ position: at(n.u, n.y, NET.w), radius: NET.radius, layer: n.layer })),
 	sentence: {
 		prompt: PROMPT,
 		tokens: words.map((text, i) => ({
@@ -78,9 +119,10 @@ export const transformer: FigureDef = {
 		})),
 	},
 	hotspots: [],
-	packets: Array.from({ length: 9 }, (_, i) => ({ path: routes[i % routes.length], colour: i % 2 ? 'blue' : 'accent' })),
+	packets: [into, ...signals, out, into, out].map((path, i) => ({ path, colour: i % 2 ? 'blue' : 'accent' })),
 	shape: 'dot',
-	lights: LAYERS.map((_, i) => at(LAYER.width / 2 - 10, layerY(i) + LAYER.height / 2, layerFront + 1)),
-	frame: { width: 410, height: 290 },
-	centre: 92,
+	lights: [],
+	// Roomy, so the ends of the sentence stay inside while the figure turns.
+	frame: { width: 430, height: 375 },
+	centre: 109,
 };
