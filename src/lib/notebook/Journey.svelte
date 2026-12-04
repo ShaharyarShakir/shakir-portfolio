@@ -5,11 +5,8 @@
 	import Figure4 from './Figure4.svelte';
 	import Figure5 from './Figure5.svelte';
 	import Figure6 from './Figure6.svelte';
+	import Figure7 from './Figure7.svelte';
 	import Heading from './Heading.svelte';
-
-	const figures = [
-		['Finale', 'The whole system as one diagram, forming "SS".'],
-	];
 </script>
 
 <section id="journey" class="wrap section">
@@ -20,26 +17,5 @@
 	<Figure4 />
 	<Figure5 />
 	<Figure6 />
-	<div class="grid-cards">
-		{#each figures as [title, caption], i}
-			<figure id="fig-{i + 7}">
-				<div class="plate"><span class="pending">3D figure to come</span></div>
-				<figcaption>
-					<span class="hand">fig. {i + 7} — {title.toLowerCase()}</span>
-					<p class="muted">{caption}</p>
-				</figcaption>
-			</figure>
-		{/each}
-	</div>
+	<Figure7 />
 </section>
-
-<style>
-	.plate {
-		aspect-ratio: 4 / 3;
-		display: grid;
-		place-items: center;
-		background: var(--card);
-		border: 1px dashed var(--graphite);
-		margin-bottom: 8px;
-	}
-</style>

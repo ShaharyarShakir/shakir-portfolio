@@ -5,7 +5,7 @@
 	import type { Snippet } from 'svelte';
 	import { introLeft } from './intro';
 
-	/** `cover` drops the card border and the long caption, and stamps it when running. */
+	/** `cover` drops the card border and the long caption. `stamp` lands once the figure runs. */
 	let {
 		def,
 		number,
@@ -14,6 +14,7 @@
 		label: description,
 		fallback,
 		cover = false,
+		stamp = cover ? 'DEPLOYED' : '',
 	}: {
 		def: FigureDef;
 		number: number;
@@ -24,6 +25,7 @@
 		/** The flat drawing shown before 3D loads, and without WebGL. */
 		fallback: Snippet;
 		cover?: boolean;
+		stamp?: string;
 	} = $props();
 
 	let Stage = $state.raw<Component<Record<string, unknown>>>();
@@ -123,8 +125,8 @@
 			<span class="hand note" style="left:{cursor.x}px; top:{cursor.y}px">{part}</span>
 		{/if}
 	</div>
-	{#if cover && (noWebgl || phase.startsWith('running'))}
-		<span class="stamp deployed">DEPLOYED</span>
+	{#if stamp && (noWebgl || phase.startsWith('running'))}
+		<span class="stamp landed">{stamp}</span>
 	{/if}
 	<figcaption>
 		<div>
@@ -151,7 +153,7 @@
 	.cover .plate {
 		border: 0;
 	}
-	.deployed {
+	.landed {
 		position: absolute;
 		right: 0;
 		top: 8px;
