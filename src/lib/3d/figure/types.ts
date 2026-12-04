@@ -31,6 +31,22 @@ export type Sentence = {
 	tokens: { text: string; position: Point; size: [number, number]; yaw: number; attention: Segment[] }[];
 };
 
+/** A printed word facing +z before `yaw`. */
+export type Label = { text: string; position: Point; size: [number, number]; yaw: number };
+
+/** A block that travels from stop to stop, waiting at each. */
+export type Carrier = {
+	stops: Point[];
+	/** Size of the block. */
+	core: number;
+	/** A frame around the block, relative to its centre, present from stop `packedFrom`. */
+	crate: Segment[];
+	packedFrom: number;
+	part: string;
+	/** One lamp per stop; it stays lit once the block has been there. */
+	lamps: Point[];
+};
+
 export type FigureDef = {
 	/** Ink lines, in drawing order. */
 	segments: Segment[];
@@ -41,6 +57,9 @@ export type FigureDef = {
 	solids: Solid[];
 	screens?: Screen[];
 	sentence?: Sentence;
+	/** Words shown once the figure has compiled. */
+	labels?: Label[];
+	carrier?: Carrier;
 	/** Invisible boxes that make thin lines easy to hover. */
 	hotspots: { position: Point; box: Point; part: string }[];
 	/** One entry per moving packet: the route it repeats, and its colour token. */

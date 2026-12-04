@@ -2,7 +2,7 @@
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { interactivity } from '@threlte/extras';
 	import { onDestroy } from 'svelte';
-	import { BackSide, BoxGeometry, Color, InstancedMesh, MeshBasicMaterial, Object3D, SphereGeometry, SRGBColorSpace, Texture, TextureLoader, type PerspectiveCamera } from 'three';
+	import { BackSide, BoxGeometry, Color, InstancedMesh, Mesh, MeshBasicMaterial, Object3D, SphereGeometry, SRGBColorSpace, Texture, TextureLoader, type PerspectiveCamera } from 'three';
 	import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 	import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 	import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
@@ -105,6 +105,39 @@
 	let words = $state.raw<boolean[]>([]);
 	let written = '';
 
+	const labels = (def.labels ?? []).map((item) => {
+		const { texture, paint: print } = tokenTexture(item.text, ...item.size);
+		const material = screenMaterial();
+		material.uniforms.uMap.value = material.uniforms.uNext.value = texture;
+		return { ...item, texture, print, material };
+	});
+
+	/** How long the carried block waits at a stop, and how long it takes to move on. */
+	const WAIT = 1.1;
+	const TRAVEL = 0.7;
+	const carrier = def.carrier;
+	let load = $state.raw<Object3D>();
+	let lit = $state(-1);
+	const crate = carrier ? line(0, 1.6, carrier.crate) : null;
+	const core = carrier ? new Mesh(new BoxGeometry(carrier.core, carrier.core, carrier.core), die) : null;
+
+	function carry(since: number, compiled: number) {
+		if (!carrier || !load || !crate) return;
+		const last = carrier.stops.length - 1;
+		const leg = WAIT + TRAVEL;
+		// It rests one extra wait at the last stop before starting over.
+		const t = still ? last * leg : since % (last * leg + WAIT * 2);
+		const from = Math.min(last, Math.floor(t / leg));
+		const k = from === last ? 0 : Math.max(0, (t - from * leg - WAIT) / TRAVEL);
+		const to = Math.min(last, from + 1);
+		const ease = k * k * (3 - 2 * k);
+		const [a, b] = [carrier.stops[from], carrier.stops[to]];
+		load.position.set(a[0] + (b[0] - a[0]) * ease, a[1] + (b[1] - a[1]) * ease + Math.sin(ease * Math.PI) * 16, a[2] + (b[2] - a[2]) * ease);
+		load.visible = compiled === 1;
+		crate.object.visible = from >= carrier.packedFrom;
+		lit = compiled === 1 ? from : -1;
+	}
+
 	const count = def.packets.length;
 	const dotGeometry = def.shape === 'cube' ? new BoxGeometry(6, 6, 6) : new SphereGeometry(2.8, 10, 8);
 	const dotMaterial = new MeshBasicMaterial();
@@ -180,7 +213,7 @@
 		}
 		loose.material.opacity = compiled * 0.7;
 		loose.object.visible = comic && compiled > 0;
-		const sweep = -190 + 380 * compiled;
+		const sweep = def.frame.width * (compiled - 0.5);
 		for (const material of materials) material.uniforms.uSweep.value = sweep;
 
 		for (const [i, screen] of screens.entries()) {
@@ -225,6 +258,11 @@
 				words = shown;
 			}
 		}
+
+		for (const item of labels) {
+			item.material.uniforms.uSweep.value = sweep;
+		}
+		carry(Math.max(0, pose - RUNNING_AT), compiled);
 
 		// Write `running` but never read it here: the restart effect calls paint, and would loop.
 		const live = pose >= RUNNING_AT;
@@ -285,7 +323,7 @@
 	$effect(() => {
 		clean.material.linewidth = comic ? 3 : 1.4;
 		for (const token of tokens) token.stroke.linewidth = comic ? 2.8 : 1.6;
-		for (const material of [...materials, ...[...screens, ...tokens].map((item) => item.material)]) {
+		for (const material of [...materials, ...[...screens, ...tokens, ...labels].map((item) => item.material)]) {
 			material.uniforms.uComic.value = comic ? 1 : 0;
 			material.uniforms.uCell.value = 7 * Math.min(devicePixelRatio, 2);
 		}
@@ -316,19 +354,20 @@
 		lampMaterial.color = colours.accent;
 		rimMaterial.color = token('--ink');
 		loose.material.color = token('--ink');
+		if (crate) crate.material.color = token('--accent');
 		plates[0].material.color = token('--accent');
 		plates[1].material.color = token('--blue');
 		for (const screen of screens) screen.material.uniforms.uEdge.value = colours.accent;
 		const css = (name: string) => styles.getPropertyValue(name).trim();
 		const [card, ink] = [css('--card'), css('--ink')];
 		const print = () => {
-			for (const token of tokens) token.print(card, ink);
+			for (const item of [...tokens, ...labels]) item.print(card, ink);
 			invalidate();
 		};
 		for (const token of tokens) token.stroke.color = colours.accent;
 		print();
 		// The web font may land after the first print.
-		if (tokens.length) void document.fonts.load("500 16px 'IBM Plex Mono'").then(print);
+		if (tokens.length || labels.length) void document.fonts.load("500 16px 'IBM Plex Mono'").then(print);
 	});
 
 	onDestroy(() => {
@@ -340,6 +379,13 @@
 			stroke.material.dispose();
 		}
 		for (const item of [...materials, dotGeometry, dotMaterial, rimMaterial, lampGeometry, lampMaterial]) item.dispose();
+		for (const item of labels) {
+			item.texture.dispose();
+			item.material.dispose();
+		}
+		crate?.geometry.dispose();
+		crate?.material.dispose();
+		core?.geometry.dispose();
 		pulses.dispose();
 		rims.dispose();
 		for (const token of tokens) {
@@ -400,6 +446,22 @@
 				<T.PlaneGeometry args={screen.size} />
 			</T.Mesh>
 		{/each}
+
+		{#each labels as item}
+			<T.Mesh position={item.position} rotation.y={item.yaw} material={item.material}>
+				<T.PlaneGeometry args={item.size} />
+			</T.Mesh>
+		{/each}
+
+		{#if carrier && core && crate}
+			<T.Group oncreate={(ref) => void (load = ref)} visible={false}>
+				<T is={core} rotation.y={Math.PI / 4} {...part(carrier.part)} />
+				<T is={crate.object} />
+			</T.Group>
+			{#each carrier.lamps as lamp, i}
+				<T.Mesh position={lamp} geometry={lampGeometry} material={lampMaterial} visible={i <= lit} />
+			{/each}
+		{/if}
 
 		{#each tokens as token, i}
 			<T.Mesh position={token.position} rotation.y={token.yaw} material={token.material} visible={words[i] ?? false} {...part(`token ${i + 1}: ${token.text}`)}>

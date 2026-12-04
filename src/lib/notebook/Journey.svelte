@@ -3,10 +3,10 @@
 	import Figure2 from './Figure2.svelte';
 	import Figure3 from './Figure3.svelte';
 	import Figure4 from './Figure4.svelte';
+	import Figure5 from './Figure5.svelte';
 	import Heading from './Heading.svelte';
 
 	const figures = [
-		['MLOps', 'A model versioned, containerized and moving from train to deploy.'],
 		['DevOps', 'A cluster where pods spawn, fail and heal themselves.'],
 		['Finale', 'The whole system as one diagram, forming "SS".'],
 	];
@@ -18,12 +18,13 @@
 	<Figure2 />
 	<Figure3 />
 	<Figure4 />
+	<Figure5 />
 	<div class="grid-cards">
 		{#each figures as [title, caption], i}
-			<figure id="fig-{i + 5}">
+			<figure id="fig-{i + 6}">
 				<div class="plate"><span class="pending">3D figure to come</span></div>
 				<figcaption>
-					<span class="hand">fig. {i + 5} — {title.toLowerCase()}</span>
+					<span class="hand">fig. {i + 6} — {title.toLowerCase()}</span>
 					<p class="muted">{caption}</p>
 				</figcaption>
 			</figure>
