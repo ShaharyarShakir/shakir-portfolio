@@ -12,7 +12,9 @@ reference before building a section. Placeholder data in the references is fake.
 - Rewriting existing text in the notebook voice needs approval first.
 - For now every section is shown, with missing content marked "to be added" (Shaharyar, 2026-11-29).
 - Projects: only the ones in `projects.ts`. A tiny kernel is in progress; Shaharyar will add it later.
-- Current phase: rough site first. 3D and animations come after.
+- Current phase: the rough site is live; features are added one at a time.
+- The site is at the `workers.dev` address in `contact.ts`; there is no custom domain (2026-12-05).
+- The chip figure is on the cover only; systems in the journey has its own figure (2026-12-05).
 
 ## Design
 - Light: paper #f3f0e8, ink #1c1b19, graphite #5b5850, grid #dcd6c7, card #ebe6da, accent #d9481f, cert blue #2b4bb0.
@@ -26,8 +28,10 @@ reference before building a section. Placeholder data in the references is fake.
 - Photo: `static/images/avatar-cutout.png` (transparent) over a theme token.
 
 ## Working
-- Work on `rebuild`. `main` is the live site. Never force-push, rewrite history or delete files without asking.
-- Package manager: bun. Dev server: `bun run dev --port 5173`.
+- `main` is the live site. Never merge into it or push to it; Shaharyar merges every pull request (2026-12-05).
+- One feature at a time: a branch from `origin/main`, then a pull request into `main`. `rebuild` is merged and no longer used.
+- Never force-push, rewrite history or delete files without asking.
+- Package manager: bun only; commit `bun.lock`, no other lockfile. Dev server: `bun run dev --port 5173`.
 - After each section and each 3D figure, stop and show it. Check it in the browser against its reference.
 - Commit after each working phase. Checks: `bun run check`, `bun run lint`, `bun run build`.
 - `bun run build` fails if `.svelte-kit/cloudflare` is left from an earlier build; delete that folder first.
