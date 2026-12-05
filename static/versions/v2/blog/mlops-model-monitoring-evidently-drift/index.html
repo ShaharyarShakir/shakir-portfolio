@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+	<head><meta name="robots" content="noindex">
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/jpg" href="/versions/v2/images/avatar.jpg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#040612" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#040612" media="(prefers-color-scheme: dark)" />
+		<link rel="preconnect" href="https://cdn.simpleicons.org" crossorigin />
+		<link rel="dns-prefetch" href="https://cdn.simpleicons.org" />
+		<link href="/versions/v2/_app/immutable/entry/start.DHOh0_3C.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/NNPpgl1g.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/ByNLz2hM.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/CKCzpNDO.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/entry/app.ClvHMl6k.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/xihTtKlq.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/nodes/0.CzCaupE-.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/DWxn8li7.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/CZzCKr0M.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/Dqk6ucYK.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/CRmFChqA.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/nodes/5.CscOLbff.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/1LsqPEt7.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/C2U3sSLf.js" rel="modulepreload">
+		<!--ie66xt--><meta name="description" content="Build automated real-time model monitoring pipelines to catch data drift, prediction degradation, and numerical anomalies using Evidently AI and Prometheus alerts."/> <meta name="keywords" content="Shaharyar Shakir, Web Developer Pakistan, DevOps Engineer Pakistan, MLOps Specialist, React Native Mobile Developer, Full Stack Web Development, Cloud Infrastructure, Docker, Kubernetes, SvelteKit, TypeScript, Python, Software Engineer Portfolio"/> <meta name="author" content="Shaharyar Shakir"/> <link rel="canonical" href="https://shaharyarshakir.dev"/> <meta name="geo.region" content="PK"/> <meta name="geo.placename" content="Pakistan"/> <meta name="address" content="Pakistan"/> <meta property="og:type" content="article"/> <meta property="og:title" content="Detecting Concept Drift &amp; Data Corruption in Production Models with Evidently AI | Shaharyar Shakir"/> <meta property="og:description" content="Build automated real-time model monitoring pipelines to catch data drift, prediction degradation, and numerical anomalies using Evidently AI and Prometheus alerts."/> <meta property="og:image" content="/versions/v2/images/avatar.jpg"/> <meta property="og:url" content="https://shaharyarshakir.dev"/> <meta property="og:site_name" content="Shaharyar Shakir — Web Dev, DevOps &amp; MLOps Services"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:title" content="Detecting Concept Drift &amp; Data Corruption in Production Models with Evidently AI | Shaharyar Shakir"/> <meta name="twitter:description" content="Build automated real-time model monitoring pipelines to catch data drift, prediction degradation, and numerical anomalies using Evidently AI and Prometheus alerts."/> <meta name="twitter:image" content="/versions/v2/images/avatar.jpg"/> <!--[0--><script type="application/ld+json">
+      {@html JSON.stringify(jsonLd)}
+    </script><!----><!--]--><!----><title>Detecting Concept Drift &amp; Data Corruption in Production Models with Evidently AI | Shaharyar Shakir</title>
+		<link href="/versions/v2/_app/immutable/assets/0.DURuc6_e.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><div class="relative bg-[#071322] dark:bg-[#08090D] min-h-screen overflow-x-hidden"><div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#071322] dark:bg-[#08090D] transition-colors duration-600" aria-hidden="true"><!--[-1--><!--]--> <div class="absolute inset-0 pointer-events-none transition-all duration-800 bg-[radial-gradient(circle_at_75%_15%,rgba(245,251,255,0.48)_0%,rgba(200,234,255,0.28)_35%,rgba(157,222,255,0.12)_60%,transparent_80%),radial-gradient(circle_at_20%_85%,rgba(7,19,34,0.65)_0%,transparent_70%)] dark:bg-[radial-gradient(circle_at_25%_18%,rgba(198,168,92,0.28)_0%,rgba(128,96,42,0.20)_25%,rgba(58,37,12,0.14)_50%,transparent_75%),radial-gradient(circle_at_80%_85%,rgba(8,9,13,0.85)_0%,transparent_60%)]"></div></div><!----> <div class="top-0 right-0 left-0 z-50 fixed flex justify-center pointer-events-none"><div class="px-4 pt-2 w-full max-w-4xl pointer-events-auto"><nav class="flex items-center justify-between transition-all duration-500 ease-out border-none w-[92%] px-6 py-2 rounded-none"><a href="/versions/v2/" aria-label="Home" class="flex items-center shrink-0 no-underline group"><div class="relative flex items-center justify-center transition-all duration-400 ease-out w-12 h-12"><div class="absolute -inset-1 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 dark:from-amber-600 dark:via-yellow-500 dark:to-amber-400 opacity-45 dark:opacity-40 blur-sm animate-aura-spin transition-all duration-300 group-hover:opacity-95 group-hover:blur-md group-hover:scale-110"></div> <img src="/versions/v2/images/avatar.jpg" alt="Shaharyar Shakir" class="relative z-10 w-full h-full rounded-full object-cover border-2 border-white dark:border-slate-900 shadow-sm transition-transform duration-350 ease-out group-hover:scale-110 group-hover:rotate-6"/> <span class="absolute z-20 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900 animate-status-pulse w-2.5 h-2.5 bottom-0.5 right-0.5" title="Available for work"></span></div></a> <div class="hidden md:flex gap-6 items-center font-medium text-slate-700 dark:text-slate-200"><a href="/versions/v2/about" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">About <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <a href="/versions/v2/project" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">Projects <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <a href="/versions/v2/blog" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">Blog <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <a href="/versions/v2/contact" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">Contact <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <button class="btn btn-ghost btn-circle btn-sm relative text-slate-700 dark:text-slate-200 border border-slate-300/60 dark:border-amber-400/20 hover:scale-110 active:scale-95 transition-all duration-300 group overflow-hidden" aria-label="Toggle celestial day night theme" title="Switch to Night (Dark) mode"><div class="absolute -inset-1 rounded-full bg-radial from-amber-400/40 dark:from-indigo-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div> <div class="relative z-10 flex items-center justify-center transition-transform duration-450"><!--[-1--><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-sky-700"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><!--]--></div></button><!----></div> <div class="md:hidden flex items-center gap-2"><button class="btn btn-ghost btn-circle btn-sm relative text-slate-700 dark:text-slate-200 border border-slate-300/60 dark:border-amber-400/20 hover:scale-110 active:scale-95 transition-all duration-300 group overflow-hidden" aria-label="Toggle celestial day night theme" title="Switch to Night (Dark) mode"><div class="absolute -inset-1 rounded-full bg-radial from-amber-400/40 dark:from-indigo-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div> <div class="relative z-10 flex items-center justify-center transition-transform duration-450"><!--[-1--><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-sky-700"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><!--]--></div></button><!----> <button class="btn btn-ghost btn-circle btn-sm text-slate-700 dark:text-slate-200" aria-label="Open navigation"><svg width="22" height="18" viewBox="0 0 22 18" fill="none"><line x1="1" y1="3" x2="21" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="1" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="1" y1="15" x2="21" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line></svg></button></div></nav></div></div> <!--[-1--><!--]--> <div class="fixed top-0 right-0 z-50 w-72 h-dvh flex flex-col p-8 pt-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-l border-slate-200 dark:border-slate-800 shadow-2xl transition-transform duration-300 ease-out translate-x-full"><button class="btn btn-ghost btn-circle btn-sm absolute top-5 right-5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><line x1="2" y1="2" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="18" y1="2" x2="2" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line></svg></button> <nav class="flex flex-col mt-4 divide-y divide-slate-200/60 dark:divide-slate-800"><a href="/versions/v2/about" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">About <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a> <a href="/versions/v2/project" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">Projects <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a> <a href="/versions/v2/blog" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">Blog <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a> <a href="/versions/v2/contact" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">Contact <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></nav></div><!----> <div class="relative mx-auto w-full max-w-4xl min-h-screen z-10 bg-[var(--bg-card)] text-[var(--text-primary)] backdrop-blur-xl border-x border-sky-300/40 dark:border-amber-400/20 shadow-2xl shadow-sky-950/20 dark:shadow-amber-500/10"><main class="px-4 md:px-8 pt-20 pb-10"><!----><div class="animate-page-fade-slide"><!--[--><!--[0--><!----> <div class="py-8 pb-16 max-w-2xl mx-auto relative"><a href="/versions/v2/blog" class="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] no-underline mb-8 hover:-translate-x-1 transition-all duration-200"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"></path></svg> all posts</a> <header class="mb-10 pb-8 border-b border-[var(--border)]"><div class="flex items-center gap-2 mb-3 text-xs text-[var(--text-muted)]"><span>June 30, 2026</span> <span>·</span> <span>3 min read</span></div> <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight leading-snug mb-3">Detecting Concept Drift &amp; Data Corruption in Production Models with Evidently AI</h1> <p class="text-base leading-relaxed text-[var(--text-secondary)] mb-4">Build automated real-time model monitoring pipelines to catch data drift, prediction degradation, and numerical anomalies using Evidently AI and Prometheus alerts.</p> <div class="flex flex-wrap gap-1.5"><!--[--><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">mlops</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">model-monitoring</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">data-drift</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">python</span><!--]--></div></header> <article class="prose-article text-[var(--text-primary)]"><!----><h2 id="why-models-fail-silently-in-production">Why Models Fail Silently in Production</h2><p>Unlike traditional backend software that throws explicit HTTP 500 stack traces when breaking, Machine Learning models fail silently. User behaviors shift, upstream APIs mutate field structures, and sensor hardware degrades over time.</p>
+<p>This phenomenon is called <strong>Data Drift</strong> (changes in input feature distributions) and <strong>Concept Drift</strong> (changes in the relationship between input features and target labels).</p>
+<h2 id="drift-detection-architecture">Drift Detection Architecture</h2>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">plaintext</span>
+        <button class="copy-btn" data-code="%20%20Production%20Traffic%0A%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%20%20%20%20%20%20%20%20v%0A%20%20%5B%20Production%20ML%20Service%20%5D%0A%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%20%20(Inference%20Logs)%0A%20%20%20%20%20%20%20%20%20%20v%0A%20%20%5B%20Vector%20Store%20%2F%20PostgreSQL%20%5D%0A%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%20%20%20%20%20%20%20%20v%0A%20%20%5B%20Evidently%20AI%20Analyzer%20Service%20%5D%0A%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20Compare%20Reference%20vs.%20Current%20Batch%0A%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20Compute%20Kolmogorov-Smirnov%20%26%20Wasserstein%20Drift%20Tests%0A%20%20%20%E2%94%94%E2%94%80%E2%94%80%20Expose%20Metrics%20via%20Prometheus%20Exporter%0A%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%20%20%20%20%20%20%20%20v%0A%20%20%5B%20Slack%20%2F%20PagerDuty%20Alert%20System%20%5D">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-plaintext">  Production Traffic
+          |
+          v
+  [ Production ML Service ]
+          |
+    (Inference Logs)
+          v
+  [ Vector Store / PostgreSQL ]
+          |
+          v
+  [ Evidently AI Analyzer Service ]
+   ├── Compare Reference vs. Current Batch
+   ├── Compute Kolmogorov-Smirnov &amp; Wasserstein Drift Tests
+   └── Expose Metrics via Prometheus Exporter
+          |
+          v
+  [ Slack / PagerDuty Alert System ]</code></pre>
+    </div>
+  <h2 id="step-1-building-the-batch-drift-engine-with-evidently-ai">Step 1 — Building the Batch Drift Engine with Evidently AI</h2><p>Create a monitoring module that compares historical reference baseline datasets against modern inference logs:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">python</span>
+        <button class="copy-btn" data-code="import%20pandas%20as%20pd%0Afrom%20evidently.report%20import%20Report%0Afrom%20evidently.metric_preset%20import%20DataDriftPreset%2C%20TargetDriftPreset%0Afrom%20evidently.metrics%20import%20DatasetDriftMetric%0A%0Adef%20evaluate_data_drift(reference_path%3A%20str%2C%20current_path%3A%20str%2C%20output_html%3A%20str)%3A%0A%20%20%20%20%23%20Load%20reference%20training%20baseline%20and%20current%20week%20logs%0A%20%20%20%20reference_data%20%3D%20pd.read_csv(reference_path)%0A%20%20%20%20current_data%20%3D%20pd.read_csv(current_path)%0A%0A%20%20%20%20%23%20Initialize%20Evidently%20Monitoring%20Report%0A%20%20%20%20drift_report%20%3D%20Report(metrics%3D%5B%0A%20%20%20%20%20%20%20%20DatasetDriftMetric()%2C%0A%20%20%20%20%20%20%20%20DataDriftPreset()%2C%0A%20%20%20%20%20%20%20%20TargetDriftPreset()%0A%20%20%20%20%5D)%0A%0A%20%20%20%20%23%20Run%20statistical%20tests%20(Kolmogorov-Smirnov%2C%20Wasserstein%2C%20Chi-Square)%0A%20%20%20%20drift_report.run(reference_data%3Dreference_data%2C%20current_data%3Dcurrent_data)%0A%20%20%20%20%0A%20%20%20%20%23%20Export%20interactive%20HTML%20visual%20dashboard%0A%20%20%20%20drift_report.save_html(output_html)%0A%20%20%20%20%0A%20%20%20%20%23%20Extract%20numerical%20summary%20for%20automated%20alerting%0A%20%20%20%20result%20%3D%20drift_report.as_dict()%0A%20%20%20%20dataset_drift%20%3D%20result%5B%22metrics%22%5D%5B0%5D%5B%22result%22%5D%5B%22dataset_drift%22%5D%0A%20%20%20%20drifted_features_count%20%3D%20result%5B%22metrics%22%5D%5B0%5D%5B%22result%22%5D%5B%22number_of_drifted_columns%22%5D%0A%20%20%20%20%0A%20%20%20%20print(f%22Dataset%20Drift%20Detected%3A%20%7Bdataset_drift%7D%22)%0A%20%20%20%20print(f%22Drifted%20Feature%20Count%3A%20%7Bdrifted_features_count%7D%22)%0A%20%20%20%20%0A%20%20%20%20return%20dataset_drift%2C%20drifted_features_count%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20evaluate_data_drift(%22data%2Freference_baseline.csv%22%2C%20%22data%2Fproduction_logs_june.csv%22%2C%20%22drift_report.html%22)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-python"><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> evidently.report <span class="hljs-keyword">import</span> Report
+<span class="hljs-keyword">from</span> evidently.metric_preset <span class="hljs-keyword">import</span> DataDriftPreset, TargetDriftPreset
+<span class="hljs-keyword">from</span> evidently.metrics <span class="hljs-keyword">import</span> DatasetDriftMetric
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">evaluate_data_drift</span>(<span class="hljs-params">reference_path: <span class="hljs-built_in">str</span>, current_path: <span class="hljs-built_in">str</span>, output_html: <span class="hljs-built_in">str</span></span>):
+    <span class="hljs-comment"># Load reference training baseline and current week logs</span>
+    reference_data = pd.read_csv(reference_path)
+    current_data = pd.read_csv(current_path)
+
+    <span class="hljs-comment"># Initialize Evidently Monitoring Report</span>
+    drift_report = Report(metrics=[
+        DatasetDriftMetric(),
+        DataDriftPreset(),
+        TargetDriftPreset()
+    ])
+
+    <span class="hljs-comment"># Run statistical tests (Kolmogorov-Smirnov, Wasserstein, Chi-Square)</span>
+    drift_report.run(reference_data=reference_data, current_data=current_data)
+    
+    <span class="hljs-comment"># Export interactive HTML visual dashboard</span>
+    drift_report.save_html(output_html)
+    
+    <span class="hljs-comment"># Extract numerical summary for automated alerting</span>
+    result = drift_report.as_dict()
+    dataset_drift = result[<span class="hljs-string">&quot;metrics&quot;</span>][<span class="hljs-number">0</span>][<span class="hljs-string">&quot;result&quot;</span>][<span class="hljs-string">&quot;dataset_drift&quot;</span>]
+    drifted_features_count = result[<span class="hljs-string">&quot;metrics&quot;</span>][<span class="hljs-number">0</span>][<span class="hljs-string">&quot;result&quot;</span>][<span class="hljs-string">&quot;number_of_drifted_columns&quot;</span>]
+    
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Dataset Drift Detected: <span class="hljs-subst">{dataset_drift}</span>&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Drifted Feature Count: <span class="hljs-subst">{drifted_features_count}</span>&quot;</span>)
+    
+    <span class="hljs-keyword">return</span> dataset_drift, drifted_features_count
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    evaluate_data_drift(<span class="hljs-string">&quot;data/reference_baseline.csv&quot;</span>, <span class="hljs-string">&quot;data/production_logs_june.csv&quot;</span>, <span class="hljs-string">&quot;drift_report.html&quot;</span>)</code></pre>
+    </div>
+  <h2 id="step-2-real-time-streaming-drift-exporter-with-prometheus">Step 2 — Real-Time Streaming Drift Exporter with Prometheus</h2><p>Export drift metrics to Prometheus for automated Ops alert routing:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">python</span>
+        <button class="copy-btn" data-code="import%20time%0Aimport%20pandas%20as%20pd%0Afrom%20evidently.collector.client%20import%20CollectorClient%0Afrom%20prometheus_client%20import%20start_http_server%2C%20Gauge%0A%0A%23%20Define%20Prometheus%20Gauges%0ADATA_DRIFT_SCORE%20%3D%20Gauge(%22model_data_drift_score%22%2C%20%22P-value%20score%20of%20dataset%20drift%22)%0ADRIFTED_FEATURES%20%3D%20Gauge(%22model_drifted_features_total%22%2C%20%22Total%20count%20of%20drifted%20input%20features%22)%0A%0Adef%20monitor_live_stream()%3A%0A%20%20%20%20reference_df%20%3D%20pd.read_csv(%22data%2Freference_baseline.csv%22)%0A%20%20%20%20%0A%20%20%20%20start_http_server(8085)%0A%20%20%20%20print(%22Prometheus%20Drift%20Exporter%20running%20on%20port%208085...%22)%0A%0A%20%20%20%20while%20True%3A%0A%20%20%20%20%20%20%20%20%23%20Pull%20recent%20production%20batch%20from%20logs%0A%20%20%20%20%20%20%20%20current_df%20%3D%20pd.read_csv(%22data%2Flive_inference_buffer.csv%22)%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20if%20len(current_df)%20%3E%20100%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%23%20Perform%20quick%20statistical%20verification%0A%20%20%20%20%20%20%20%20%20%20%20%20from%20scipy.stats%20import%20ks_2samp%0A%20%20%20%20%20%20%20%20%20%20%20%20drift_count%20%3D%200%0A%20%20%20%20%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20col%20in%20%5B%22user_age%22%2C%20%22income%22%2C%20%22credit_score%22%5D%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20stat%2C%20p_value%20%3D%20ks_2samp(reference_df%5Bcol%5D%2C%20current_df%5Bcol%5D)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20p_value%20%3C%200.05%3A%20%23%20Statistical%20significance%20threshold%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20drift_count%20%2B%3D%201%0A%20%20%20%20%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%20%20%20%20DATA_DRIFT_SCORE.set(drift_count%20%2F%203.0)%0A%20%20%20%20%20%20%20%20%20%20%20%20DRIFTED_FEATURES.set(drift_count)%0A%20%20%20%20%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20time.sleep(60)%20%23%20Evaluate%20every%20minute%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20monitor_live_stream()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-python"><span class="hljs-keyword">import</span> time
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+<span class="hljs-keyword">from</span> evidently.collector.client <span class="hljs-keyword">import</span> CollectorClient
+<span class="hljs-keyword">from</span> prometheus_client <span class="hljs-keyword">import</span> start_http_server, Gauge
+
+<span class="hljs-comment"># Define Prometheus Gauges</span>
+DATA_DRIFT_SCORE = Gauge(<span class="hljs-string">&quot;model_data_drift_score&quot;</span>, <span class="hljs-string">&quot;P-value score of dataset drift&quot;</span>)
+DRIFTED_FEATURES = Gauge(<span class="hljs-string">&quot;model_drifted_features_total&quot;</span>, <span class="hljs-string">&quot;Total count of drifted input features&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">monitor_live_stream</span>():
+    reference_df = pd.read_csv(<span class="hljs-string">&quot;data/reference_baseline.csv&quot;</span>)
+    
+    start_http_server(<span class="hljs-number">8085</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Prometheus Drift Exporter running on port 8085...&quot;</span>)
+
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+        <span class="hljs-comment"># Pull recent production batch from logs</span>
+        current_df = pd.read_csv(<span class="hljs-string">&quot;data/live_inference_buffer.csv&quot;</span>)
+        
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(current_df) &gt; <span class="hljs-number">100</span>:
+            <span class="hljs-comment"># Perform quick statistical verification</span>
+            <span class="hljs-keyword">from</span> scipy.stats <span class="hljs-keyword">import</span> ks_2samp
+            drift_count = <span class="hljs-number">0</span>
+            
+            <span class="hljs-keyword">for</span> col <span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;user_age&quot;</span>, <span class="hljs-string">&quot;income&quot;</span>, <span class="hljs-string">&quot;credit_score&quot;</span>]:
+                stat, p_value = ks_2samp(reference_df[col], current_df[col])
+                <span class="hljs-keyword">if</span> p_value &lt; <span class="hljs-number">0.05</span>: <span class="hljs-comment"># Statistical significance threshold</span>
+                    drift_count += <span class="hljs-number">1</span>
+            
+            DATA_DRIFT_SCORE.<span class="hljs-built_in">set</span>(drift_count / <span class="hljs-number">3.0</span>)
+            DRIFTED_FEATURES.<span class="hljs-built_in">set</span>(drift_count)
+            
+        time.sleep(<span class="hljs-number">60</span>) <span class="hljs-comment"># Evaluate every minute</span>
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    monitor_live_stream()</code></pre>
+    </div>
+  <h2 id="step-3-prometheus-alerting-rules-drift-alertsyml">Step 3 — Prometheus Alerting Rules (`drift-alerts.yml`)</h2><p>Configure Alertmanager rules to ping Slack when drift exceeds thresholds:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">yaml</span>
+        <button class="copy-btn" data-code="groups%3A%0A%20%20-%20name%3A%20ml_model_monitoring%0A%20%20%20%20rules%3A%0A%20%20%20%20%20%20-%20alert%3A%20HighDataDriftDetected%0A%20%20%20%20%20%20%20%20expr%3A%20model_data_drift_score%20%3E%200.5%0A%20%20%20%20%20%20%20%20for%3A%2015m%0A%20%20%20%20%20%20%20%20labels%3A%0A%20%20%20%20%20%20%20%20%20%20severity%3A%20warning%0A%20%20%20%20%20%20%20%20annotations%3A%0A%20%20%20%20%20%20%20%20%20%20summary%3A%20%22Machine%20Learning%20Model%20Data%20Drift%20Exceeded%20Target%22%0A%20%20%20%20%20%20%20%20%20%20description%3A%20%22Over%2050%25%20of%20input%20features%20show%20statistically%20significant%20drift.%20Model%20retraining%20required.%22">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-yaml"><span class="hljs-attr">groups:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">ml_model_monitoring</span>
+    <span class="hljs-attr">rules:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">alert:</span> <span class="hljs-string">HighDataDriftDetected</span>
+        <span class="hljs-attr">expr:</span> <span class="hljs-string">model_data_drift_score</span> <span class="hljs-string">&gt;</span> <span class="hljs-number">0.5</span>
+        <span class="hljs-attr">for:</span> <span class="hljs-string">15m</span>
+        <span class="hljs-attr">labels:</span>
+          <span class="hljs-attr">severity:</span> <span class="hljs-string">warning</span>
+        <span class="hljs-attr">annotations:</span>
+          <span class="hljs-attr">summary:</span> <span class="hljs-string">&quot;Machine Learning Model Data Drift Exceeded Target&quot;</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">&quot;Over 50% of input features show statistically significant drift. Model retraining required.&quot;</span></code></pre>
+    </div>
+  <h2 id="recommended-drift-remediation-steps">Recommended Drift Remediation Steps</h2><ol>
+<li><strong>Trigger Automated Retraining Pipelines</strong>: Trigger your DVC/MLflow training pipeline on drift alerts.</li>
+<li><strong>Fallback to Heuristic Rules</strong>: Route requests to safe baseline fallback logic if prediction variance spikes abnormally.</li>
+<li><strong>Audit Input Data Quality</strong>: Check upstream database migrations for missing values or unexpected null conversions.</li>
+</ol>
+<!----></article></div><!--]--><!--]--><!----></div><!----></main> <footer class="relative flex justify-between items-center mx-7 mt-16 py-6 border-t border-sky-300/40 dark:border-amber-400/20"><span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 text-sm font-medium">Built with <span aria-label="love" class="inline-block text-rose-500 animate-heartbeat">♥</span> by Shaharyar Shakir</span> <div class="flex items-center gap-5"><a href="https://github.com/ShaharyarShakir" target="_blank" rel="noopener" aria-label="GitHub" class="flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:-translate-y-0.5 duration-200"><svg width="18" height="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a> <a href="https://linkedin.com/in/shaharyar-shakir-3674a027b" target="_blank" rel="noopener" aria-label="LinkedIn" class="flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:-translate-y-0.5 duration-200"><svg width="18" height="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 8C7.32843 8 8 7.32843 8 6.5C8 5.67157 7.32843 5 6.5 5C5.67157 5 5 5.67157 5 6.5C5 7.32843 5.67157 8 6.5 8Z" fill="currentColor"></path><path d="M5 10C5 9.44772 5.44772 9 6 9H7C7.55228 9 8 9.44771 8 10V18C8 18.5523 7.55228 19 7 19H6C5.44772 19 5 18.5523 5 18V10Z" fill="currentColor"></path><path d="M11 19H12C12.5523 19 13 18.5523 13 18V13.5C13 12 16 11 16 13V18.0004C16 18.5527 16.4477 19 17 19H18C18.5523 19 19 18.5523 19 18V12C19 10 17.5 9 15.5 9C13.5 9 13 10.5 13 10.5V10C13 9.44771 12.5523 9 12 9H11C10.4477 9 10 9.44772 10 10V18C10 18.5523 10.4477 19 11 19Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M20 1C21.6569 1 23 2.34315 23 4V20C23 21.6569 21.6569 23 20 23H4C2.34315 23 1 21.6569 1 20V4C1 2.34315 2.34315 1 4 1H20ZM20 3C20.5523 3 21 3.44772 21 4V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20Z" fill="currentColor"></path></svg></a> <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter / X" class="flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:-translate-y-0.5 duration-200"><svg width="18" height="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"></path></svg></a></div></footer><!----> <div class="toast toast-end toast-bottom z-50 p-4 max-w-sm pointer-events-none" aria-live="polite"><!--[--><!--]--></div><!----></div></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_mdvkz8 = {
+						base: "/versions/v2",
+						assets: "/versions/v2"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/versions/v2/_app/immutable/entry/start.DHOh0_3C.js"),
+						import("/versions/v2/_app/immutable/entry/app.ClvHMl6k.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 5],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	<div role="note" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;padding:10px 16px;text-align:center;background:#1c1b19;color:#f3f0e8;font:14px/1.4 monospace">You're reading an older notebook (v2). <a href="/" rel="external" data-sveltekit-reload style="color:#ff6a3d">Back to the latest →</a></div></body>
+</html>

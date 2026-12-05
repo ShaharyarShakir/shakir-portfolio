@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scratchpad reference — commands and ask my notebook</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f0e8;--ink:#1c1b19;--gr:#5b5850;--grid:#dcd6c7;--acc:#d9481f;--card:#ebe6da}
+:root.dk{--paper:#17160f;--ink:#ece6d6;--gr:#9b968a;--grid:#2a2820;--acc:#ff6a3d;--card:#201e16}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;transition:background .5s,color .5s}
+.grid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.margin{position:fixed;left:clamp(20px,5vw,72px);top:0;bottom:0;border-left:1px solid var(--acc);opacity:.35;pointer-events:none}
+.hand{font-family:'Reenie Beanie',cursive;color:var(--acc);line-height:1}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gr)}
+main{position:relative;max-width:960px;margin:0 auto;padding:48px clamp(36px,7vw,110px) 80px}
+h2{font-family:'Fraunces',serif;font-size:clamp(40px,5vw,68px);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin-top:8px}
+
+.pad{margin-top:32px;background:var(--card);border:1px solid var(--grid);border-radius:4px;padding:20px 22px 10px}
+#out{font-family:'IBM Plex Mono',monospace;font-size:15px;line-height:1.8;white-space:pre-wrap;word-break:break-word;max-height:60vh;overflow-y:auto}
+#out .c{color:var(--ink)} #out .c b{color:var(--acc);font-weight:500}
+#out .o{color:var(--gr)}
+#out .a{color:var(--ink);font-family:'IBM Plex Sans',sans-serif;font-size:17px;line-height:1.65;border-left:2px solid var(--acc);padding-left:14px;margin:4px 0 6px;max-width:680px}
+#out .src{font-family:'Reenie Beanie',cursive;color:var(--acc);font-size:24px;line-height:1.2;margin-bottom:10px}
+.prompt{display:flex;align-items:center;gap:10px;border-top:1px dashed var(--grid);margin-top:10px;padding-top:8px}
+.prompt span{font-family:'IBM Plex Mono',monospace;font-size:16px;color:var(--acc)}
+#cmd{flex:1;background:transparent;border:none;color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:16px;height:40px;outline:none}
+#cmd::placeholder{color:var(--gr);opacity:.7}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ch{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink);background:transparent;border:1px dashed var(--gr);border-radius:4px;padding:7px 12px;cursor:pointer}
+.ch:hover,.ch:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+</style>
+</head>
+<body>
+<svg class="grid" aria-hidden="true"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="0.7"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+<div class="margin"></div>
+
+<main>
+  <span class="mono">ENTRY 014 · SCRATCHPAD</span>
+  <h2>Scratchpad</h2>
+  <div class="hand" style="font-size:30px;margin-top:4px">type a command, or ask me anything</div>
+
+  <div class="pad" id="pad">
+    <div id="out" aria-live="polite"></div>
+    <div class="prompt">
+      <span aria-hidden="true">✎</span>
+      <input id="cmd" aria-label="Scratchpad command" placeholder="try: ask what are you building?" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+</main>
+
+<script>
+const root=document.documentElement,out=document.getElementById('out'),cmd=document.getElementById('cmd');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let busy=false,hist=[],hi=0;
+
+// ---- Local fallback answers (used when /api/ask is unavailable) ----
+const KB=[
+ {k:['build','working','current','now','doing'],a:"Right now I'm building this portfolio: a SvelteKit site with a 3D sketch-to-render journey, plus an AI that answers questions about me. I'm also learning Rust and Kubernetes operators.",s:'about · currently'},
+ {k:['intern','hire','available','job','open','work with'],a:"Yes, I'm open to internships and junior roles, especially in DevOps, MLOps, or systems work. The best way to reach me is the letter form in the contact section.",s:'about · spec sheet'},
+ {k:['kubernetes','k8s','devops','homelab','cluster'],a:'I run a 3-node Kubernetes homelab provisioned with Terraform, with GitHub Actions CI and ArgoCD deploys. It hosts all my projects at 99.5% uptime.',s:'entry no. 011 · homelab-k8s'},
+ {k:['ai','llm','rag','ml','model'],a:'My main AI project is ask-my-notes, a RAG app that lets classmates chat with lecture notes. Embeddings live in pgvector and answers include citations. 40+ classmates used it during finals.',s:'entry no. 007 · ask-my-notes'},
+ {k:['kernel','systems','low level',' c ','rust'],a:"I built tiny-kernel, a toy x86 kernel with paging and a round-robin scheduler, because I wanted to know what happens before main() runs.",s:'entry no. 004 · tiny-kernel'},
+ {k:['stack','skills','tech','languages'],a:'I work across seven layers: systems software, full-stack, web, mobile, AI, MLOps, and DevOps. My main languages are C, Rust, Go, TypeScript, and Python.',s:'fig. 2 · the stack'}
+];
+function localAnswer(q){
+  const ql=' '+q.toLowerCase()+' ';
+  const hit=KB.find(e=>e.k.some(k=>ql.includes(k)));
+  return hit?{text:hit.a,source:hit.s}:{text:"I only know what's written in this notebook. Try asking about my projects, skills, or what I'm building right now.",source:null};
+}
+
+// ---- Real AI hook ----
+// In the real build, /api/ask is a serverless function that does RAG over
+// src/lib/data, streams plain text, and sends the source in an X-Source header.
+async function askNotebook(q,onChunk){
+  try{
+    const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+    if(!res.ok||!res.body)throw new Error('unavailable');
+    const reader=res.body.getReader(),dec=new TextDecoder();
+    for(;;){const {done,value}=await reader.read();if(done)break;onChunk(dec.decode(value,{stream:true}))}
+    return {source:res.headers.get('X-Source')};
+  }catch{
+    const {text,source}=localAnswer(q);
+    for(let i=0;i<text.length;i+=2){onChunk(text.slice(i,i+2));await new Promise(r=>setTimeout(r,18))}
+    return {source};
+  }
+}
+
+const SK=['systems software','full-stack','web','mobile','ai','mlops','devops'];
+const C={
+ help:()=>'commands: whoami, skills, projects, git log, theme dark|light|auto, ask <question>, clear\n(psst, there are a few hidden ones)',
+ whoami:()=>'shaharyar — CS student. DevOps, full-stack, AI, web, mobile, MLOps and systems engineer.',
+ skills:()=>SK.map((s,i)=>`[x] 0${i+1} ${s}`).join('\n'),
+ projects:()=>'No. 004  tiny-kernel    systems  BUILT\nNo. 007  ask-my-notes   ai       SHIPPED\nNo. 011  homelab-k8s    devops   RUNNING\nNo. 014  field-app      mobile   SHIPPED',
+ 'git log':()=>'a3f9c21 (HEAD, v3) the lab notebook\n7be1d04 (v2) react portfolio\n19ac3e8 (v1) first site',
+ sudo:()=>'nice try. this notebook only takes orders from shaharyar.',
+ chai:()=>"brewing…\n   ( (\n    ) )\n  ........\n  |      |]\n  \\      /\n   `----'\nchai.exe ready. productivity +40%"
+};
+
+function line(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;out.appendChild(d);out.scrollTop=out.scrollHeight;return d}
+
+async function ask(q){
+  busy=true;
+  const th=line('o','thinking');let n=0;
+  const dots=setInterval(()=>{th.textContent='thinking'+'.'.repeat(++n%4)},250);
+  let a=null;
+  const {source}=await askNotebook(q,chunk=>{
+    if(!a){clearInterval(dots);th.remove();a=line('a','')}
+    a.textContent+=chunk;out.scrollTop=out.scrollHeight;
+  });
+  clearInterval(dots);if(!a)th.textContent="couldn't reach the notebook right now. try again in a moment.";
+  if(source)line('src','↳ source: '+esc(source));
+  busy=false;
+}
+
+function setTheme(t){
+  if(t==='dark')root.classList.add('dk');
+  else if(t==='light')root.classList.remove('dk');
+  else root.classList.toggle('dk',matchMedia('(prefers-color-scheme: dark)').matches);
+}
+
+function run(raw){
+  const c=raw.trim();if(!c||busy)return;
+  hist.push(c);hi=hist.length;
+  line('c','<b>✎</b> '+esc(c));
+  const cl=c.toLowerCase();
+  if(cl==='clear'){out.innerHTML='';return}
+  if(cl.startsWith('theme')){
+    const t=cl.split(' ')[1];
+    if(!['dark','light','auto'].includes(t)){line('o','usage: theme dark | light | auto');return}
+    setTheme(t);line('o',`rolling out theme/${t}… 7/7 ready`);return;
+  }
+  if(cl==='ask'){line('o','ask what? try: ask what are you building?');return}
+  if(cl.startsWith('ask ')){ask(c.slice(4));return}
+  line('o',esc(C[cl]?C[cl]():`command not found: ${c}. type help`));
+}
+
+const ALL=Object.keys(C).concat(['help','clear','theme dark','theme light','theme auto','ask ']);
+cmd.onkeydown=e=>{
+  if(e.key==='Enter'){run(cmd.value);cmd.value=''}
+  else if(e.key==='ArrowUp'){if(hi>0){hi--;cmd.value=hist[hi]}e.preventDefault()}
+  else if(e.key==='ArrowDown'){if(hi<hist.length-1){hi++;cmd.value=hist[hi]}else{hi=hist.length;cmd.value=''}e.preventDefault()}
+  else if(e.key==='Tab'){e.preventDefault();const m=cmd.value&&ALL.find(x=>x.startsWith(cmd.value.toLowerCase()));if(m)cmd.value=m}
+};
+document.getElementById('pad').onclick=e=>{if(e.target===e.currentTarget||e.target.id==='out')cmd.focus()};
+
+const CH=['help','whoami','skills','projects','ask what are you building?','ask are you open to internships?','ask tell me about your AI work','theme dark','git log'];
+const chips=document.getElementById('chips');
+chips.innerHTML=CH.map(x=>`<button class="ch">${x}</button>`).join('');
+chips.onclick=e=>{const b=e.target.closest('.ch');if(b){run(b.textContent);cmd.focus()}};
+
+line('o','scratchpad v3 · '+new Date().toDateString().toLowerCase());
+line('o',"type 'help' or tap a suggestion below");
+</script>
+</body>
+</html>

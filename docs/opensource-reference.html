@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open source reference — commit city</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f0e8;--ink:#1c1b19;--gr:#5b5850;--grid:#dcd6c7;--acc:#d9481f;--card:#ebe6da}
+:root.dk{--paper:#17160f;--ink:#ece6d6;--gr:#9b968a;--grid:#2a2820;--acc:#ff6a3d;--card:#201e16}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;transition:background .5s,color .5s}
+.grid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.margin{position:fixed;left:clamp(20px,5vw,72px);top:0;bottom:0;border-left:1px solid var(--acc);opacity:.35;pointer-events:none}
+.hand{font-family:'Reenie Beanie',cursive;color:var(--acc);line-height:1}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gr)}
+button{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--gr);border-radius:4px;padding:8px 14px;cursor:pointer}
+main{position:relative;max-width:1240px;margin:0 auto;padding:48px clamp(36px,7vw,110px) 80px}
+.head{display:flex;justify-content:space-between;align-items:start;gap:16px}
+h2{font-family:'Fraunces',serif;font-size:clamp(40px,5vw,68px);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin-top:8px}
+#cv{width:100%;height:clamp(360px,52vh,560px);display:block;margin-top:24px;cursor:crosshair;touch-action:pan-y}
+.tip{border-top:1px dashed var(--grid);padding:12px 0;min-height:70px}
+#tip2{font-family:'Fraunces',serif;font-size:26px;font-weight:500}
+.bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,64px);margin-top:16px}
+@media(max-width:860px){.bottom{grid-template-columns:1fr}}
+#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--grid);border-radius:4px;padding:16px 18px}
+.stat b{display:block;font-family:'Fraunces',serif;font-size:34px;font-weight:500;margin-top:4px}
+.lang{display:grid;grid-template-columns:110px 1fr 48px;align-items:center;gap:12px;margin-bottom:12px;font-family:'IBM Plex Mono',monospace;font-size:14px}
+.bar{height:14px;border:1px solid var(--ink);border-radius:2px;width:0;transition:width 1s ease;overflow:hidden}
+.bar svg{display:block;width:100%;height:100%}
+.pct{color:var(--gr);text-align:right}
+</style>
+</head>
+<body>
+<svg class="grid" aria-hidden="true"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="0.7"/></pattern><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="var(--acc)" stroke-width="2"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+<div class="margin"></div>
+
+<main>
+  <div class="head">
+    <div>
+      <span class="mono">ENTRY 009 · OPEN SOURCE</span>
+      <h2>Commit city</h2>
+      <div class="hand" style="font-size:30px;margin-top:4px">fig. 9 — every building is a day</div>
+    </div>
+    <button id="tg">dark</button>
+  </div>
+
+  <canvas id="cv" role="img" aria-label="Isometric city of daily GitHub contributions over the past year"></canvas>
+  <div class="tip" aria-live="polite">
+    <div class="mono" id="tip">hover or drag across the city</div>
+    <div id="tip2"></div>
+  </div>
+
+  <div class="bottom">
+    <div id="stats"></div>
+    <div>
+      <div class="mono" style="margin-bottom:12px">TOP LANGUAGES</div>
+      <div id="langs"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const root=document.documentElement,$=id=>document.getElementById(id);
+$('tg').onclick=e=>{root.classList.toggle('dk');e.target.textContent=root.classList.contains('dk')?'light':'dark'};
+const css=v=>getComputedStyle(root).getPropertyValue(v).trim();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/*
+  DATA FORMAT (generated at build time from the GitHub GraphQL API,
+  contributionsCollection → contributionCalendar):
+  {
+    "days": [{"date":"2025-12-01","count":3}, ...],   // 364 days, oldest first, starting on a Sunday
+    "repos": 27,
+    "languages": [["Go",32],["TypeScript",24],["Python",18],["C",14],["Rust",12]]
+  }
+*/
+async function loadData(){
+  try{const r=await fetch('contributions.json');if(r.ok)return await r.json()}catch{}
+  // Demo data so the reference works on its own
+  let a=42;const R=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const days=[],end=new Date();
+  for(let i=363;i>=0;i--){
+    const dt=new Date(end);dt.setDate(end.getDate()-i);const wd=dt.getDay(),wk=wd>0&&wd<6;
+    let c=R()<(wk?.22:.5)?0:Math.floor(R()*(wk?7:4))+1;if(R()<.05)c+=8+Math.floor(R()*6);
+    days.push({date:dt.toISOString().slice(0,10),count:c});
+  }
+  return {days,repos:27,languages:[['Go',32],['TypeScript',24],['Python',18],['C',14],['Rust',12]]};
+}
+
+loadData().then(data=>{
+  const D=data.days.map((x,i)=>({w:Math.floor(i/7),d:i%7,c:x.count,dt:new Date(x.date+'T12:00:00')}));
+  const WK=Math.ceil(D.length/7);
+  const total=D.reduce((s,x)=>s+x.c,0);
+  let ls=0,cs=0;D.forEach(x=>{cs=x.c?cs+1:0;ls=Math.max(ls,cs)});
+  const best=D.reduce((a,b)=>b.c>a.c?b:a),maxc=best.c||1;
+
+  // Stats + languages
+  $('stats').innerHTML=[['contributions',total.toLocaleString()],['longest streak',ls+' days'],['busiest day',best.c+' commits'],['public repos',data.repos]]
+    .map(s=>`<div class="stat"><span class="mono">${s[0]}</span><b>${s[1]}</b></div>`).join('');
+  const lmax=Math.max(...data.languages.map(l=>l[1]));
+  $('langs').innerHTML=data.languages.map(l=>`<div class="lang"><span>${l[0]}</span><div class="bar" data-w="${l[1]/lmax*100}"><svg><rect width="100%" height="100%" fill="url(#hx)"/></svg></div><span class="pct">${l[1]}%</span></div>`).join('');
+  setTimeout(()=>document.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w+'%'),reduced?0:600);
+
+  // City
+  const cv=$('cv'),c=cv.getContext('2d');let W,H,TW,TH,ZK,ox,oy;
+  function rs(){
+    W=cv.clientWidth;H=cv.clientHeight;
+    TW=Math.min(W/(WK+7)/1.05,14);TH=TW*0.58;ZK=TW*0.65;
+    ox=W/2-(WK-7)*TW/2;oy=H*0.3;
+    cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;c.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  }
+  rs();addEventListener('resize',rs);
+  const iso=(x,y,z)=>[ox+(x-y)*TW,oy+(x+y)*TH-z];
+  const order=[...D].sort((a,b)=>(a.w+a.d)-(b.w+b.d));
+  const ease=p=>1-Math.pow(1-p,3);
+  let T0=null,sel=null;
+  function quad(pts,fill,stroke,lw){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
+
+  function draw(now){
+    if(T0===null)T0=now;const T=reduced?99:(now-T0)/1000;
+    c.clearRect(0,0,W,H);
+    const ink=css('--ink'),acc=css('--acc'),card=css('--card'),paper=css('--paper'),gr=css('--gr'),grid=css('--grid');
+    quad([iso(-.5,-.5,0),iso(WK-.5,-.5,0),iso(WK-.5,6.5,0),iso(-.5,6.5,0)],null,gr,1);
+    order.forEach(b=>{
+      const x=b.w,y=b.d,g=.12,p=Math.max(0,Math.min(1,(T-(x+y)*.03)/.55)),z=b.c*ZK*ease(p),isS=sel===b,hot=b.c>=maxc*.6;
+      const A=[x-.5+g,y-.5+g],B=[x+.5-g,y-.5+g],C=[x+.5-g,y+.5-g],Dd=[x-.5+g,y+.5-g];
+      if(b.c===0||p===0){quad([iso(...A,0),iso(...B,0),iso(...C,0),iso(...Dd,0)],null,grid,.7);b.sx=null;return}
+      const st=isS?acc:ink,lw=isS?1.6:.8;
+      quad([iso(...B,0),iso(...C,0),iso(...C,z),iso(...B,z)],card,st,lw);
+      quad([iso(...C,0),iso(...Dd,0),iso(...Dd,z),iso(...C,z)],paper,st,lw);
+      quad([iso(...A,z),iso(...B,z),iso(...C,z),iso(...Dd,z)],(hot||isS)?acc:paper,st,lw);
+      if(b.c>3&&p>=1){c.strokeStyle=gr;c.lineWidth=.5;for(let k=1;k<b.c/2;k++){const zz=k*ZK*2,a1=iso(C[0],C[1],zz),a2=iso(Dd[0],Dd[1],zz);c.beginPath();c.moveTo(a1[0],a1[1]);c.lineTo(a2[0],a2[1]);c.stroke()}}
+      [b.sx,b.sy]=iso(x,y,z);
+    });
+    if(T>3){const bp=iso(best.w,best.d,best.c*ZK);c.fillStyle=acc;c.font=`${Math.round(TW*2.4)}px 'Reenie Beanie'`;c.fillText('← busiest day',bp[0]+10,bp[1]-4)}
+    c.fillStyle=gr;c.font="12px 'IBM Plex Mono'";
+    const m0=iso(0,7.6,0),m1=iso(WK-1,7.6,0);
+    c.fillText(D[0].dt.toLocaleDateString('en-US',{month:'short'}).toLowerCase(),m0[0]-24,m0[1]+12);
+    c.fillText(D[D.length-1].dt.toLocaleDateString('en-US',{month:'short'}).toLowerCase(),m1[0]-8,m1[1]+12);
+    requestAnimationFrame(draw);
+  }
+  document.fonts.ready.then(()=>{
+    const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){requestAnimationFrame(draw);io.disconnect()}},{threshold:.2});
+    io.observe(cv);
+  });
+
+  function pick(e){
+    const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+    let bst=null,bd=TW*2.2;
+    D.forEach(b=>{if(b.sx==null)return;const dd=Math.hypot(b.sx-mx,b.sy-my);if(dd<bd){bd=dd;bst=b}});
+    if(!bst)return;sel=bst;
+    $('tip').textContent=bst.dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}).toLowerCase();
+    $('tip2').textContent=bst.c+(bst.c===1?' contribution':' contributions');
+  }
+  cv.addEventListener('pointermove',pick);cv.addEventListener('pointerdown',pick);
+});
+</script>
+</body>
+</html>

@@ -1,12 +1,13 @@
 import type { ProfileData } from '$lib/types';
+import { contact } from './contact';
 
 export const profileData: ProfileData = {
   name: "Shaharyar Shakir",
   role: "CS Student & Hands-on Builder",
   location: "Pakistan 🇵🇰",
   lead: "I'm Shaharyar — a CS student and hands-on builder based in Pakistan. I work across DevOps, MLOps, Full-Stack Web, and React Native. I care about shipping real things, not collecting certificates.",
-  github: "https://github.com/ShaharyarShakir",
-  linkedin: "https://linkedin.com/in/shaharyar-shakir-3674a027b",
+  github: contact.github,
+  linkedin: contact.linkedin,
   timeline: [
     {
       year: '2026 — now',
@@ -17,8 +18,8 @@ export const profileData: ProfileData = {
     {
       year: '2025',
       title: 'went deep on cloud & infra',
-      body: 'built vprofile — an end-to-end devops pipeline with jenkins, docker, kubernetes on aws eks, rds, and route 53. this is where infra clicked for me.',
-      tags: ['aws', 'kubernetes', 'jenkins', 'docker'],
+      body: 'built vprofile: a github actions pipeline that ships a java app to aws eks with docker, ecr and helm. this is where infra clicked for me.',
+      tags: ['aws', 'kubernetes', 'github actions', 'docker'],
     },
     {
       year: '2026',

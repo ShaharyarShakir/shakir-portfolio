@@ -1,0 +1,1 @@
+import{mt as e}from"./ByNLz2hM.js";import"./CKCzpNDO.js";function t(){let{subscribe:t,update:n}=e([]);return{subscribe:t,add:(e,t=`success`,r=3e3)=>{let i=Math.random().toString(36).substring(2,9),a={id:i,message:e,type:t,duration:r};n(e=>[...e,a]),r>0&&setTimeout(()=>{n(e=>e.filter(e=>e.id!==i))},r)},remove:e=>{n(t=>t.filter(t=>t.id!==e))}}}var n=t();export{n as t};

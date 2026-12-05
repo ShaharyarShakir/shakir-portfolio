@@ -1,0 +1,62 @@
+{
+	"fetchedAt": "2026-11-29T13:07:54.215Z",
+	"repos": 26,
+	"stars": 0,
+	"followers": 3,
+	"languages": [
+		{
+			"name": "TypeScript",
+			"percent": 29
+		},
+		{
+			"name": "Lua",
+			"percent": 12
+		},
+		{
+			"name": "Shell",
+			"percent": 12
+		},
+		{
+			"name": "Python",
+			"percent": 12
+		},
+		{
+			"name": "Other",
+			"percent": 35
+		}
+	],
+	"recent": [
+		{
+			"name": "ShaharyarShakir",
+			"url": "https://github.com/ShaharyarShakir/ShaharyarShakir",
+			"description": null,
+			"language": null,
+			"stars": 0,
+			"pushedAt": "2026-11-29T13:03:32Z"
+		},
+		{
+			"name": "crux",
+			"url": "https://github.com/ShaharyarShakir/crux",
+			"description": "A package manager for C/C++",
+			"language": "Rust",
+			"stars": 0,
+			"pushedAt": "2026-11-28T03:58:11Z"
+		},
+		{
+			"name": "200-projects",
+			"url": "https://github.com/ShaharyarShakir/200-projects",
+			"description": "A list of projects to practice developement",
+			"language": "TypeScript",
+			"stars": 0,
+			"pushedAt": "2026-11-26T17:31:00Z"
+		},
+		{
+			"name": "nixos",
+			"url": "https://github.com/ShaharyarShakir/nixos",
+			"description": null,
+			"language": "Nix",
+			"stars": 0,
+			"pushedAt": "2026-11-24T08:50:46Z"
+		}
+	]
+}

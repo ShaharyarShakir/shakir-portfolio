@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field notes reference — writing</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f0e8;--ink:#1c1b19;--gr:#5b5850;--grid:#dcd6c7;--acc:#d9481f;--card:#fbfaf5}
+:root.dk{--paper:#17160f;--ink:#ece6d6;--gr:#9b968a;--grid:#2a2820;--acc:#ff6a3d;--card:#23211a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;transition:background .5s,color .5s}
+.grid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.margin{position:fixed;left:clamp(20px,5vw,72px);top:0;bottom:0;border-left:1px solid var(--acc);opacity:.35;pointer-events:none}
+.hand{font-family:'Reenie Beanie',cursive;color:var(--acc);line-height:1}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gr)}
+button{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--gr);border-radius:4px;padding:8px 14px;cursor:pointer}
+button:focus-visible,.pg:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+main{position:relative;max-width:1200px;margin:0 auto;padding:48px clamp(36px,7vw,110px) 80px}
+.head{display:flex;justify-content:space-between;align-items:start;gap:16px}
+h2{font-family:'Fraunces',serif;font-size:clamp(40px,5vw,68px);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin-top:8px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:28px 0 30px}
+.chip{font-family:'Reenie Beanie',cursive;font-size:28px;color:var(--gr);border:1.5px solid transparent;border-radius:999px;padding:0 16px;height:42px}
+.chip.on{color:var(--acc);border-color:var(--acc)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:40px 32px;align-items:start}
+
+/* Torn page */
+.pg{position:relative;cursor:pointer;opacity:0;transform:translateY(-50px) rotate(var(--r));transition:opacity .4s,transform .65s cubic-bezier(.3,1.3,.5,1)}
+.pg.in{opacity:1;transform:rotate(var(--r))}
+.pg:hover.in:not(.open){transform:rotate(calc(var(--r)*-.5)) translateY(-4px)}
+.pg.open{transform:rotate(0deg) scale(1.02);z-index:2}
+.clip{position:absolute;left:24px;top:-18px;z-index:2}
+.sheet{position:relative;background:var(--card);padding:30px 22px 22px 24px;border:1px solid var(--grid);border-top:none}
+.doodle{position:absolute;right:18px;top:26px;opacity:.75}
+.ttl{font-family:'Fraunces',serif;font-size:clamp(22px,2vw,27px);font-weight:500;line-height:1.25;margin-top:6px;padding-right:60px}
+.tag{display:inline-block;border:1px solid var(--grid);border-radius:4px;padding:2px 9px;margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gr)}
+.ex{max-height:0;overflow:hidden;transition:max-height .55s ease}
+.pg.open .ex{max-height:480px}
+.ex p{font-size:16px;line-height:1.65;margin-top:16px}
+.code{margin-top:16px;background:var(--paper);border:1px dashed var(--gr);border-radius:4px;padding:14px 16px;font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.75;white-space:pre;overflow-x:auto}
+.ann{font-size:26px;margin-top:8px;transform:rotate(-2deg);display:inline-block}
+.read{display:inline-block;margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--acc);text-decoration:none}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:40px}
+@media(prefers-reduced-motion:reduce){.pg,.ex{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="grid" aria-hidden="true"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="0.7"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+<div class="margin"></div>
+
+<main>
+  <div class="head">
+    <div>
+      <span class="mono">ENTRY 010 · WRITING</span>
+      <h2>Field notes</h2>
+      <div class="hand" style="font-size:30px;margin-top:4px">things I broke, and what they taught me</div>
+    </div>
+    <button id="tg">dark</button>
+  </div>
+  <div class="filters" id="fl" role="group" aria-label="Filter notes by topic"></div>
+  <div id="list"></div>
+  <div class="foot">
+    <span class="mono" id="count"></span>
+    <a class="read" href="#">all field notes →</a>
+  </div>
+</main>
+
+<script>
+const root=document.documentElement,$=id=>document.getElementById(id);
+$('tg').onclick=e=>{root.classList.toggle('dk');e.target.textContent=root.classList.contains('dk')?'light':'dark'};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Pencil doodles per topic
+const DOOD={
+ systems:`<rect x="8" y="8" width="28" height="28" rx="2" fill="none" stroke="var(--ink)"/><rect x="15" y="15" width="14" height="14" fill="none" stroke="var(--ink)"/><path d="M14 8V3M22 8V3M30 8V3M14 36v5M22 36v5M30 36v5M8 14H3M8 22H3M8 30H3M36 14h5M36 22h5M36 30h5" stroke="var(--ink)"/>`,
+ ai:`<circle cx="8" cy="12" r="3" fill="none" stroke="var(--ink)"/><circle cx="8" cy="32" r="3" fill="none" stroke="var(--ink)"/><circle cx="22" cy="8" r="3" fill="none" stroke="var(--ink)"/><circle cx="22" cy="22" r="3" fill="none" stroke="var(--ink)"/><circle cx="22" cy="36" r="3" fill="none" stroke="var(--ink)"/><circle cx="36" cy="22" r="3" fill="var(--acc)" stroke="var(--ink)"/><path d="M11 12L19 8M11 12L19 22M11 32L19 22M11 32L19 36M25 8L33 22M25 22H33M25 36L33 22" stroke="var(--ink)" stroke-width=".7"/>`,
+ devops:`<path d="M22 4L38 13V31L22 40L6 31V13Z" fill="none" stroke="var(--ink)"/><circle cx="22" cy="22" r="6" fill="none" stroke="var(--ink)"/><path d="M22 10V16M22 28V34M12 16L17 19M27 25L32 28M12 28L17 25M27 19L32 16" stroke="var(--ink)"/>`
+};
+
+// Placeholder notes — in the real build these come from Markdown frontmatter
+const N=[
+ {slug:'kernel-triple-fault',t:'Why my kernel triple-faulted (and what I learned)',tag:'systems',d:'Nov 2026',rt:'6 min',r:-1.5,
+  ex:'Three days of reboots, one missing page table entry. Here is how I finally debugged it with QEMU and GDB, and the mental model of paging that clicked afterwards.',
+  code:'mov eax, cr0\nor  eax, 0x80000000\nmov cr0, eax',ann:'this line cost me 3 days'},
+ {slug:'rag-lecture-notes',t:'RAG for lecture notes: what actually worked',tag:'ai',d:'Sep 2026',rt:'8 min',r:1.2,
+  ex:'Chunk size mattered more than the model. Notes on chunking, citations, and why my first version confidently invented a professor.',
+  code:'chunks = split(doc, size=400,\n              overlap=80)',ann:'400 beat 1000. by a lot'},
+ {slug:'homelab-postmortems',t:'My homelab broke 12 times. Here is the log.',tag:'devops',d:'Jul 2026',rt:'5 min',r:-.8,
+  ex:'A post-mortem of every outage in my 3-node cluster, from a full disk to a DNS loop, and the alerts I added after each one.',
+  code:'kubectl get pods -A \\\n  | grep -v Running',ann:'my most used command'}
+];
+
+const torn='polygon('+[...Array(41)].map((_,i)=>`${i*2.5}% ${i%2?7:0}px`).join(',')+',100% 100%,0 100%)';
+const clip=`<svg class="clip" width="24" height="48" viewBox="0 0 22 44" aria-hidden="true"><path d="M7 30V8a4 4 0 0 1 8 0v26a6 6 0 0 1-12 0V12" fill="none" stroke="var(--gr)" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+function render(f){
+  const L=N.filter(n=>f==='all'||n.tag===f);
+  $('count').textContent=`${L.length} of ${N.length} notes`;
+  $('list').innerHTML=L.map(n=>`
+    <article class="pg" style="--r:${n.r}deg" tabindex="0" aria-expanded="false">
+      ${clip}
+      <div class="sheet" style="clip-path:${torn}">
+        <svg class="doodle" width="48" height="48" viewBox="0 0 44 44" aria-hidden="true">${DOOD[n.tag]}</svg>
+        <div class="mono">${n.d.toLowerCase()} · ${n.rt} read</div>
+        <h3 class="ttl">${n.t}</h3>
+        <span class="tag">${n.tag}</span>
+        <div class="ex">
+          <p>${n.ex}</p>
+          <div class="code">${n.code}</div>
+          <div class="hand ann">↑ ${n.ann}</div><br>
+          <a class="read" href="/notes/${n.slug}">read the full note →</a>
+        </div>
+      </div>
+    </article>`).join('');
+  const pages=[...$('list').children];
+  pages.forEach((p,i)=>{
+    setTimeout(()=>p.classList.add('in'),reduced?0:120+i*260);
+    const toggle=()=>{const was=p.classList.contains('open');pages.forEach(x=>{x.classList.remove('open');x.setAttribute('aria-expanded','false')});if(!was){p.classList.add('open');p.setAttribute('aria-expanded','true')}};
+    p.onclick=e=>{if(e.target.closest('a'))return;toggle()};
+    p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+  });
+}
+
+const F=['all',...new Set(N.map(n=>n.tag))];
+$('fl').innerHTML=F.map(f=>`<button class="chip ${f==='all'?'on':''}" data-f="${f}" aria-pressed="${f==='all'}">${f}</button>`).join('');
+$('fl').onclick=e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  [...$('fl').children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+  render(b.dataset.f);
+};
+render('all');
+</script>
+</body>
+</html>

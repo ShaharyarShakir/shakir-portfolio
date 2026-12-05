@@ -1,19 +1,21 @@
+import { SITE_URL } from '$lib/data/contact';
 import { getAllPosts } from '$lib/utils/blog';
+import { entries } from '$lib/notebook/content';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async () => {
   const posts = getAllPosts();
-  const siteUrl = 'https://shaharyarshakir.dev';
+  const projectPages = entries.map(e => `/projects/${e.slug}`);
 
-  const staticPages = ['', '/about', '/project', '/contact', '/blog'];
+  const staticPages = ['', '/projects', '/notes', '/status'];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  ${staticPages
+  ${[...staticPages, ...projectPages]
     .map(
       page => `
   <url>
-    <loc>${siteUrl}${page}</loc>
+    <loc>${SITE_URL}${page}</loc>
     <changefreq>weekly</changefreq>
     <priority>${page === '' ? '1.0' : '0.8'}</priority>
   </url>`
@@ -23,7 +25,7 @@ export const GET: RequestHandler = async () => {
     .map(
       post => `
   <url>
-    <loc>${siteUrl}/blog/${post.slug}</loc>
+    <loc>${SITE_URL}/notes/${post.slug}</loc>
     <lastmod>${new Date(post.date).toISOString()}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

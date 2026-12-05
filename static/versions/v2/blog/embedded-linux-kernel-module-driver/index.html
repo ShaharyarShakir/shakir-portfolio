@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+	<head><meta name="robots" content="noindex">
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/jpg" href="/versions/v2/images/avatar.jpg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#040612" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#040612" media="(prefers-color-scheme: dark)" />
+		<link rel="preconnect" href="https://cdn.simpleicons.org" crossorigin />
+		<link rel="dns-prefetch" href="https://cdn.simpleicons.org" />
+		<link href="/versions/v2/_app/immutable/entry/start.DHOh0_3C.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/NNPpgl1g.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/ByNLz2hM.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/CKCzpNDO.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/entry/app.ClvHMl6k.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/xihTtKlq.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/nodes/0.CzCaupE-.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/DWxn8li7.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/CZzCKr0M.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/Dqk6ucYK.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/CRmFChqA.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/nodes/5.CscOLbff.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/1LsqPEt7.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/C2U3sSLf.js" rel="modulepreload">
+		<!--ie66xt--><meta name="description" content="Write, compile, and debug custom Loadable Kernel Modules (LKM) in C to handle hardware interrupts, device tree overlays, and sysfs kernel-user interfaces."/> <meta name="keywords" content="Shaharyar Shakir, Web Developer Pakistan, DevOps Engineer Pakistan, MLOps Specialist, React Native Mobile Developer, Full Stack Web Development, Cloud Infrastructure, Docker, Kubernetes, SvelteKit, TypeScript, Python, Software Engineer Portfolio"/> <meta name="author" content="Shaharyar Shakir"/> <link rel="canonical" href="https://shaharyarshakir.dev"/> <meta name="geo.region" content="PK"/> <meta name="geo.placename" content="Pakistan"/> <meta name="address" content="Pakistan"/> <meta property="og:type" content="article"/> <meta property="og:title" content="Writing Custom Linux Kernel Drivers for GPIO and Hardware Sensors | Shaharyar Shakir"/> <meta property="og:description" content="Write, compile, and debug custom Loadable Kernel Modules (LKM) in C to handle hardware interrupts, device tree overlays, and sysfs kernel-user interfaces."/> <meta property="og:image" content="/versions/v2/images/avatar.jpg"/> <meta property="og:url" content="https://shaharyarshakir.dev"/> <meta property="og:site_name" content="Shaharyar Shakir — Web Dev, DevOps &amp; MLOps Services"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:title" content="Writing Custom Linux Kernel Drivers for GPIO and Hardware Sensors | Shaharyar Shakir"/> <meta name="twitter:description" content="Write, compile, and debug custom Loadable Kernel Modules (LKM) in C to handle hardware interrupts, device tree overlays, and sysfs kernel-user interfaces."/> <meta name="twitter:image" content="/versions/v2/images/avatar.jpg"/> <!--[0--><script type="application/ld+json">
+      {@html JSON.stringify(jsonLd)}
+    </script><!----><!--]--><!----><title>Writing Custom Linux Kernel Drivers for GPIO and Hardware Sensors | Shaharyar Shakir</title>
+		<link href="/versions/v2/_app/immutable/assets/0.DURuc6_e.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><div class="relative bg-[#071322] dark:bg-[#08090D] min-h-screen overflow-x-hidden"><div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#071322] dark:bg-[#08090D] transition-colors duration-600" aria-hidden="true"><!--[-1--><!--]--> <div class="absolute inset-0 pointer-events-none transition-all duration-800 bg-[radial-gradient(circle_at_75%_15%,rgba(245,251,255,0.48)_0%,rgba(200,234,255,0.28)_35%,rgba(157,222,255,0.12)_60%,transparent_80%),radial-gradient(circle_at_20%_85%,rgba(7,19,34,0.65)_0%,transparent_70%)] dark:bg-[radial-gradient(circle_at_25%_18%,rgba(198,168,92,0.28)_0%,rgba(128,96,42,0.20)_25%,rgba(58,37,12,0.14)_50%,transparent_75%),radial-gradient(circle_at_80%_85%,rgba(8,9,13,0.85)_0%,transparent_60%)]"></div></div><!----> <div class="top-0 right-0 left-0 z-50 fixed flex justify-center pointer-events-none"><div class="px-4 pt-2 w-full max-w-4xl pointer-events-auto"><nav class="flex items-center justify-between transition-all duration-500 ease-out border-none w-[92%] px-6 py-2 rounded-none"><a href="/versions/v2/" aria-label="Home" class="flex items-center shrink-0 no-underline group"><div class="relative flex items-center justify-center transition-all duration-400 ease-out w-12 h-12"><div class="absolute -inset-1 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 dark:from-amber-600 dark:via-yellow-500 dark:to-amber-400 opacity-45 dark:opacity-40 blur-sm animate-aura-spin transition-all duration-300 group-hover:opacity-95 group-hover:blur-md group-hover:scale-110"></div> <img src="/versions/v2/images/avatar.jpg" alt="Shaharyar Shakir" class="relative z-10 w-full h-full rounded-full object-cover border-2 border-white dark:border-slate-900 shadow-sm transition-transform duration-350 ease-out group-hover:scale-110 group-hover:rotate-6"/> <span class="absolute z-20 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900 animate-status-pulse w-2.5 h-2.5 bottom-0.5 right-0.5" title="Available for work"></span></div></a> <div class="hidden md:flex gap-6 items-center font-medium text-slate-700 dark:text-slate-200"><a href="/versions/v2/about" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">About <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <a href="/versions/v2/project" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">Projects <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <a href="/versions/v2/blog" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">Blog <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <a href="/versions/v2/contact" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">Contact <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <button class="btn btn-ghost btn-circle btn-sm relative text-slate-700 dark:text-slate-200 border border-slate-300/60 dark:border-amber-400/20 hover:scale-110 active:scale-95 transition-all duration-300 group overflow-hidden" aria-label="Toggle celestial day night theme" title="Switch to Night (Dark) mode"><div class="absolute -inset-1 rounded-full bg-radial from-amber-400/40 dark:from-indigo-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div> <div class="relative z-10 flex items-center justify-center transition-transform duration-450"><!--[-1--><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-sky-700"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><!--]--></div></button><!----></div> <div class="md:hidden flex items-center gap-2"><button class="btn btn-ghost btn-circle btn-sm relative text-slate-700 dark:text-slate-200 border border-slate-300/60 dark:border-amber-400/20 hover:scale-110 active:scale-95 transition-all duration-300 group overflow-hidden" aria-label="Toggle celestial day night theme" title="Switch to Night (Dark) mode"><div class="absolute -inset-1 rounded-full bg-radial from-amber-400/40 dark:from-indigo-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div> <div class="relative z-10 flex items-center justify-center transition-transform duration-450"><!--[-1--><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-sky-700"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><!--]--></div></button><!----> <button class="btn btn-ghost btn-circle btn-sm text-slate-700 dark:text-slate-200" aria-label="Open navigation"><svg width="22" height="18" viewBox="0 0 22 18" fill="none"><line x1="1" y1="3" x2="21" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="1" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="1" y1="15" x2="21" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line></svg></button></div></nav></div></div> <!--[-1--><!--]--> <div class="fixed top-0 right-0 z-50 w-72 h-dvh flex flex-col p-8 pt-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-l border-slate-200 dark:border-slate-800 shadow-2xl transition-transform duration-300 ease-out translate-x-full"><button class="btn btn-ghost btn-circle btn-sm absolute top-5 right-5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><line x1="2" y1="2" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="18" y1="2" x2="2" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line></svg></button> <nav class="flex flex-col mt-4 divide-y divide-slate-200/60 dark:divide-slate-800"><a href="/versions/v2/about" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">About <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a> <a href="/versions/v2/project" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">Projects <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a> <a href="/versions/v2/blog" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">Blog <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a> <a href="/versions/v2/contact" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">Contact <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></nav></div><!----> <div class="relative mx-auto w-full max-w-4xl min-h-screen z-10 bg-[var(--bg-card)] text-[var(--text-primary)] backdrop-blur-xl border-x border-sky-300/40 dark:border-amber-400/20 shadow-2xl shadow-sky-950/20 dark:shadow-amber-500/10"><main class="px-4 md:px-8 pt-20 pb-10"><!----><div class="animate-page-fade-slide"><!--[--><!--[0--><!----> <div class="py-8 pb-16 max-w-2xl mx-auto relative"><a href="/versions/v2/blog" class="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] no-underline mb-8 hover:-translate-x-1 transition-all duration-200"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"></path></svg> all posts</a> <header class="mb-10 pb-8 border-b border-[var(--border)]"><div class="flex items-center gap-2 mb-3 text-xs text-[var(--text-muted)]"><span>August 14, 2026</span> <span>·</span> <span>4 min read</span></div> <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight leading-snug mb-3">Writing Custom Linux Kernel Drivers for GPIO and Hardware Sensors</h1> <p class="text-base leading-relaxed text-[var(--text-secondary)] mb-4">Write, compile, and debug custom Loadable Kernel Modules (LKM) in C to handle hardware interrupts, device tree overlays, and sysfs kernel-user interfaces.</p> <div class="flex flex-wrap gap-1.5"><!--[--><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">embedded-linux</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">linux-kernel</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">driver</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">c</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">hardware</span><!--]--></div></header> <article class="prose-article text-[var(--text-primary)]"><!----><h2 id="why-kernel-space-code-matters">Why Kernel Space Code Matters</h2><p>User-space applications cannot interact directly with physical memory addresses or CPU hardware interrupts. Operating system hardware drivers execute in <strong>Kernel Space</strong> (Ring 0 privileges), interfacing physical microchip registers with user-space applications via <code>/dev</code> character devices or <code>/sys</code> filesystem entries.</p>
+<p>In this deep dive, we write a custom <strong>Linux Loadable Kernel Module (LKM)</strong> that manages physical hardware GPIO interrupts.</p>
+<h2 id="kernel-to-user-space-architecture">Kernel-to-User Space Architecture</h2>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">plaintext</span>
+        <button class="copy-btn" data-code="%20%20%2B------------------------------------------------------------------%2B%0A%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Linux%20System%20Architecture%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%5B%20User%20Space%20(Ring%203)%20%5D%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%20C%20Application%20%2F%20Daemon%20%E2%94%80%E2%94%80%20open()%2C%20read()%2C%20write()%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%20%20%20System%20Call%20Interface%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20v%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%5B%20Kernel%20Space%20(Ring%200)%20%5D%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%20Custom%20LKM%20Driver%20(%60gpio_button_driver.ko%60)%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20Character%20Device%20Registration%20(%60%2Fdev%2Fcustom_gpio%60)%20%7C%0A%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20Hardware%20Interrupt%20Handler%20(IRQ%20Line)%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%E2%94%94%E2%94%80%E2%94%80%20Device%20Tree%20Binding%20(%60of_match_table%60)%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%20%20%20Physical%20Hardware%20Registers%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20v%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%7C%20%20%5B%20Hardware%20GPIO%20Pin%20%5D%20(Physical%20Interrupt%20Edge%20Trigger)%20%20%20%20%20%20%20%20%20%7C%0A%20%20%2B------------------------------------------------------------------%2B">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-plaintext">  +------------------------------------------------------------------+
+  |                     Linux System Architecture                    |
+  |                                                                  |
+  |  [ User Space (Ring 3) ]                                         |
+  |   C Application / Daemon ── open(), read(), write()              |
+  |            |                                                     |
+  |     System Call Interface                                        |
+  |            v                                                     |
+  |  [ Kernel Space (Ring 0) ]                                       |
+  |   Custom LKM Driver (`gpio_button_driver.ko`)                    |
+  |            ├── Character Device Registration (`/dev/custom_gpio`) |
+  |            ├── Hardware Interrupt Handler (IRQ Line)             |
+  |            └── Device Tree Binding (`of_match_table`)            |
+  |            |                                                     |
+  |     Physical Hardware Registers                                  |
+  |            v                                                     |
+  |  [ Hardware GPIO Pin ] (Physical Interrupt Edge Trigger)         |
+  +------------------------------------------------------------------+</code></pre>
+    </div>
+  <h2 id="step-1-device-tree-overlay-custom_gpiodts">Step 1 — Device Tree Overlay (`custom_gpio.dts`)</h2><p>Describe hardware pin assignments declaratively to the kernel driver:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">dts</span>
+        <button class="copy-btn" data-code="%2Fdts-v1%2F%3B%0A%2Fplugin%2F%3B%0A%0A%2F%20%7B%0A%20%20%20%20compatible%20%3D%20%22brcm%2Cbcm2835%22%3B%0A%0A%20%20%20%20fragment%400%20%7B%0A%20%20%20%20%20%20%20%20target%20%3D%20%3C%26gpio%3E%3B%0A%20%20%20%20%20%20%20%20__overlay__%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20custom_button_pins%3A%20custom_button_pins%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20brcm%2Cpins%20%3D%20%3C23%3E%3B%20%20%20%20%20%2F*%20GPIO%20Pin%2023%20*%2F%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20brcm%2Cfunction%20%3D%20%3C0%3E%3B%20%20%2F*%20Input%20mode%20*%2F%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20brcm%2Cpull%20%3D%20%3C2%3E%3B%20%20%20%20%20%20%2F*%20Pull-up%20resistor%20*%2F%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%3B%0A%20%20%20%20%20%20%20%20%7D%3B%0A%20%20%20%20%7D%3B%0A%0A%20%20%20%20fragment%401%20%7B%0A%20%20%20%20%20%20%20%20target-path%20%3D%20%22%2F%22%3B%0A%20%20%20%20%20%20%20%20__overlay__%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20custom_gpio_device%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20compatible%20%3D%20%22custom%2Cgpio-interrupt%22%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20gpios%20%3D%20%3C%26gpio%2023%200%3E%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20status%20%3D%20%22okay%22%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%3B%0A%20%20%20%20%20%20%20%20%7D%3B%0A%20%20%20%20%7D%3B%0A%7D%3B">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-dts"><span class="hljs-keyword">/dts-v1/</span><span class="hljs-punctuation">;</span>
+<span class="hljs-keyword">/plugin/</span><span class="hljs-punctuation">;</span>
+
+<span class="hljs-title class_">/</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">compatible</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;brcm,bcm2835&quot;</span><span class="hljs-punctuation">;</span>
+
+    <span class="hljs-title class_">fragment@0</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">target</span> <span class="hljs-operator">=</span> <span class="hljs-params">&lt;<span class="hljs-variable">&amp;gpio</span>&gt;</span><span class="hljs-punctuation">;</span>
+        <span class="hljs-title class_">__overlay__</span> <span class="hljs-punctuation">{</span>
+<span class="hljs-symbol">            custom_button_pins:</span> <span class="hljs-title class_">custom_button_pins</span> <span class="hljs-punctuation">{</span>
+                <span class="hljs-attr">brcm,pins</span> <span class="hljs-operator">=</span> <span class="hljs-params">&lt;<span class="hljs-number">23</span>&gt;</span><span class="hljs-punctuation">;</span>     <span class="hljs-comment">/* GPIO Pin 23 */</span>
+                <span class="hljs-attr">brcm,function</span> <span class="hljs-operator">=</span> <span class="hljs-params">&lt;<span class="hljs-number">0</span>&gt;</span><span class="hljs-punctuation">;</span>  <span class="hljs-comment">/* Input mode */</span>
+                <span class="hljs-attr">brcm,pull</span> <span class="hljs-operator">=</span> <span class="hljs-params">&lt;<span class="hljs-number">2</span>&gt;</span><span class="hljs-punctuation">;</span>      <span class="hljs-comment">/* Pull-up resistor */</span>
+            <span class="hljs-punctuation">};</span>
+        <span class="hljs-punctuation">};</span>
+    <span class="hljs-punctuation">};</span>
+
+    <span class="hljs-title class_">fragment@1</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">target-path</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;/&quot;</span><span class="hljs-punctuation">;</span>
+        <span class="hljs-title class_">__overlay__</span> <span class="hljs-punctuation">{</span>
+            <span class="hljs-title class_">custom_gpio_device</span> <span class="hljs-punctuation">{</span>
+                <span class="hljs-attr">compatible</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;custom,gpio-interrupt&quot;</span><span class="hljs-punctuation">;</span>
+                <span class="hljs-attr">gpios</span> <span class="hljs-operator">=</span> <span class="hljs-params">&lt;<span class="hljs-variable">&amp;gpio</span> <span class="hljs-number">23</span> <span class="hljs-number">0</span>&gt;</span><span class="hljs-punctuation">;</span>
+                <span class="hljs-attr">status</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;okay&quot;</span><span class="hljs-punctuation">;</span>
+            <span class="hljs-punctuation">};</span>
+        <span class="hljs-punctuation">};</span>
+    <span class="hljs-punctuation">};</span>
+<span class="hljs-punctuation">};</span></code></pre>
+    </div>
+  <p>Compile the device tree overlay into <code>.dtbo</code>:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" data-code="dtc%20-I%20dts%20-O%20dtb%20-o%20custom_gpio.dtbo%20custom_gpio.dts%0Asudo%20cp%20custom_gpio.dtbo%20%2Fboot%2Foverlays%2F">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-bash">dtc -I dts -O dtb -o custom_gpio.dtbo custom_gpio.dts
+<span class="hljs-built_in">sudo</span> <span class="hljs-built_in">cp</span> custom_gpio.dtbo /boot/overlays/</code></pre>
+    </div>
+  <h2 id="step-2-custom-linux-kernel-driver-gpio_driverc">Step 2 — Custom Linux Kernel Driver (`gpio_driver.c`)</h2><p>Write a C kernel module handling IRQs and <code>/dev</code> file operations:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">c</span>
+        <button class="copy-btn" data-code="%23include%20%3Clinux%2Finit.h%3E%0A%23include%20%3Clinux%2Fmodule.h%3E%0A%23include%20%3Clinux%2Fkernel.h%3E%0A%23include%20%3Clinux%2Ffs.h%3E%0A%23include%20%3Clinux%2Fgpio%2Fconsumer.h%3E%0A%23include%20%3Clinux%2Finterrupt.h%3E%0A%23include%20%3Clinux%2Fplatform_device.h%3E%0A%23include%20%3Clinux%2Fuaccess.h%3E%0A%0AMODULE_LICENSE(%22GPL%22)%3B%0AMODULE_AUTHOR(%22Embedded%20Linux%20Engineer%22)%3B%0AMODULE_DESCRIPTION(%22Custom%20GPIO%20Interrupt%20Driver%22)%3B%0AMODULE_VERSION(%221.0%22)%3B%0A%0Astatic%20int%20irq_number%3B%0Astatic%20int%20button_press_count%20%3D%200%3B%0Astatic%20struct%20gpio_desc%20*button_gpio%20%3D%20NULL%3B%0A%0A%2F%2F%20Hardware%20Interrupt%20Handler%20(Top%20Half)%0Astatic%20irqreturn_t%20gpio_irq_handler(int%20irq%2C%20void%20*dev_id)%20%7B%0A%20%20%20%20button_press_count%2B%2B%3B%0A%20%20%20%20pr_info(%22Custom%20Driver%3A%20Hardware%20Interrupt%20Triggered!%20Count%3A%20%25d%5Cn%22%2C%20button_press_count)%3B%0A%20%20%20%20return%20IRQ_HANDLED%3B%0A%7D%0A%0A%2F%2F%20User-space%20read%20file%20operation%0Astatic%20ssize_t%20dev_read(struct%20file%20*filep%2C%20char%20__user%20*buffer%2C%20size_t%20len%2C%20loff_t%20*offset)%20%7B%0A%20%20%20%20char%20msg%5B64%5D%3B%0A%20%20%20%20int%20msg_len%3B%0A%0A%20%20%20%20if%20(*offset%20%3E%200)%20return%200%3B%0A%0A%20%20%20%20msg_len%20%3D%20snprintf(msg%2C%20sizeof(msg)%2C%20%22Interrupt%20Count%3A%20%25d%5Cn%22%2C%20button_press_count)%3B%0A%20%20%20%20%0A%20%20%20%20if%20(copy_to_user(buffer%2C%20msg%2C%20msg_len))%20%7B%0A%20%20%20%20%20%20%20%20return%20-EFAULT%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20*offset%20%2B%3D%20msg_len%3B%0A%20%20%20%20return%20msg_len%3B%0A%7D%0A%0Astatic%20struct%20file_operations%20fops%20%3D%20%7B%0A%20%20%20%20.owner%20%3D%20THIS_MODULE%2C%0A%20%20%20%20.read%20%3D%20dev_read%2C%0A%7D%3B%0A%0Astatic%20int%20custom_gpio_probe(struct%20platform_device%20*pdev)%20%7B%0A%20%20%20%20int%20result%20%3D%200%3B%0A%20%20%20%20struct%20device%20*dev%20%3D%20%26pdev-%3Edev%3B%0A%0A%20%20%20%20pr_info(%22Custom%20Driver%3A%20Probing%20hardware%20device...%5Cn%22)%3B%0A%0A%20%20%20%20%2F%2F%20Acquire%20GPIO%20descriptor%20from%20Device%20Tree%0A%20%20%20%20button_gpio%20%3D%20devm_gpiod_get(dev%2C%20NULL%2C%20GPIOD_IN)%3B%0A%20%20%20%20if%20(IS_ERR(button_gpio))%20%7B%0A%20%20%20%20%20%20%20%20pr_err(%22Custom%20Driver%3A%20Failed%20to%20acquire%20GPIO%20pin%20descriptor%5Cn%22)%3B%0A%20%20%20%20%20%20%20%20return%20PTR_ERR(button_gpio)%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20%2F%2F%20Map%20GPIO%20pin%20to%20kernel%20Interrupt%20Request%20(IRQ)%20number%0A%20%20%20%20irq_number%20%3D%20gpiod_to_irq(button_gpio)%3B%0A%20%20%20%20pr_info(%22Custom%20Driver%3A%20Mapped%20GPIO%20to%20IRQ%20line%20%25d%5Cn%22%2C%20irq_number)%3B%0A%0A%20%20%20%20%2F%2F%20Request%20IRQ%20line%20(Falling%20Edge%20Trigger)%0A%20%20%20%20result%20%3D%20request_irq(irq_number%2C%20gpio_irq_handler%2C%20IRQF_TRIGGER_FALLING%2C%20%22custom_gpio_irq%22%2C%20NULL)%3B%0A%20%20%20%20if%20(result)%20%7B%0A%20%20%20%20%20%20%20%20pr_err(%22Custom%20Driver%3A%20Cannot%20request%20IRQ%20line%20%25d%5Cn%22%2C%20irq_number)%3B%0A%20%20%20%20%20%20%20%20return%20result%3B%0A%20%20%20%20%7D%0A%0A%20%20%20%20return%200%3B%0A%7D%0A%0Astatic%20int%20custom_gpio_remove(struct%20platform_device%20*pdev)%20%7B%0A%20%20%20%20pr_info(%22Custom%20Driver%3A%20Cleaning%20up%20driver%20resources...%5Cn%22)%3B%0A%20%20%20%20free_irq(irq_number%2C%20NULL)%3B%0A%20%20%20%20return%200%3B%0A%7D%0A%0Astatic%20const%20struct%20of_device_id%20custom_gpio_of_match%5B%5D%20%3D%20%7B%0A%20%20%20%20%7B%20.compatible%20%3D%20%22custom%2Cgpio-interrupt%22%2C%20%7D%2C%0A%20%20%20%20%7B%20%2F*%20Sentinel%20*%2F%20%7D%0A%7D%3B%0AMODULE_DEVICE_TABLE(of%2C%20custom_gpio_of_match)%3B%0A%0Astatic%20struct%20platform_driver%20custom_gpio_driver%20%3D%20%7B%0A%20%20%20%20.probe%20%3D%20custom_gpio_probe%2C%0A%20%20%20%20.remove%20%3D%20custom_gpio_remove%2C%0A%20%20%20%20.driver%20%3D%20%7B%0A%20%20%20%20%20%20%20%20.name%20%3D%20%22custom_gpio_driver%22%2C%0A%20%20%20%20%20%20%20%20.of_match_table%20%3D%20custom_gpio_of_match%2C%0A%20%20%20%20%7D%2C%0A%7D%3B%0A%0Amodule_platform_driver(custom_gpio_driver)%3B">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/init.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/module.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/kernel.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/fs.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/gpio/consumer.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/interrupt.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/platform_device.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;linux/uaccess.h&gt;</span></span>
+
+MODULE_LICENSE(<span class="hljs-string">&quot;GPL&quot;</span>);
+MODULE_AUTHOR(<span class="hljs-string">&quot;Embedded Linux Engineer&quot;</span>);
+MODULE_DESCRIPTION(<span class="hljs-string">&quot;Custom GPIO Interrupt Driver&quot;</span>);
+MODULE_VERSION(<span class="hljs-string">&quot;1.0&quot;</span>);
+
+<span class="hljs-type">static</span> <span class="hljs-type">int</span> irq_number;
+<span class="hljs-type">static</span> <span class="hljs-type">int</span> button_press_count = <span class="hljs-number">0</span>;
+<span class="hljs-type">static</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">gpio_desc</span> *<span class="hljs-title">button_gpio</span> =</span> <span class="hljs-literal">NULL</span>;
+
+<span class="hljs-comment">// Hardware Interrupt Handler (Top Half)</span>
+<span class="hljs-type">static</span> <span class="hljs-type">irqreturn_t</span> <span class="hljs-title function_">gpio_irq_handler</span><span class="hljs-params">(<span class="hljs-type">int</span> irq, <span class="hljs-type">void</span> *dev_id)</span> {
+    button_press_count++;
+    pr_info(<span class="hljs-string">&quot;Custom Driver: Hardware Interrupt Triggered! Count: %d\n&quot;</span>, button_press_count);
+    <span class="hljs-keyword">return</span> IRQ_HANDLED;
+}
+
+<span class="hljs-comment">// User-space read file operation</span>
+<span class="hljs-type">static</span> <span class="hljs-type">ssize_t</span> <span class="hljs-title function_">dev_read</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> file *filep, <span class="hljs-type">char</span> __user *buffer, <span class="hljs-type">size_t</span> len, <span class="hljs-type">loff_t</span> *offset)</span> {
+    <span class="hljs-type">char</span> msg[<span class="hljs-number">64</span>];
+    <span class="hljs-type">int</span> msg_len;
+
+    <span class="hljs-keyword">if</span> (*offset &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+
+    msg_len = <span class="hljs-built_in">snprintf</span>(msg, <span class="hljs-keyword">sizeof</span>(msg), <span class="hljs-string">&quot;Interrupt Count: %d\n&quot;</span>, button_press_count);
+    
+    <span class="hljs-keyword">if</span> (copy_to_user(buffer, msg, msg_len)) {
+        <span class="hljs-keyword">return</span> -EFAULT;
+    }
+
+    *offset += msg_len;
+    <span class="hljs-keyword">return</span> msg_len;
+}
+
+<span class="hljs-type">static</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">file_operations</span> <span class="hljs-title">fops</span> =</span> {
+    .owner = THIS_MODULE,
+    .read = dev_read,
+};
+
+<span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">custom_gpio_probe</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> platform_device *pdev)</span> {
+    <span class="hljs-type">int</span> result = <span class="hljs-number">0</span>;
+    <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">device</span> *<span class="hljs-title">dev</span> =</span> &amp;pdev-&gt;dev;
+
+    pr_info(<span class="hljs-string">&quot;Custom Driver: Probing hardware device...\n&quot;</span>);
+
+    <span class="hljs-comment">// Acquire GPIO descriptor from Device Tree</span>
+    button_gpio = devm_gpiod_get(dev, <span class="hljs-literal">NULL</span>, GPIOD_IN);
+    <span class="hljs-keyword">if</span> (IS_ERR(button_gpio)) {
+        pr_err(<span class="hljs-string">&quot;Custom Driver: Failed to acquire GPIO pin descriptor\n&quot;</span>);
+        <span class="hljs-keyword">return</span> PTR_ERR(button_gpio);
+    }
+
+    <span class="hljs-comment">// Map GPIO pin to kernel Interrupt Request (IRQ) number</span>
+    irq_number = gpiod_to_irq(button_gpio);
+    pr_info(<span class="hljs-string">&quot;Custom Driver: Mapped GPIO to IRQ line %d\n&quot;</span>, irq_number);
+
+    <span class="hljs-comment">// Request IRQ line (Falling Edge Trigger)</span>
+    result = request_irq(irq_number, gpio_irq_handler, IRQF_TRIGGER_FALLING, <span class="hljs-string">&quot;custom_gpio_irq&quot;</span>, <span class="hljs-literal">NULL</span>);
+    <span class="hljs-keyword">if</span> (result) {
+        pr_err(<span class="hljs-string">&quot;Custom Driver: Cannot request IRQ line %d\n&quot;</span>, irq_number);
+        <span class="hljs-keyword">return</span> result;
+    }
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">custom_gpio_remove</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> platform_device *pdev)</span> {
+    pr_info(<span class="hljs-string">&quot;Custom Driver: Cleaning up driver resources...\n&quot;</span>);
+    free_irq(irq_number, <span class="hljs-literal">NULL</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-type">static</span> <span class="hljs-type">const</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">of_device_id</span> <span class="hljs-title">custom_gpio_of_match</span>[] =</span> {
+    { .compatible = <span class="hljs-string">&quot;custom,gpio-interrupt&quot;</span>, },
+    { <span class="hljs-comment">/* Sentinel */</span> }
+};
+MODULE_DEVICE_TABLE(of, custom_gpio_of_match);
+
+<span class="hljs-type">static</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">platform_driver</span> <span class="hljs-title">custom_gpio_driver</span> =</span> {
+    .probe = custom_gpio_probe,
+    .remove = custom_gpio_remove,
+    .driver = {
+        .name = <span class="hljs-string">&quot;custom_gpio_driver&quot;</span>,
+        .of_match_table = custom_gpio_of_match,
+    },
+};
+
+module_platform_driver(custom_gpio_driver);</code></pre>
+    </div>
+  <h2 id="step-3-module-kernel-makefile-makefile">Step 3 — Module Kernel Makefile (`Makefile`)</h2><p>Compile the LKM against running kernel headers:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">makefile</span>
+        <button class="copy-btn" data-code="obj-m%20%2B%3D%20gpio_driver.o%0A%0AKDIR%20%3F%3D%20%2Flib%2Fmodules%2F%24(shell%20uname%20-r)%2Fbuild%0A%0Aall%3A%0A%09make%20-C%20%24(KDIR)%20M%3D%24(PWD)%20modules%0A%0Aclean%3A%0A%09make%20-C%20%24(KDIR)%20M%3D%24(PWD)%20clean">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-makefile">obj-m += gpio_driver.o
+
+KDIR ?= /lib/modules/<span class="hljs-variable">$(<span class="hljs-built_in">shell</span> uname -r)</span>/build
+
+<span class="hljs-section">all:</span>
+	make -C <span class="hljs-variable">$(KDIR)</span> M=<span class="hljs-variable">$(PWD)</span> modules
+
+<span class="hljs-section">clean:</span>
+	make -C <span class="hljs-variable">$(KDIR)</span> M=<span class="hljs-variable">$(PWD)</span> clean</code></pre>
+    </div>
+  <h2 id="step-4-testing-and-debugging-kernel-logs">Step 4 — Testing and Debugging Kernel Logs</h2><p>Load module into the Linux kernel and inspect <code>dmesg</code> outputs:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" data-code="%23%20Build%20driver%20binary%0Amake%0A%0A%23%20Insert%20module%20into%20running%20Linux%20kernel%0Asudo%20insmod%20gpio_driver.ko%0A%0A%23%20Inspect%20kernel%20log%20buffer%0Admesg%20%7C%20tail%20-n%2010%0A%0A%23%20Test%20hardware%20interrupt%20triggers%0Acat%20%2Fproc%2Finterrupts%20%7C%20grep%20custom_gpio_irq%0A%0A%23%20Remove%20module%20safely%0Asudo%20rmmod%20gpio_driver">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-bash"><span class="hljs-comment"># Build driver binary</span>
+make
+
+<span class="hljs-comment"># Insert module into running Linux kernel</span>
+<span class="hljs-built_in">sudo</span> insmod gpio_driver.ko
+
+<span class="hljs-comment"># Inspect kernel log buffer</span>
+dmesg | <span class="hljs-built_in">tail</span> -n 10
+
+<span class="hljs-comment"># Test hardware interrupt triggers</span>
+<span class="hljs-built_in">cat</span> /proc/interrupts | grep custom_gpio_irq
+
+<span class="hljs-comment"># Remove module safely</span>
+<span class="hljs-built_in">sudo</span> rmmod gpio_driver</code></pre>
+    </div>
+  <h2 id="critical-kernel-engineering-rules">Critical Kernel Engineering Rules</h2><ol>
+<li><strong>Never perform blocking operations inside IRQ handlers</strong>: Keep interrupt routines fast; delegate heavy processing to Kernel Workqueues or Threaded IRQs.</li>
+<li><strong>Always check copy_to_user return codes</strong>: Failing to validate memory pointer boundaries causes kernel panics (oops).</li>
+</ol>
+<!----></article></div><!--]--><!--]--><!----></div><!----></main> <footer class="relative flex justify-between items-center mx-7 mt-16 py-6 border-t border-sky-300/40 dark:border-amber-400/20"><span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 text-sm font-medium">Built with <span aria-label="love" class="inline-block text-rose-500 animate-heartbeat">♥</span> by Shaharyar Shakir</span> <div class="flex items-center gap-5"><a href="https://github.com/ShaharyarShakir" target="_blank" rel="noopener" aria-label="GitHub" class="flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:-translate-y-0.5 duration-200"><svg width="18" height="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a> <a href="https://linkedin.com/in/shaharyar-shakir-3674a027b" target="_blank" rel="noopener" aria-label="LinkedIn" class="flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:-translate-y-0.5 duration-200"><svg width="18" height="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 8C7.32843 8 8 7.32843 8 6.5C8 5.67157 7.32843 5 6.5 5C5.67157 5 5 5.67157 5 6.5C5 7.32843 5.67157 8 6.5 8Z" fill="currentColor"></path><path d="M5 10C5 9.44772 5.44772 9 6 9H7C7.55228 9 8 9.44771 8 10V18C8 18.5523 7.55228 19 7 19H6C5.44772 19 5 18.5523 5 18V10Z" fill="currentColor"></path><path d="M11 19H12C12.5523 19 13 18.5523 13 18V13.5C13 12 16 11 16 13V18.0004C16 18.5527 16.4477 19 17 19H18C18.5523 19 19 18.5523 19 18V12C19 10 17.5 9 15.5 9C13.5 9 13 10.5 13 10.5V10C13 9.44771 12.5523 9 12 9H11C10.4477 9 10 9.44772 10 10V18C10 18.5523 10.4477 19 11 19Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M20 1C21.6569 1 23 2.34315 23 4V20C23 21.6569 21.6569 23 20 23H4C2.34315 23 1 21.6569 1 20V4C1 2.34315 2.34315 1 4 1H20ZM20 3C20.5523 3 21 3.44772 21 4V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20Z" fill="currentColor"></path></svg></a> <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter / X" class="flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:-translate-y-0.5 duration-200"><svg width="18" height="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"></path></svg></a></div></footer><!----> <div class="toast toast-end toast-bottom z-50 p-4 max-w-sm pointer-events-none" aria-live="polite"><!--[--><!--]--></div><!----></div></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_mdvkz8 = {
+						base: "/versions/v2",
+						assets: "/versions/v2"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/versions/v2/_app/immutable/entry/start.DHOh0_3C.js"),
+						import("/versions/v2/_app/immutable/entry/app.ClvHMl6k.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 5],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	<div role="note" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;padding:10px 16px;text-align:center;background:#1c1b19;color:#f3f0e8;font:14px/1.4 monospace">You're reading an older notebook (v2). <a href="/" rel="external" data-sveltekit-reload style="color:#ff6a3d">Back to the latest →</a></div></body>
+</html>

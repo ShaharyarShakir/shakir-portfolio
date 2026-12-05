@@ -33,3 +33,6 @@ pnpm-debug.log*
 
 # Legacy router cache
 .router
+
+# Local Cloudflare dev state
+.wrangler/

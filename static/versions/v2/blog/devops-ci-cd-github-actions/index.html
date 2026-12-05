@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+	<head><meta name="robots" content="noindex">
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/jpg" href="/versions/v2/images/avatar.jpg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#040612" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#040612" media="(prefers-color-scheme: dark)" />
+		<link rel="preconnect" href="https://cdn.simpleicons.org" crossorigin />
+		<link rel="dns-prefetch" href="https://cdn.simpleicons.org" />
+		<link href="/versions/v2/_app/immutable/entry/start.DHOh0_3C.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/NNPpgl1g.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/ByNLz2hM.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/CKCzpNDO.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/entry/app.ClvHMl6k.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/xihTtKlq.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/nodes/0.CzCaupE-.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/DWxn8li7.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/CZzCKr0M.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/Dqk6ucYK.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/CRmFChqA.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/nodes/5.CscOLbff.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/1LsqPEt7.js" rel="modulepreload">
+		<link href="/versions/v2/_app/immutable/chunks/C2U3sSLf.js" rel="modulepreload">
+		<!--ie66xt--><meta name="description" content="Learn how to design robust CI/CD workflows using GitHub Actions, Docker multi-stage builds, matrix testing, and automated blue-green container deployments."/> <meta name="keywords" content="Shaharyar Shakir, Web Developer Pakistan, DevOps Engineer Pakistan, MLOps Specialist, React Native Mobile Developer, Full Stack Web Development, Cloud Infrastructure, Docker, Kubernetes, SvelteKit, TypeScript, Python, Software Engineer Portfolio"/> <meta name="author" content="Shaharyar Shakir"/> <link rel="canonical" href="https://shaharyarshakir.dev"/> <meta name="geo.region" content="PK"/> <meta name="geo.placename" content="Pakistan"/> <meta name="address" content="Pakistan"/> <meta property="og:type" content="article"/> <meta property="og:title" content="Building Zero-Downtime CI/CD Pipelines with GitHub Actions &amp; Docker Rollouts | Shaharyar Shakir"/> <meta property="og:description" content="Learn how to design robust CI/CD workflows using GitHub Actions, Docker multi-stage builds, matrix testing, and automated blue-green container deployments."/> <meta property="og:image" content="/versions/v2/images/avatar.jpg"/> <meta property="og:url" content="https://shaharyarshakir.dev"/> <meta property="og:site_name" content="Shaharyar Shakir — Web Dev, DevOps &amp; MLOps Services"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:title" content="Building Zero-Downtime CI/CD Pipelines with GitHub Actions &amp; Docker Rollouts | Shaharyar Shakir"/> <meta name="twitter:description" content="Learn how to design robust CI/CD workflows using GitHub Actions, Docker multi-stage builds, matrix testing, and automated blue-green container deployments."/> <meta name="twitter:image" content="/versions/v2/images/avatar.jpg"/> <!--[0--><script type="application/ld+json">
+      {@html JSON.stringify(jsonLd)}
+    </script><!----><!--]--><!----><title>Building Zero-Downtime CI/CD Pipelines with GitHub Actions &amp; Docker Rollouts | Shaharyar Shakir</title>
+		<link href="/versions/v2/_app/immutable/assets/0.DURuc6_e.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><div class="relative bg-[#071322] dark:bg-[#08090D] min-h-screen overflow-x-hidden"><div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#071322] dark:bg-[#08090D] transition-colors duration-600" aria-hidden="true"><!--[-1--><!--]--> <div class="absolute inset-0 pointer-events-none transition-all duration-800 bg-[radial-gradient(circle_at_75%_15%,rgba(245,251,255,0.48)_0%,rgba(200,234,255,0.28)_35%,rgba(157,222,255,0.12)_60%,transparent_80%),radial-gradient(circle_at_20%_85%,rgba(7,19,34,0.65)_0%,transparent_70%)] dark:bg-[radial-gradient(circle_at_25%_18%,rgba(198,168,92,0.28)_0%,rgba(128,96,42,0.20)_25%,rgba(58,37,12,0.14)_50%,transparent_75%),radial-gradient(circle_at_80%_85%,rgba(8,9,13,0.85)_0%,transparent_60%)]"></div></div><!----> <div class="top-0 right-0 left-0 z-50 fixed flex justify-center pointer-events-none"><div class="px-4 pt-2 w-full max-w-4xl pointer-events-auto"><nav class="flex items-center justify-between transition-all duration-500 ease-out border-none w-[92%] px-6 py-2 rounded-none"><a href="/versions/v2/" aria-label="Home" class="flex items-center shrink-0 no-underline group"><div class="relative flex items-center justify-center transition-all duration-400 ease-out w-12 h-12"><div class="absolute -inset-1 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 dark:from-amber-600 dark:via-yellow-500 dark:to-amber-400 opacity-45 dark:opacity-40 blur-sm animate-aura-spin transition-all duration-300 group-hover:opacity-95 group-hover:blur-md group-hover:scale-110"></div> <img src="/versions/v2/images/avatar.jpg" alt="Shaharyar Shakir" class="relative z-10 w-full h-full rounded-full object-cover border-2 border-white dark:border-slate-900 shadow-sm transition-transform duration-350 ease-out group-hover:scale-110 group-hover:rotate-6"/> <span class="absolute z-20 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900 animate-status-pulse w-2.5 h-2.5 bottom-0.5 right-0.5" title="Available for work"></span></div></a> <div class="hidden md:flex gap-6 items-center font-medium text-slate-700 dark:text-slate-200"><a href="/versions/v2/about" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">About <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <a href="/versions/v2/project" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">Projects <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <a href="/versions/v2/blog" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">Blog <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <a href="/versions/v2/contact" class="relative text-sm transition-colors duration-200 hover:text-indigo-600 dark:hover:text-amber-400 group/link">Contact <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-indigo-500 dark:bg-amber-400 rounded transition-all duration-300 group-hover/link:w-full"></span></a> <button class="btn btn-ghost btn-circle btn-sm relative text-slate-700 dark:text-slate-200 border border-slate-300/60 dark:border-amber-400/20 hover:scale-110 active:scale-95 transition-all duration-300 group overflow-hidden" aria-label="Toggle celestial day night theme" title="Switch to Night (Dark) mode"><div class="absolute -inset-1 rounded-full bg-radial from-amber-400/40 dark:from-indigo-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div> <div class="relative z-10 flex items-center justify-center transition-transform duration-450"><!--[-1--><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-sky-700"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><!--]--></div></button><!----></div> <div class="md:hidden flex items-center gap-2"><button class="btn btn-ghost btn-circle btn-sm relative text-slate-700 dark:text-slate-200 border border-slate-300/60 dark:border-amber-400/20 hover:scale-110 active:scale-95 transition-all duration-300 group overflow-hidden" aria-label="Toggle celestial day night theme" title="Switch to Night (Dark) mode"><div class="absolute -inset-1 rounded-full bg-radial from-amber-400/40 dark:from-indigo-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div> <div class="relative z-10 flex items-center justify-center transition-transform duration-450"><!--[-1--><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-sky-700"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><!--]--></div></button><!----> <button class="btn btn-ghost btn-circle btn-sm text-slate-700 dark:text-slate-200" aria-label="Open navigation"><svg width="22" height="18" viewBox="0 0 22 18" fill="none"><line x1="1" y1="3" x2="21" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="1" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="1" y1="15" x2="21" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line></svg></button></div></nav></div></div> <!--[-1--><!--]--> <div class="fixed top-0 right-0 z-50 w-72 h-dvh flex flex-col p-8 pt-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-l border-slate-200 dark:border-slate-800 shadow-2xl transition-transform duration-300 ease-out translate-x-full"><button class="btn btn-ghost btn-circle btn-sm absolute top-5 right-5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><line x1="2" y1="2" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="18" y1="2" x2="2" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line></svg></button> <nav class="flex flex-col mt-4 divide-y divide-slate-200/60 dark:divide-slate-800"><a href="/versions/v2/about" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">About <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a> <a href="/versions/v2/project" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">Projects <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a> <a href="/versions/v2/blog" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">Blog <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a> <a href="/versions/v2/contact" class="flex items-center justify-between py-4 text-xl font-medium text-slate-800 dark:text-slate-100 no-underline hover:text-indigo-600 dark:hover:text-amber-400 transition-colors">Contact <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="opacity-40"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></nav></div><!----> <div class="relative mx-auto w-full max-w-4xl min-h-screen z-10 bg-[var(--bg-card)] text-[var(--text-primary)] backdrop-blur-xl border-x border-sky-300/40 dark:border-amber-400/20 shadow-2xl shadow-sky-950/20 dark:shadow-amber-500/10"><main class="px-4 md:px-8 pt-20 pb-10"><!----><div class="animate-page-fade-slide"><!--[--><!--[0--><!----> <div class="py-8 pb-16 max-w-2xl mx-auto relative"><a href="/versions/v2/blog" class="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] no-underline mb-8 hover:-translate-x-1 transition-all duration-200"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"></path></svg> all posts</a> <header class="mb-10 pb-8 border-b border-[var(--border)]"><div class="flex items-center gap-2 mb-3 text-xs text-[var(--text-muted)]"><span>June 6, 2026</span> <span>·</span> <span>4 min read</span></div> <h1 class="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight leading-snug mb-3">Building Zero-Downtime CI/CD Pipelines with GitHub Actions &amp; Docker Rollouts</h1> <p class="text-base leading-relaxed text-[var(--text-secondary)] mb-4">Learn how to design robust CI/CD workflows using GitHub Actions, Docker multi-stage builds, matrix testing, and automated blue-green container deployments.</p> <div class="flex flex-wrap gap-1.5"><!--[--><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">devops</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">cicd</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">github-actions</span><span class="badge badge-sm badge-outline text-xs px-2.5 py-1 text-[var(--text-muted)] border-[var(--border)]">docker</span><!--]--></div></header> <article class="prose-article text-[var(--text-primary)]"><!----><h2 id="why-zero-downtime-deployment-matters">Why Zero-Downtime Deployment Matters</h2><p>Shipping features rapidly requires an automated software pipeline that validates code quality, builds optimized container artifacts, and executes zero-downtime rolling updates.</p>
+<p>In this deep dive, we architect a complete CI/CD workflow using <strong>GitHub Actions</strong>, <strong>Docker Buildx</strong>, <strong>Container Registry caching</strong>, and zero-downtime deployment scripts.</p>
+<h2 id="pipeline-workflow-blueprint">Pipeline Workflow Blueprint</h2>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">plaintext</span>
+        <button class="copy-btn" data-code="%20%2B-------------------------------------------------------------------%2B%0A%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20GitHub%20Actions%20Runner%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%7C%20%20%5B%20Trigger%3A%20Push%20to%20main%20%5D%20--%3E%20%5B%20Lint%20%26%20Typecheck%20%5D%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%20Parallel%20Matrix%20Tests%20%5D%20%20%20%20%20%20%20%20%7C%0A%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%20Multi-Stage%20Build%20%26%20Push%20%5D%20%20%20%20%20%7C%0A%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20(GitHub%20Packages%20%2F%20GHCR)%20%20%20%20%20%20%20%20%20%7C%0A%20%2B-----------------------------------------%2B-------------------------%2B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B%20SSH%20Deployment%20Step%20%5D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20v%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2B---------------------------------------%2B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%20%20%20%20%20%20%20%20%20%20%20Production%20Host%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%20%20%5B%20Rolling%20Container%20Swap%3A%20Blue%2FGreen%20%5D%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%20%201.%20Start%20New%20Container%20(Port%208081)%20%20%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%20%202.%20Execute%20Healthcheck%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%20%203.%20Switch%20NGINX%20Upstream%20Proxy%20%20%20%20%20%20%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7C%20%204.%20Stop%20Old%20Container%20(Port%208080)%20%20%20%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2B---------------------------------------%2B">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-plaintext"> +-------------------------------------------------------------------+
+ |                       GitHub Actions Runner                      |
+ |                                                                   |
+ |  [ Trigger: Push to main ] --&gt; [ Lint &amp; Typecheck ]               |
+ |                                         |                         |
+ |                                  [ Parallel Matrix Tests ]        |
+ |                                         |                         |
+ |                                  [ Multi-Stage Build &amp; Push ]     |
+ |                                  (GitHub Packages / GHCR)         |
+ +-----------------------------------------+-------------------------+
+                                           |
+                                  [ SSH Deployment Step ]
+                                           |
+                                           v
+                       +---------------------------------------+
+                       |           Production Host             |
+                       |                                       |
+                       |  [ Rolling Container Swap: Blue/Green ]|
+                       |  1. Start New Container (Port 8081)   |
+                       |  2. Execute Healthcheck               |
+                       |  3. Switch NGINX Upstream Proxy       |
+                       |  4. Stop Old Container (Port 8080)    |
+                       +---------------------------------------+</code></pre>
+    </div>
+  <h2 id="step-1-optimized-multi-stage-dockerfile">Step 1 — Optimized Multi-Stage Dockerfile</h2><p>Multi-stage builds decouple compilation tools from runtime environments, shrinking image footprints from 1GB to under 80MB.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">dockerfile</span>
+        <button class="copy-btn" data-code="%23%20Stage%201%3A%20Build%20%26%20Dependencies%0AFROM%20node%3A20-alpine%20AS%20builder%0AWORKDIR%20%2Fapp%0ACOPY%20package*.json%20.%2F%0ARUN%20npm%20ci%0ACOPY%20.%20.%0ARUN%20npm%20run%20build%0A%0A%23%20Stage%202%3A%20Minimal%20Runtime%20Environment%0AFROM%20node%3A20-alpine%20AS%20runner%0AWORKDIR%20%2Fapp%0AENV%20NODE_ENV%3Dproduction%0ACOPY%20--from%3Dbuilder%20%2Fapp%2Fpackage*.json%20.%2F%0ACOPY%20--from%3Dbuilder%20%2Fapp%2Fnode_modules%20.%2Fnode_modules%0ACOPY%20--from%3Dbuilder%20%2Fapp%2Fdist%20.%2Fdist%0A%0AEXPOSE%203000%0AUSER%20node%0ACMD%20%5B%22node%22%2C%20%22dist%2Findex.js%22%5D">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-dockerfile"><span class="hljs-comment"># Stage 1: Build &amp; Dependencies</span>
+<span class="hljs-keyword">FROM</span> node:<span class="hljs-number">20</span>-alpine AS builder
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> /app</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> package*.json ./</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> npm ci</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> . .</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> npm run build</span>
+
+<span class="hljs-comment"># Stage 2: Minimal Runtime Environment</span>
+<span class="hljs-keyword">FROM</span> node:<span class="hljs-number">20</span>-alpine AS runner
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> /app</span>
+<span class="hljs-keyword">ENV</span> NODE_ENV=production
+<span class="hljs-keyword">COPY</span><span class="language-bash"> --from=builder /app/package*.json ./</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> --from=builder /app/node_modules ./node_modules</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> --from=builder /app/dist ./dist</span>
+
+<span class="hljs-keyword">EXPOSE</span> <span class="hljs-number">3000</span>
+<span class="hljs-keyword">USER</span> node
+<span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">&quot;node&quot;</span>, <span class="hljs-string">&quot;dist/index.js&quot;</span>]</span></code></pre>
+    </div>
+  <h2 id="step-2-production-github-actions-workflow">Step 2 — Production GitHub Actions Workflow</h2><p>Create <code>.github/workflows/deploy.yml</code> with caching, security checks, and automated release triggering:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">yaml</span>
+        <button class="copy-btn" data-code="name%3A%20Production%20CI%2FCD%20Pipeline%0A%0Aon%3A%0A%20%20push%3A%0A%20%20%20%20branches%3A%0A%20%20%20%20%20%20-%20main%0A%0Aenv%3A%0A%20%20REGISTRY%3A%20ghcr.io%0A%20%20IMAGE_NAME%3A%20%24%7B%7B%20github.repository%20%7D%7D%0A%0Ajobs%3A%0A%20%20test%3A%0A%20%20%20%20name%3A%20Code%20Verification%0A%20%20%20%20runs-on%3A%20ubuntu-latest%0A%20%20%20%20steps%3A%0A%20%20%20%20%20%20-%20name%3A%20Checkout%20Code%0A%20%20%20%20%20%20%20%20uses%3A%20actions%2Fcheckout%40v4%0A%0A%20%20%20%20%20%20-%20name%3A%20Setup%20Node.js%20Environment%0A%20%20%20%20%20%20%20%20uses%3A%20actions%2Fsetup-node%40v4%0A%20%20%20%20%20%20%20%20with%3A%0A%20%20%20%20%20%20%20%20%20%20node-version%3A%2020%0A%20%20%20%20%20%20%20%20%20%20cache%3A%20'npm'%0A%0A%20%20%20%20%20%20-%20name%3A%20Install%20Dependencies%0A%20%20%20%20%20%20%20%20run%3A%20npm%20ci%0A%0A%20%20%20%20%20%20-%20name%3A%20Run%20Type%20Checking%20%26%20Linter%0A%20%20%20%20%20%20%20%20run%3A%20%7C%0A%20%20%20%20%20%20%20%20%20%20npm%20run%20check%0A%20%20%20%20%20%20%20%20%20%20npm%20run%20lint%0A%0A%20%20%20%20%20%20-%20name%3A%20Execute%20Automated%20Tests%0A%20%20%20%20%20%20%20%20run%3A%20npm%20test%0A%0A%20%20build-and-push%3A%0A%20%20%20%20name%3A%20Build%20%26%20Publish%20Image%0A%20%20%20%20needs%3A%20test%0A%20%20%20%20runs-on%3A%20ubuntu-latest%0A%20%20%20%20permissions%3A%0A%20%20%20%20%20%20contents%3A%20read%0A%20%20%20%20%20%20packages%3A%20write%0A%20%20%20%20steps%3A%0A%20%20%20%20%20%20-%20name%3A%20Checkout%20Repository%0A%20%20%20%20%20%20%20%20uses%3A%20actions%2Fcheckout%40v4%0A%0A%20%20%20%20%20%20-%20name%3A%20Set%20up%20Docker%20Buildx%0A%20%20%20%20%20%20%20%20uses%3A%20docker%2Fsetup-buildx-action%40v3%0A%0A%20%20%20%20%20%20-%20name%3A%20Log%20in%20to%20GitHub%20Container%20Registry%0A%20%20%20%20%20%20%20%20uses%3A%20docker%2Flogin-action%40v3%0A%20%20%20%20%20%20%20%20with%3A%0A%20%20%20%20%20%20%20%20%20%20registry%3A%20%24%7B%7B%20env.REGISTRY%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20username%3A%20%24%7B%7B%20github.actor%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20password%3A%20%24%7B%7B%20secrets.GITHUB_TOKEN%20%7D%7D%0A%0A%20%20%20%20%20%20-%20name%3A%20Extract%20Docker%20Metadata%0A%20%20%20%20%20%20%20%20id%3A%20meta%0A%20%20%20%20%20%20%20%20uses%3A%20docker%2Fmetadata-action%40v5%0A%20%20%20%20%20%20%20%20with%3A%0A%20%20%20%20%20%20%20%20%20%20images%3A%20%24%7B%7B%20env.REGISTRY%20%7D%7D%2F%24%7B%7B%20env.IMAGE_NAME%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20tags%3A%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20type%3Dsha%2Cformat%3Dshort%0A%20%20%20%20%20%20%20%20%20%20%20%20type%3Draw%2Cvalue%3Dlatest%0A%0A%20%20%20%20%20%20-%20name%3A%20Build%20and%20Push%20Docker%20Image%0A%20%20%20%20%20%20%20%20uses%3A%20docker%2Fbuild-push-action%40v5%0A%20%20%20%20%20%20%20%20with%3A%0A%20%20%20%20%20%20%20%20%20%20context%3A%20.%0A%20%20%20%20%20%20%20%20%20%20push%3A%20true%0A%20%20%20%20%20%20%20%20%20%20tags%3A%20%24%7B%7B%20steps.meta.outputs.tags%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20labels%3A%20%24%7B%7B%20steps.meta.outputs.labels%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20cache-from%3A%20type%3Dgha%0A%20%20%20%20%20%20%20%20%20%20cache-to%3A%20type%3Dgha%2Cmode%3Dmax%0A%0A%20%20deploy%3A%0A%20%20%20%20name%3A%20Deploy%20to%20Production%0A%20%20%20%20needs%3A%20build-and-push%0A%20%20%20%20runs-on%3A%20ubuntu-latest%0A%20%20%20%20steps%3A%0A%20%20%20%20%20%20-%20name%3A%20SSH%20to%20Production%20Server%20%26%20Rollout%0A%20%20%20%20%20%20%20%20uses%3A%20appleboy%2Fssh-action%40v1.0.0%0A%20%20%20%20%20%20%20%20with%3A%0A%20%20%20%20%20%20%20%20%20%20host%3A%20%24%7B%7B%20secrets.PRODUCTION_HOST%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20username%3A%20%24%7B%7B%20secrets.PRODUCTION_USER%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20key%3A%20%24%7B%7B%20secrets.SSH_PRIVATE_KEY%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20script%3A%20%7C%0A%20%20%20%20%20%20%20%20%20%20%20%20cd%20%2Fopt%2Fapp%0A%20%20%20%20%20%20%20%20%20%20%20%20docker%20pull%20ghcr.io%2F%24%7B%7B%20github.repository%20%7D%7D%3Alatest%0A%20%20%20%20%20%20%20%20%20%20%20%20.%2Fdeploy-zero-downtime.sh">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-yaml"><span class="hljs-attr">name:</span> <span class="hljs-string">Production</span> <span class="hljs-string">CI/CD</span> <span class="hljs-string">Pipeline</span>
+
+<span class="hljs-attr">on:</span>
+  <span class="hljs-attr">push:</span>
+    <span class="hljs-attr">branches:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">main</span>
+
+<span class="hljs-attr">env:</span>
+  <span class="hljs-attr">REGISTRY:</span> <span class="hljs-string">ghcr.io</span>
+  <span class="hljs-attr">IMAGE_NAME:</span> <span class="hljs-string">${{</span> <span class="hljs-string">github.repository</span> <span class="hljs-string">}}</span>
+
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">test:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">Code</span> <span class="hljs-string">Verification</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Checkout</span> <span class="hljs-string">Code</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v4</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Setup</span> <span class="hljs-string">Node.js</span> <span class="hljs-string">Environment</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/setup-node@v4</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">node-version:</span> <span class="hljs-number">20</span>
+          <span class="hljs-attr">cache:</span> <span class="hljs-string">&#x27;npm&#x27;</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Install</span> <span class="hljs-string">Dependencies</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">npm</span> <span class="hljs-string">ci</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Run</span> <span class="hljs-string">Type</span> <span class="hljs-string">Checking</span> <span class="hljs-string">&amp;</span> <span class="hljs-string">Linter</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">|
+          npm run check
+          npm run lint
+</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Execute</span> <span class="hljs-string">Automated</span> <span class="hljs-string">Tests</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">npm</span> <span class="hljs-string">test</span>
+
+  <span class="hljs-attr">build-and-push:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">Build</span> <span class="hljs-string">&amp;</span> <span class="hljs-string">Publish</span> <span class="hljs-string">Image</span>
+    <span class="hljs-attr">needs:</span> <span class="hljs-string">test</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">permissions:</span>
+      <span class="hljs-attr">contents:</span> <span class="hljs-string">read</span>
+      <span class="hljs-attr">packages:</span> <span class="hljs-string">write</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Checkout</span> <span class="hljs-string">Repository</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v4</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Set</span> <span class="hljs-string">up</span> <span class="hljs-string">Docker</span> <span class="hljs-string">Buildx</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">docker/setup-buildx-action@v3</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Log</span> <span class="hljs-string">in</span> <span class="hljs-string">to</span> <span class="hljs-string">GitHub</span> <span class="hljs-string">Container</span> <span class="hljs-string">Registry</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">docker/login-action@v3</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">registry:</span> <span class="hljs-string">${{</span> <span class="hljs-string">env.REGISTRY</span> <span class="hljs-string">}}</span>
+          <span class="hljs-attr">username:</span> <span class="hljs-string">${{</span> <span class="hljs-string">github.actor</span> <span class="hljs-string">}}</span>
+          <span class="hljs-attr">password:</span> <span class="hljs-string">${{</span> <span class="hljs-string">secrets.GITHUB_TOKEN</span> <span class="hljs-string">}}</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Extract</span> <span class="hljs-string">Docker</span> <span class="hljs-string">Metadata</span>
+        <span class="hljs-attr">id:</span> <span class="hljs-string">meta</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">docker/metadata-action@v5</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">images:</span> <span class="hljs-string">${{</span> <span class="hljs-string">env.REGISTRY</span> <span class="hljs-string">}}/${{</span> <span class="hljs-string">env.IMAGE_NAME</span> <span class="hljs-string">}}</span>
+          <span class="hljs-attr">tags:</span> <span class="hljs-string">|
+            type=sha,format=short
+            type=raw,value=latest
+</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Build</span> <span class="hljs-string">and</span> <span class="hljs-string">Push</span> <span class="hljs-string">Docker</span> <span class="hljs-string">Image</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">docker/build-push-action@v5</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">context:</span> <span class="hljs-string">.</span>
+          <span class="hljs-attr">push:</span> <span class="hljs-literal">true</span>
+          <span class="hljs-attr">tags:</span> <span class="hljs-string">${{</span> <span class="hljs-string">steps.meta.outputs.tags</span> <span class="hljs-string">}}</span>
+          <span class="hljs-attr">labels:</span> <span class="hljs-string">${{</span> <span class="hljs-string">steps.meta.outputs.labels</span> <span class="hljs-string">}}</span>
+          <span class="hljs-attr">cache-from:</span> <span class="hljs-string">type=gha</span>
+          <span class="hljs-attr">cache-to:</span> <span class="hljs-string">type=gha,mode=max</span>
+
+  <span class="hljs-attr">deploy:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">Deploy</span> <span class="hljs-string">to</span> <span class="hljs-string">Production</span>
+    <span class="hljs-attr">needs:</span> <span class="hljs-string">build-and-push</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">SSH</span> <span class="hljs-string">to</span> <span class="hljs-string">Production</span> <span class="hljs-string">Server</span> <span class="hljs-string">&amp;</span> <span class="hljs-string">Rollout</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">appleboy/ssh-action@v1.0.0</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">host:</span> <span class="hljs-string">${{</span> <span class="hljs-string">secrets.PRODUCTION_HOST</span> <span class="hljs-string">}}</span>
+          <span class="hljs-attr">username:</span> <span class="hljs-string">${{</span> <span class="hljs-string">secrets.PRODUCTION_USER</span> <span class="hljs-string">}}</span>
+          <span class="hljs-attr">key:</span> <span class="hljs-string">${{</span> <span class="hljs-string">secrets.SSH_PRIVATE_KEY</span> <span class="hljs-string">}}</span>
+          <span class="hljs-attr">script:</span> <span class="hljs-string">|
+            cd /opt/app
+            docker pull ghcr.io/${{ github.repository }}:latest
+            ./deploy-zero-downtime.sh</span></code></pre>
+    </div>
+  <h2 id="step-3-zero-downtime-deployment-script-deploy-zero-downtimesh">Step 3 — Zero-Downtime Deployment Script (`deploy-zero-downtime.sh`)</h2><p>This shell script manages seamless blue/green switches without dropping user connections:</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" data-code="%23!%2Fbin%2Fbash%0Aset%20-eo%20pipefail%0A%0ACONTAINER_BLUE%3D%22app_blue%22%0ACONTAINER_GREEN%3D%22app_green%22%0A%0Aif%20%5B%20%22%24(docker%20ps%20-q%20-f%20name%3D%24CONTAINER_BLUE)%22%20%5D%3B%20then%0A%20%20NEW_TARGET%3D%24CONTAINER_GREEN%0A%20%20OLD_TARGET%3D%24CONTAINER_BLUE%0A%20%20NEW_PORT%3D3002%0A%20%20OLD_PORT%3D3001%0Aelse%0A%20%20NEW_TARGET%3D%24CONTAINER_BLUE%0A%20%20OLD_TARGET%3D%24CONTAINER_GREEN%0A%20%20NEW_PORT%3D3001%0A%20%20OLD_PORT%3D3002%0Afi%0A%0Aecho%20%22Deploying%20to%20%24NEW_TARGET%20on%20port%20%24NEW_PORT...%22%0A%0A%23%20Start%20new%20target%20container%0Adocker%20run%20-d%20%5C%0A%20%20--name%20%22%24NEW_TARGET%22%20%5C%0A%20%20--restart%20always%20%5C%0A%20%20-p%20%22%24NEW_PORT%3A3000%22%20%5C%0A%20%20ghcr.io%2Fusername%2Frepo%3Alatest%0A%0A%23%20Health%20check%20verification%20loop%0Aecho%20%22Waiting%20for%20healthcheck...%22%0Afor%20i%20in%20%7B1..10%7D%3B%20do%0A%20%20if%20curl%20-s%20%22http%3A%2F%2Flocalhost%3A%24NEW_PORT%2Fhealth%22%20%7C%20grep%20-q%20%22OK%22%3B%20then%0A%20%20%20%20HEALTHY%3Dtrue%0A%20%20%20%20break%0A%20%20fi%0A%20%20sleep%202%0Adone%0A%0Aif%20%5B%20%22%24HEALTHY%22%20!%3D%20%22true%22%20%5D%3B%20then%0A%20%20echo%20%22Healthcheck%20failed!%20Tearing%20down%20%24NEW_TARGET%22%0A%20%20docker%20stop%20%22%24NEW_TARGET%22%20%26%26%20docker%20rm%20%22%24NEW_TARGET%22%0A%20%20exit%201%0Afi%0A%0A%23%20Reload%20NGINX%20reverse%20proxy%20to%20point%20to%20new%20port%0Aecho%20%22Updating%20NGINX%20upstream%20proxy...%22%0Ased%20-i%20%22s%2F%24OLD_PORT%2F%24NEW_PORT%2Fg%22%20%2Fetc%2Fnginx%2Fconf.d%2Fapp.conf%0Anginx%20-s%20reload%0A%0A%23%20Remove%20old%20container%0Aecho%20%22Stopping%20%24OLD_TARGET...%22%0Adocker%20stop%20%22%24OLD_TARGET%22%20%26%26%20docker%20rm%20%22%24OLD_TARGET%22%0Aecho%20%22Deployment%20successful!%22">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>copy</span>
+        </button>
+      </div>
+      <pre><code class="hljs language-bash"><span class="hljs-meta">#!/bin/bash</span>
+<span class="hljs-built_in">set</span> -eo pipefail
+
+CONTAINER_BLUE=<span class="hljs-string">&quot;app_blue&quot;</span>
+CONTAINER_GREEN=<span class="hljs-string">&quot;app_green&quot;</span>
+
+<span class="hljs-keyword">if</span> [ <span class="hljs-string">&quot;<span class="hljs-subst">$(docker ps -q -f name=$CONTAINER_BLUE)</span>&quot;</span> ]; <span class="hljs-keyword">then</span>
+  NEW_TARGET=<span class="hljs-variable">$CONTAINER_GREEN</span>
+  OLD_TARGET=<span class="hljs-variable">$CONTAINER_BLUE</span>
+  NEW_PORT=3002
+  OLD_PORT=3001
+<span class="hljs-keyword">else</span>
+  NEW_TARGET=<span class="hljs-variable">$CONTAINER_BLUE</span>
+  OLD_TARGET=<span class="hljs-variable">$CONTAINER_GREEN</span>
+  NEW_PORT=3001
+  OLD_PORT=3002
+<span class="hljs-keyword">fi</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Deploying to <span class="hljs-variable">$NEW_TARGET</span> on port <span class="hljs-variable">$NEW_PORT</span>...&quot;</span>
+
+<span class="hljs-comment"># Start new target container</span>
+docker run -d \
+  --name <span class="hljs-string">&quot;<span class="hljs-variable">$NEW_TARGET</span>&quot;</span> \
+  --restart always \
+  -p <span class="hljs-string">&quot;<span class="hljs-variable">$NEW_PORT</span>:3000&quot;</span> \
+  ghcr.io/username/repo:latest
+
+<span class="hljs-comment"># Health check verification loop</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Waiting for healthcheck...&quot;</span>
+<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> {1..10}; <span class="hljs-keyword">do</span>
+  <span class="hljs-keyword">if</span> curl -s <span class="hljs-string">&quot;http://localhost:<span class="hljs-variable">$NEW_PORT</span>/health&quot;</span> | grep -q <span class="hljs-string">&quot;OK&quot;</span>; <span class="hljs-keyword">then</span>
+    HEALTHY=<span class="hljs-literal">true</span>
+    <span class="hljs-built_in">break</span>
+  <span class="hljs-keyword">fi</span>
+  <span class="hljs-built_in">sleep</span> 2
+<span class="hljs-keyword">done</span>
+
+<span class="hljs-keyword">if</span> [ <span class="hljs-string">&quot;<span class="hljs-variable">$HEALTHY</span>&quot;</span> != <span class="hljs-string">&quot;true&quot;</span> ]; <span class="hljs-keyword">then</span>
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Healthcheck failed! Tearing down <span class="hljs-variable">$NEW_TARGET</span>&quot;</span>
+  docker stop <span class="hljs-string">&quot;<span class="hljs-variable">$NEW_TARGET</span>&quot;</span> &amp;&amp; docker <span class="hljs-built_in">rm</span> <span class="hljs-string">&quot;<span class="hljs-variable">$NEW_TARGET</span>&quot;</span>
+  <span class="hljs-built_in">exit</span> 1
+<span class="hljs-keyword">fi</span>
+
+<span class="hljs-comment"># Reload NGINX reverse proxy to point to new port</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Updating NGINX upstream proxy...&quot;</span>
+sed -i <span class="hljs-string">&quot;s/<span class="hljs-variable">$OLD_PORT</span>/<span class="hljs-variable">$NEW_PORT</span>/g&quot;</span> /etc/nginx/conf.d/app.conf
+nginx -s reload
+
+<span class="hljs-comment"># Remove old container</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Stopping <span class="hljs-variable">$OLD_TARGET</span>...&quot;</span>
+docker stop <span class="hljs-string">&quot;<span class="hljs-variable">$OLD_TARGET</span>&quot;</span> &amp;&amp; docker <span class="hljs-built_in">rm</span> <span class="hljs-string">&quot;<span class="hljs-variable">$OLD_TARGET</span>&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Deployment successful!&quot;</span></code></pre>
+    </div>
+  <h2 id="pipeline-optimization-outcomes">Pipeline Optimization Outcomes</h2><ul>
+<li><strong>Cache Acceleration</strong>: Docker GitHub Actions Cache (<code>type=gha</code>) cuts build times by 70%.</li>
+<li><strong>Zero Drop-Off</strong>: NGINX reload preserves open TCP connections during container switches.</li>
+<li><strong>Fail-Safe Security</strong>: Automated health checks tear down unviable containers before traffic routing occurs.</li>
+</ul>
+<!----></article></div><!--]--><!--]--><!----></div><!----></main> <footer class="relative flex justify-between items-center mx-7 mt-16 py-6 border-t border-sky-300/40 dark:border-amber-400/20"><span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 text-sm font-medium">Built with <span aria-label="love" class="inline-block text-rose-500 animate-heartbeat">♥</span> by Shaharyar Shakir</span> <div class="flex items-center gap-5"><a href="https://github.com/ShaharyarShakir" target="_blank" rel="noopener" aria-label="GitHub" class="flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:-translate-y-0.5 duration-200"><svg width="18" height="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a> <a href="https://linkedin.com/in/shaharyar-shakir-3674a027b" target="_blank" rel="noopener" aria-label="LinkedIn" class="flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:-translate-y-0.5 duration-200"><svg width="18" height="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 8C7.32843 8 8 7.32843 8 6.5C8 5.67157 7.32843 5 6.5 5C5.67157 5 5 5.67157 5 6.5C5 7.32843 5.67157 8 6.5 8Z" fill="currentColor"></path><path d="M5 10C5 9.44772 5.44772 9 6 9H7C7.55228 9 8 9.44771 8 10V18C8 18.5523 7.55228 19 7 19H6C5.44772 19 5 18.5523 5 18V10Z" fill="currentColor"></path><path d="M11 19H12C12.5523 19 13 18.5523 13 18V13.5C13 12 16 11 16 13V18.0004C16 18.5527 16.4477 19 17 19H18C18.5523 19 19 18.5523 19 18V12C19 10 17.5 9 15.5 9C13.5 9 13 10.5 13 10.5V10C13 9.44771 12.5523 9 12 9H11C10.4477 9 10 9.44772 10 10V18C10 18.5523 10.4477 19 11 19Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M20 1C21.6569 1 23 2.34315 23 4V20C23 21.6569 21.6569 23 20 23H4C2.34315 23 1 21.6569 1 20V4C1 2.34315 2.34315 1 4 1H20ZM20 3C20.5523 3 21 3.44772 21 4V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20Z" fill="currentColor"></path></svg></a> <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter / X" class="flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:-translate-y-0.5 duration-200"><svg width="18" height="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"></path></svg></a></div></footer><!----> <div class="toast toast-end toast-bottom z-50 p-4 max-w-sm pointer-events-none" aria-live="polite"><!--[--><!--]--></div><!----></div></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_mdvkz8 = {
+						base: "/versions/v2",
+						assets: "/versions/v2"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/versions/v2/_app/immutable/entry/start.DHOh0_3C.js"),
+						import("/versions/v2/_app/immutable/entry/app.ClvHMl6k.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 5],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	<div role="note" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;padding:10px 16px;text-align:center;background:#1c1b19;color:#f3f0e8;font:14px/1.4 monospace">You're reading an older notebook (v2). <a href="/" rel="external" data-sveltekit-reload style="color:#ff6a3d">Back to the latest →</a></div></body>
+</html>

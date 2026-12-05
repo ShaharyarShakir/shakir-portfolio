@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects reference — selected entries</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f0e8;--ink:#1c1b19;--gr:#5b5850;--grid:#dcd6c7;--acc:#d9481f;--card:#ebe6da}
+:root.dk{--paper:#17160f;--ink:#ece6d6;--gr:#9b968a;--grid:#2a2820;--acc:#ff6a3d;--card:#201e16}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;transition:background .5s,color .5s}
+.grid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.margin{position:fixed;left:clamp(20px,5vw,72px);top:0;bottom:0;border-left:1px solid var(--acc);opacity:.35;pointer-events:none}
+.hand{font-family:'Reenie Beanie',cursive;color:var(--acc);line-height:1}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gr)}
+button{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--gr);border-radius:4px;padding:8px 14px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+main{position:relative;max-width:1200px;margin:0 auto;padding:48px clamp(36px,7vw,110px) 80px}
+.head{display:flex;justify-content:space-between;align-items:start;gap:16px}
+h2{font-family:'Fraunces',serif;font-size:clamp(40px,5vw,68px);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin-top:8px}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:28px 0 24px}
+.chip{font-family:'Reenie Beanie',cursive;font-size:28px;color:var(--gr);border:1.5px solid transparent;border-radius:999px;padding:0 16px;height:42px}
+.chip.on{color:var(--acc);border-color:var(--acc)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:28px}
+
+/* Card with page-flip */
+.card{position:relative;height:500px;perspective:1400px}
+.in{position:absolute;inset:0;transition:transform .85s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.card.fl .in{transform:rotateY(-180deg)}
+.fc,.bc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--grid);border-radius:4px;padding:24px 24px 20px;display:flex;flex-direction:column}
+.bc{transform:rotateY(180deg)}
+.card:hover .fc{border-color:var(--gr)}
+.stp{position:absolute;right:20px;top:20px;border:2px solid var(--acc);color:var(--acc);font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;padding:3px 10px;transform:rotate(-7deg)}
+.ttl{font-family:'Fraunces',serif;font-size:clamp(28px,2.6vw,36px);font-weight:500;letter-spacing:-.01em;margin-top:4px}
+.desc{font-size:16px;color:var(--gr);line-height:1.55;margin-top:4px}
+.metric{font-size:26px;transform:rotate(-2deg);display:inline-block;margin-bottom:10px}
+.tag{display:inline-block;border:1px solid var(--grid);border-radius:4px;padding:2px 9px;margin:0 6px 6px 0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gr)}
+.row{display:flex;justify-content:space-between;margin-top:auto;padding-top:8px}
+.lk{border:none;padding:4px 0;color:var(--acc)}
+.lk.dim{color:var(--gr)}
+.bc .lbl{font-size:24px}
+.bc .txt{font-size:16px;line-height:1.6;margin-bottom:16px}
+
+/* Self-drawing architecture sketch */
+.dg{display:block;width:100%;margin:16px 0 12px}
+.d{stroke-dasharray:100;stroke-dashoffset:100}
+.dg.on .d{transition:stroke-dashoffset .8s ease;stroke-dashoffset:0}
+.lb{opacity:0;transition:opacity .4s}
+.dg.on .lb{opacity:1}
+.dot{opacity:0;transition:opacity .4s 1.8s}
+.dg.on .dot{opacity:1}
+@media(prefers-reduced-motion:reduce){.d{stroke-dashoffset:0}.lb,.dot{opacity:1}.in{transition:none}}
+</style>
+</head>
+<body>
+<svg class="grid" aria-hidden="true"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="0.7"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+<div class="margin"></div>
+
+<main>
+  <div class="head">
+    <div>
+      <span class="mono">ENTRY 005 · SELECTED WORK</span>
+      <h2>Selected entries</h2>
+      <div class="hand" style="font-size:30px;margin-top:4px">things I've built, sketched first</div>
+    </div>
+    <button id="tg">dark</button>
+  </div>
+  <div class="filters" id="fl" role="group" aria-label="Filter projects by layer"></div>
+  <div class="list" id="list"></div>
+</main>
+
+<script>
+const root=document.documentElement,$=id=>document.getElementById(id);
+$('tg').onclick=e=>{root.classList.toggle('dk');e.target.textContent=root.classList.contains('dk')?'light':'dark'};
+
+// Placeholder projects — replace with real ones.
+// nodes: [x, y, label] in a 300×112 sketch; edges: [fromIndex, toIndex]
+const P=[
+ {no:'004',n:'tiny-kernel',l:'systems',d:'A toy x86 kernel with paging and a round-robin scheduler.',s:'BUILT',m:'boots in 0.3s',t:['C','x86 asm','QEMU'],
+  nodes:[[38,55,'bootloader'],[140,55,'kernel'],[258,24,'scheduler'],[258,86,'memory']],edges:[[0,1],[1,2],[1,3]],
+  p:'I wanted to know what really happens before main() runs.',b:'Bootloader, GDT/IDT, paging, timer interrupts, and a round-robin scheduler.',r:'Boots in QEMU in 0.3s and runs 3 user tasks.'},
+ {no:'007',n:'ask-my-notes',l:'ai',d:'Chat with your lecture notes using RAG.',s:'SHIPPED',m:'40+ users',t:['Python','LLMs','pgvector'],
+  nodes:[[38,28,'notes'],[110,86,'embed'],[190,28,'vector db'],[262,86,'llm']],edges:[[0,1],[1,2],[2,3]],
+  p:'Searching 200 pages of notes before exams was painful.',b:'Ingestion pipeline, embeddings in pgvector, and grounded answers with citations.',r:'Used by 40+ classmates during finals.'},
+ {no:'011',n:'homelab-k8s',l:'devops',d:'A 3-node Kubernetes homelab with GitOps.',s:'RUNNING',m:'99.5% uptime',t:['Kubernetes','Terraform','ArgoCD'],
+  nodes:[[38,28,'git push'],[110,86,'ci'],[190,28,'registry'],[262,86,'cluster']],edges:[[0,1],[1,2],[2,3]],
+  p:'I wanted real production experience without a production job.',b:'Terraform-provisioned nodes, GitHub Actions CI, ArgoCD deploys, Prometheus alerts.',r:'Hosts all my projects at 99.5% uptime.'},
+ {no:'014',n:'field-app',l:'mobile',d:'An offline-first Flutter app with background sync.',s:'SHIPPED',m:'works offline',t:['Flutter','SQLite','Go'],
+  nodes:[[44,55,'flutter app'],[154,22,'local db'],[154,88,'sync queue'],[262,55,'go api']],edges:[[0,1],[0,2],[2,3]],
+  p:'A local shop needed stock tracking with unreliable internet.',b:'Local-first storage, a conflict-aware sync queue, and a small Go API.',r:'Used daily by the shop; never loses an entry offline.'}
+];
+
+const W=64,H=24;
+function diagram(p,k){
+  const edges=p.edges.map((e,i)=>{
+    const a=p.nodes[e[0]],b=p.nodes[e[1]],x1=a[0]+W/2,y1=a[1],x2=b[0]-W/2,y2=b[1],mx=(x1+x2)/2;
+    return `<path id="e${k}_${i}" class="d" pathLength="100" d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2-4} ${y2}" fill="none" stroke="var(--gr)" stroke-width="1.2" style="transition-delay:${.6+i*.25}s"/>
+      <circle class="dot" r="3" fill="var(--acc)"><animateMotion dur="${1.6+i*.2}s" repeatCount="indefinite" begin="${i*.4}s"><mpath href="#e${k}_${i}"/></animateMotion></circle>`;
+  }).join('');
+  const nodes=p.nodes.map((n,i)=>`
+    <rect class="d" pathLength="100" x="${n[0]-W/2}" y="${n[1]-H/2}" width="${W}" height="${H}" rx="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2" style="transition-delay:${i*.15}s"/>
+    <text class="lb" x="${n[0]}" y="${n[1]+4}" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="var(--ink)" style="transition-delay:${.3+i*.15}s">${n[2]}</text>`).join('');
+  return `<svg class="dg" viewBox="0 0 300 112" role="img" aria-label="Architecture sketch of ${p.n}">${edges}${nodes}</svg>`;
+}
+
+function render(f){
+  $('list').innerHTML=P.filter(p=>f==='all'||p.l===f).map((p,k)=>`
+  <article class="card"><div class="in">
+    <div class="fc">
+      <div class="stp">${p.s}</div>
+      <div class="mono">No. ${p.no} · ${p.l}</div>
+      <h3 class="ttl">${p.n}</h3>
+      <p class="desc">${p.d}</p>
+      ${diagram(p,k)}
+      <div><span class="hand metric">↳ ${p.m}</span></div>
+      <div>${p.t.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+      <div class="row"><button class="lk op">open entry →</button><button class="lk dim rd">redraw ↺</button></div>
+    </div>
+    <div class="bc" aria-hidden="true">
+      <div class="mono">No. ${p.no} · case study</div>
+      <h3 class="ttl" style="margin-bottom:16px">${p.n}</h3>
+      ${[['the problem',p.p],['what I built',p.b],['the result',p.r]].map(r=>`<div class="hand lbl">${r[0]}</div><p class="txt">${r[1]}</p>`).join('')}
+      <div class="row"><button class="lk dim cl">← back</button><a class="lk" style="font-family:'IBM Plex Mono',monospace;font-size:13px;text-decoration:none" href="#">full case study →</a></div>
+    </div>
+  </div></article>`).join('');
+
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){en.target.querySelector('.dg').classList.add('on');io.unobserve(en.target)}
+  }),{threshold:.35});
+
+  [...$('list').children].forEach(c=>{
+    const dg=c.querySelector('.dg'),fc=c.querySelector('.fc'),bc=c.querySelector('.bc');
+    io.observe(c);
+    c.querySelector('.op').onclick=()=>{c.classList.add('fl');fc.setAttribute('aria-hidden','true');bc.removeAttribute('aria-hidden');c.querySelector('.cl').focus()};
+    c.querySelector('.cl').onclick=()=>{c.classList.remove('fl');bc.setAttribute('aria-hidden','true');fc.removeAttribute('aria-hidden');c.querySelector('.op').focus()};
+    c.querySelector('.rd').onclick=()=>{dg.classList.remove('on');void dg.getBoundingClientRect();setTimeout(()=>dg.classList.add('on'),50)};
+  });
+}
+
+const F=['all','systems','ai','devops','mobile'];
+$('fl').innerHTML=F.map(f=>`<button class="chip ${f==='all'?'on':''}" data-f="${f}" aria-pressed="${f==='all'}">${f}</button>`).join('');
+$('fl').onclick=e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  [...$('fl').children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+  render(b.dataset.f);
+};
+render('all');
+</script>
+</body>
+</html>

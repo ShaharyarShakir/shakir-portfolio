@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stack reference — fig. 2, the tower</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f0e8;--ink:#1c1b19;--gr:#5b5850;--grid:#dcd6c7;--acc:#d9481f;--card:#ebe6da}
+:root.dk{--paper:#17160f;--ink:#ece6d6;--gr:#9b968a;--grid:#2a2820;--acc:#ff6a3d;--card:#201e16}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;transition:background .5s,color .5s}
+.grid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.margin{position:fixed;left:clamp(20px,5vw,72px);top:0;bottom:0;border-left:1px solid var(--acc);opacity:.35;pointer-events:none}
+.hand{font-family:'Reenie Beanie',cursive;color:var(--acc);line-height:1}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gr)}
+button{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--gr);border-radius:4px;padding:8px 14px;cursor:pointer}
+main{position:relative;max-width:1100px;margin:0 auto;padding:40px clamp(36px,7vw,110px) 60px}
+.head{display:flex;justify-content:space-between;align-items:start;gap:16px}
+h2{font-family:'Fraunces',serif;font-size:clamp(40px,5vw,68px);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin-top:8px}
+#cv{width:100%;height:clamp(520px,72vh,720px);display:block;cursor:pointer;margin-top:10px}
+.panel{border-top:1px solid var(--grid);padding:18px 0 10px;min-height:120px}
+#pt{font-family:'Fraunces',serif;font-size:clamp(26px,3vw,36px);font-weight:500;margin-top:4px}
+#pd{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--gr);margin-top:6px;line-height:1.7}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+</style>
+</head>
+<body>
+<svg class="grid" aria-hidden="true"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="0.7"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+<div class="margin"></div>
+
+<main>
+  <div class="head">
+    <div>
+      <span class="mono">ENTRY 002 · THE STACK</span>
+      <h2>The stack</h2>
+      <div class="hand" style="font-size:30px;margin-top:4px">fig. 2 — seven layers, one engineer</div>
+    </div>
+    <button id="tg">dark</button>
+  </div>
+
+  <canvas id="cv"></canvas>
+
+  <div class="panel">
+    <div class="mono" id="pn">click a layer to inspect it</div>
+    <div id="pt"></div>
+    <div id="pd"></div>
+  </div>
+  <div class="foot">
+    <button id="rp">rebuild stack</button>
+    <span class="mono" id="stt">building…</span>
+  </div>
+</main>
+
+<script>
+const root=document.documentElement;
+document.getElementById('tg').onclick=e=>{root.classList.toggle('dk');e.target.textContent=root.classList.contains('dk')?'light':'dark'};
+const css=v=>getComputedStyle(root).getPropertyValue(v).trim();
+
+// Layers, bottom to top
+const L=[
+ {n:'systems software',t:'C · C++ · Rust · Linux internals · drivers',d:'Close to the metal: kernels, runtimes, performance.'},
+ {n:'full-stack',t:'Go · Node.js · Python · PostgreSQL · Redis',d:'APIs and services that hold everything together.'},
+ {n:'web',t:'TypeScript · Svelte · React · Tailwind',d:'Fast, accessible interfaces.'},
+ {n:'mobile',t:'Flutter · React Native · Kotlin',d:'Apps that work offline and feel native.'},
+ {n:'ai',t:'LLMs · RAG · agents · PyTorch',d:'Intelligent features grounded in real data.'},
+ {n:'mlops',t:'MLflow · Kubeflow · feature stores · eval',d:'Models from notebook to production, safely.'},
+ {n:'devops',t:'Docker · Kubernetes · Terraform · CI/CD',d:'Infrastructure as code, shipped on every merge.'}
+];
+
+const cv=document.getElementById('cv'),c=cv.getContext('2d');
+let W,H,k,cx,baseY;
+const GAP=44,S=66,TH=9;
+function rs(){
+  W=cv.clientWidth;H=cv.clientHeight;
+  k=Math.min(1.6,Math.min(W/430,H/500));
+  cx=W*(W>700?0.36:0.33);baseY=H-80*k;
+  cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;
+  c.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+rs();addEventListener('resize',rs);
+
+const iso=(x,y,z,ox=0)=>[cx+ox+(x-y)*0.87*k,baseY+(x+y)*0.5*k-z*k];
+const ease=p=>1-Math.pow(1-p,3);
+const off=L.map(()=>0),ys=[];let sel=-1,T0=performance.now();
+
+function fillPoly(pts,fill){c.fillStyle=fill;c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()}
+// Wobbly pencil line while sketching (j>0), clean once landed (j=0)
+function line(a,b,j,i){c.beginPath();c.moveTo(a[0]+Math.sin(i)*j,a[1]+Math.cos(i*1.3)*j);c.lineTo(b[0]+Math.cos(i)*j,b[1]+Math.sin(i*1.7)*j);c.stroke()}
+
+function draw(now){
+  const T=(now-T0)/1000;c.clearRect(0,0,W,H);
+  const ink=css('--ink'),acc=css('--acc'),card=css('--card'),gr=css('--gr');
+  const fs=Math.round(12*Math.max(1,k*0.85));
+  let landed=0;
+
+  L.forEach((l,i)=>{
+    const p=Math.max(0,Math.min(1,(T-i*0.55)/0.6));
+    if(p<=0){ys[i]=null;return}
+    if(p>=1)landed++;
+    off[i]+=((sel===i?40:0)-off[i])*0.15;
+    const ox=off[i],z=i*GAP+(1-ease(p))*110,j=p<1?1.2:0,isS=sel===i;
+    const P=(x,y,zz)=>iso(x,y,zz,ox);
+    c.globalAlpha=Math.min(1,p*1.6);
+
+    // Faces fill in once the sketch is mostly drawn
+    if(p>0.55){
+      fillPoly([P(S,-S,z+TH),P(S,S,z+TH),P(S,S,z),P(S,-S,z)],card);      // right face
+      fillPoly([P(S,S,z+TH),P(-S,S,z+TH),P(-S,S,z),P(S,S,z)],card);      // front face
+      fillPoly([P(-S,-S,z+TH),P(S,-S,z+TH),P(S,S,z+TH),P(-S,S,z+TH)],card); // top
+    }
+
+    // Outlines
+    c.strokeStyle=isS?acc:ink;c.lineWidth=isS?1.8:1.1;c.lineCap='round';
+    const top=[[-S,-S],[S,-S],[S,S],[-S,S]];
+    for(let q=0;q<4;q++)line(P(top[q][0],top[q][1],z+TH),P(top[(q+1)%4][0],top[(q+1)%4][1],z+TH),j,q+i);
+    [[S,-S],[S,S],[-S,S]].forEach((v,q)=>line(P(v[0],v[1],z),P(v[0],v[1],z+TH),j,q+i*3));
+    line(P(S,-S,z),P(S,S,z),j,i+7);line(P(S,S,z),P(-S,S,z),j,i+9);
+
+    // Hatching on the top face, different density per layer
+    c.globalAlpha=Math.min(1,p*1.6)*0.45;c.lineWidth=0.8;
+    const n=i%3+2;
+    for(let s=1;s<=n;s++){const u=-S+(2*S)*s/(n+1);line(P(u,-S+12,z+TH),P(u,S-12,z+TH),j,s+i)}
+    c.globalAlpha=Math.min(1,p*1.6);
+
+    // Leader line, checkbox, label
+    const r=P(S,-S,z+TH/2),lx=cx+2*S*0.87*k+40*k;
+    c.strokeStyle=gr;c.lineWidth=0.8;c.setLineDash([2,4]);
+    c.beginPath();c.moveTo(r[0]+6,r[1]);c.lineTo(lx-8,r[1]);c.stroke();c.setLineDash([]);
+    c.font=`500 ${fs}px 'IBM Plex Mono'`;c.fillStyle=p>=1?acc:gr;c.fillText(p>=1?'[x]':'[ ]',lx,r[1]+fs/3);
+    c.font=`${isS?'500 ':''}${fs}px 'IBM Plex Mono'`;c.fillStyle=isS?acc:ink;c.fillText(l.n,lx+fs*2.6,r[1]+fs/3);
+
+    // Handwritten layer number in the margin
+    const lc=P(-S,S,z+TH/2);
+    c.font=`${Math.round(fs*1.8)}px 'Reenie Beanie'`;c.fillStyle=acc;c.fillText('0'+(i+1),lc[0]-fs*3,lc[1]+fs/2);
+
+    ys[i]=r[1];c.globalAlpha=1;
+  });
+
+  // Data pulses rise through the finished stack
+  if(landed===L.length){
+    const zt=L.length*GAP,cyc=((T-4.4)*0.45)%1;
+    const a=iso(0,0,-10),b=iso(0,0,zt+20);
+    c.strokeStyle=acc;c.globalAlpha=0.35;c.setLineDash([3,4]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);c.globalAlpha=1;
+    for(let q=0;q<3;q++){const s=(cyc+q/3)%1,pt=iso(0,0,s*(zt+10));c.fillStyle=acc;c.beginPath();c.arc(pt[0],pt[1],3.5*k,0,7);c.fill()}
+    document.getElementById('stt').textContent='all 7 layers healthy';
+  } else document.getElementById('stt').textContent=`building… ${landed}/7`;
+
+  requestAnimationFrame(draw);
+}
+document.fonts.ready.then(()=>requestAnimationFrame(draw));
+
+// Click a layer to slide it out and show its details
+cv.onclick=e=>{
+  const y=e.clientY-cv.getBoundingClientRect().top;
+  let best=-1,bd=26*k;
+  ys.forEach((v,i)=>{if(v!=null&&Math.abs(v-y)<bd){bd=Math.abs(v-y);best=i}});
+  sel=best===sel?-1:best;
+  const pn=document.getElementById('pn'),pt=document.getElementById('pt'),pd=document.getElementById('pd');
+  if(sel<0){pn.textContent='click a layer to inspect it';pt.textContent='';pd.textContent='';return}
+  const l=L[sel];pn.textContent=`layer 0${sel+1} of 07`;pt.textContent=l.n;pd.innerHTML=l.d+'<br>'+l.t;
+};
+document.getElementById('rp').onclick=()=>{T0=performance.now();sel=-1};
+</script>
+</body>
+</html>
