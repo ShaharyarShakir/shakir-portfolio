@@ -4,6 +4,7 @@
 	import type { FigureDef } from '$lib/3d/figure/types';
 	import type { Snippet } from 'svelte';
 	import { introLeft } from './intro';
+	import { figureStyle, loadFigureStyle, toggleFigureStyle } from './figureStyle.svelte';
 
 	/** `cover` drops the card border and the long caption. `stamp` lands once the figure runs. */
 	let {
@@ -40,30 +41,17 @@
 	let phase = $state('');
 	let part = $state<string | null>(null);
 	let run = $state(0);
-	// Two styles for the figure; each visitor's pick is remembered.
-	let comic = $state(true);
-
-	function restyle() {
-		comic = !comic;
-		try {
-			localStorage.setItem('figure-style', comic ? 'comic' : 'pencil');
-		} catch {
-			// Without storage the pick lasts until the page is left.
-		}
-	}
 	let pointer = $state({ x: 0, y: 0 });
 	let cursor = $state({ x: 0, y: 0 });
+
+	const comic = $derived(figureStyle.comic);
 
 	// The SVG sketch is what renders first, and what stays without WebGL.
 	onMount(() => {
 		const motion = matchMedia('(prefers-reduced-motion: reduce)');
 		const readMotion = () => (still = motion.matches);
 		readMotion();
-		try {
-			comic = localStorage.getItem('figure-style') !== 'pencil';
-		} catch {
-			// Blocked storage: keep the default.
-		}
+		loadFigureStyle();
 		motion.addEventListener('change', readMotion);
 
 		// Load behind the loading screen, but start drawing only once it has gone.
@@ -155,7 +143,7 @@
 		{#if Stage}
 			{#if !cover}<span class="mono phase" aria-hidden="true">{phase}</span>{/if}
 			{#if !still}<button class="btn" onclick={() => run++}>sketch again</button>{/if}
-			<button class="btn" aria-pressed={comic} onclick={restyle}>comic style</button>
+			<button class="btn" onclick={toggleFigureStyle}>{comic ? 'simple pencil style' : 'comic style'}</button>
 		{/if}
 	</figcaption>
 </figure>
