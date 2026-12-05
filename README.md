@@ -38,6 +38,7 @@ src/
 │   ├── notebook/    the sections of the notebook
 │   ├── 3d/          figures and the stack tower
 │   ├── data/        all content: projects, build log, credentials, contact
+│   ├── services/    contact form sending
 │   ├── types/       shared types
 │   └── utils/       Markdown and blog loading
 ├── content/blog/    field notes in Markdown
