@@ -1,4 +1,4 @@
-/** Fig. 4: the tagline's tokens, a neural network behind them, and attention arcs as it writes. */
+/** Fig. 4: a neural network that writes the tagline onto a screen in front of it. */
 import { about } from '$lib/data/about';
 import type { FigureDef, Point, Segment, Solid } from '../figure/types';
 
@@ -29,8 +29,8 @@ const words = about.tagline.split(' ').slice(0, 8);
 words[words.length - 1] = words[words.length - 1].replace(/,$/, '');
 const PROMPT = 2;
 
-const TILE = { width: 42, height: 28, depth: 8, step: 47, w: 60 };
-const spot = (i: number) => (i - (words.length - 1) / 2) * TILE.step;
+/** The screen stands in front of the network and low enough not to cover it. */
+const SCREEN = { width: 270, height: 100, depth: 8, w: 60 };
 
 /** The network: columns of neurons, each joined to every neuron in the next column. */
 const NET = { w: -30, y: 170, gap: 34, radius: 11 };
@@ -65,10 +65,10 @@ const connections: Segment[] = LAYERS.slice(1).flatMap((_, i) =>
 	),
 );
 
-/** Words enter under the input layer; the next word comes down from the output layer. */
+/** Words go up from the screen to the input layer; the next word comes down from the output layer. */
 const lowest = (layer: number) => column(layer)[0];
 const feed = (layer: number): Point[] => [
-	at(lowest(layer).u, TILE.height, TILE.w),
+	at(lowest(layer).u * 0.85, SCREEN.height, SCREEN.w),
 	at(lowest(layer).u, lowest(layer).y - NET.radius, NET.w),
 ];
 const into = feed(0);
@@ -83,46 +83,32 @@ const signals = Array.from({ length: 9 }, (_, i) =>
 	}),
 );
 
-/** One arc from the newest token back to each earlier one; farther back arcs higher. */
-function arc(from: number, to: number): Segment[] {
-	const lift = 12 + (from - to) * 9;
-	const point = (i: number) => {
-		const t = i / 16;
-		return at(spot(from) + (spot(to) - spot(from)) * t, TILE.height + 2 + Math.sin(t * Math.PI) * lift, TILE.w);
-	};
-	return Array.from({ length: 16 }, (_, i): Segment => [point(i), point(i + 1)]);
-}
-
 export const network: FigureDef = {
-	/** In drawing order: the tokens, the neurons, then the way in and out. */
+	/** In drawing order: the screen, the neurons, then the way in and out. */
 	segments: [
-		...words.flatMap((_, i) => box(spot(i), 0, TILE.w, TILE.width, TILE.height, TILE.depth)),
+		...box(0, 0, SCREEN.w, SCREEN.width, SCREEN.height, SCREEN.depth),
 		...neurons.flatMap((n) => outline(n.u, n.y)),
 		[into[0], into[1]],
 		[out[0], out[1]],
 	],
 	thin: connections,
 	solids: [
-		...words.map((_, i) => slab(spot(i), 0, TILE.w, TILE.width, TILE.height, TILE.depth, 'a token')),
+		slab(0, 0, SCREEN.w, SCREEN.width, SCREEN.height, SCREEN.depth, 'the output screen'),
 		...neurons.map((n): Solid => ({ position: at(n.u, n.y, NET.w), sphere: NET.radius, material: 'node', part: n.name })),
 	],
 	neurons: neurons.map((n) => ({ position: at(n.u, n.y, NET.w), radius: NET.radius, layer: n.layer })),
 	sentence: {
 		prompt: PROMPT,
-		tokens: words.map((text, i) => ({
-			text,
-			position: at(spot(i), TILE.height / 2, TILE.w + TILE.depth / 2 + 0.5),
-			size: [TILE.width - 4, TILE.height - 4],
-			yaw: YAW,
-			// Arcs are only drawn for tokens the model writes.
-			attention: i < PROMPT ? [] : Array.from({ length: i }, (_, j) => arc(i, i - 1 - j)).flat(),
-		})),
+		words,
+		position: at(0, SCREEN.height / 2, SCREEN.w + SCREEN.depth / 2 + 0.5),
+		size: [SCREEN.width - 10, SCREEN.height - 10],
+		yaw: YAW,
 	},
 	hotspots: [],
 	packets: [into, ...signals, out, into, out].map((path, i) => ({ path, colour: i % 2 ? 'blue' : 'accent' })),
 	shape: 'dot',
 	lights: [],
-	// Roomy, so the ends of the sentence stay inside while the figure turns.
-	frame: { width: 430, height: 375 },
+	// Roomy, so the corners of the screen stay inside while the figure turns.
+	frame: { width: 380, height: 375 },
 	centre: 109,
 };

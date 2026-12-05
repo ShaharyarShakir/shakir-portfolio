@@ -25,10 +25,13 @@ export type Screen = {
 	slides: { src: string; name: string }[];
 };
 
-/** A line of words written one at a time. The first `prompt` words are there from the start. */
+/** Words written one at a time onto a screen facing +z before `yaw`. The first `prompt` are there from the start. */
 export type Sentence = {
 	prompt: number;
-	tokens: { text: string; position: Point; size: [number, number]; yaw: number; attention: Segment[] }[];
+	words: string[];
+	position: Point;
+	size: [number, number];
+	yaw: number;
 };
 
 /** A printed word facing +z before `yaw`. */
