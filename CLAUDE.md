@@ -20,7 +20,7 @@ reference before building a section. Placeholder data in the references is fake.
 - Fraunces (headings), IBM Plex Sans (body), IBM Plex Mono (labels, code), Reenie Beanie (short margin notes only).
 - One set of CSS variables, shared with the 3D materials. Accent used sparingly.
 - No neon terminal, purple/blue gradients, glassmorphism, glowing blobs, Inter/Space Grotesk/JetBrains Mono, emoji icons.
-- 3D figures have two styles, pencil and comic print (halftone, heavy ink, misregistration, on twos), with a switch; comic is the default. Own colours only, no film characters or artwork.
+- 3D figures have two styles, pencil and comic print (halftone, heavy ink, misregistration, on twos, short glitch tears that move but never flash), with a switch; comic is the default. Own colours only, no film characters or artwork.
 - Section spacing is deliberately tight and the cover is not forced to full height (Shaharyar, 2026-11-29).
 - 60fps, readable before 3D loads, reduced motion respected, WCAG AA in both themes.
 - Photo: `static/images/avatar-cutout.png` (transparent) over a theme token.
