@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { about } from '$lib/data/about';
 	import CoverName from './CoverName.svelte';
-	import Figure1 from './Figure1.svelte';
+	import CoverFigure from './CoverFigure.svelte';
 	import { entryNo } from './content';
 </script>
 
@@ -14,7 +14,7 @@
 		<p class="available"><span class="dot"></span> Open to {about.availability.toLowerCase()}</p>
 		<p class="hand">scroll to turn the page ↓</p>
 	</div>
-	<Figure1 cover />
+	<CoverFigure />
 </section>
 
 <style>
