@@ -44,6 +44,8 @@
 	let still = $state(false);
 	let ready = $state(false);
 	let noWebgl = $state(false);
+	/** Known as soon as the page runs, so the buttons hold their space while the 3D comes and goes. */
+	let webgl = $state(false);
 	let phase = $state('');
 	let part = $state<string | null>(null);
 	let run = $state(0);
@@ -69,6 +71,7 @@
 		let observer: IntersectionObserver | undefined;
 		let far: IntersectionObserver | undefined;
 		if (document.createElement('canvas').getContext('webgl2')) {
+			webgl = true;
 			let loading = false;
 			observer = new IntersectionObserver(
 				([entry]) => {
@@ -152,7 +155,7 @@
 			{#if !cover}<p class="muted">{caption}</p>{/if}
 			{#each keys as key}<p class="mono keys">{key}</p>{/each}
 		</div>
-		{#if Stage}
+		{#if webgl}
 			{#if !cover}<span class="mono phase" aria-hidden="true">{phase}</span>{/if}
 			{#if !still}<button class="btn" onclick={() => run++}>sketch again</button>{/if}
 			<button class="btn" onclick={toggleFigureStyle}>{comic ? 'simple pencil style' : 'comic style'}</button>
