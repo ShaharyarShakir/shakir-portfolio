@@ -15,4 +15,4 @@ export const contact = {
 };
 
 /** Used for canonical links, RSS and the sitemap. static/robots.txt repeats it. */
-export const SITE_URL = 'https://shaharyarshakir.dev';
+export const SITE_URL = 'https://portfolio.shaharyarshakir.workers.dev';

@@ -1,7 +1,7 @@
 # Shaharyar Shakir — Developer Portfolio
 
 <p align="left">
-  <a href="https://portfolio.shaharyarshakir.workers.dev/"><img src="https://img.shields.io/badge/Live_Demo-shaharyarshakir.dev-00C7B7?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live Demo" /></a>
+  <a href="https://portfolio.shaharyarshakir.workers.dev/"><img src="https://img.shields.io/badge/Live_Demo-portfolio.shaharyarshakir.workers.dev-00C7B7?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live Demo" /></a>
   <a href="https://svelte.dev/"><img src="https://img.shields.io/badge/SvelteKit_3-FF3E00?style=for-the-badge&logo=svelte&logoColor=white" alt="SvelteKit 3" /></a>
   <a href="https://threejs.org/"><img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" /></a>
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" /></a>
