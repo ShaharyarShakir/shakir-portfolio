@@ -4,6 +4,7 @@
 	import type { Anchor } from '$lib/3d/stack/StackScene.svelte';
 	import { stack } from '$lib/data/stack';
 	import Heading from './Heading.svelte';
+	import { figureStyle, loadFigureStyle, toggleFigureStyle } from './figureStyle.svelte';
 
 	/** The journey figure that goes with each layer. */
 	const figureOf: Record<string, number> = { systems: 1, 'full-stack': 2, web: 3, mobile: 3, ai: 4, mlops: 5, devops: 6 };
@@ -16,22 +17,19 @@
 	let frame: HTMLElement;
 	let visible = $state(false);
 	let still = $state(false);
-	let comic = $state(true);
 	let run = $state(0);
 	let landed = $state(0);
 	let pointer = $state({ x: 0, y: 0 });
 	const rows = $state<HTMLElement[]>([]);
+
+	const comic = $derived(figureStyle.comic);
 
 	onMount(() => {
 		const motion = matchMedia('(prefers-reduced-motion: reduce)');
 		const readMotion = () => (still = motion.matches);
 		readMotion();
 		motion.addEventListener('change', readMotion);
-		try {
-			comic = localStorage.getItem('figure-style') !== 'pencil';
-		} catch {
-			// Blocked storage: keep the default.
-		}
+		loadFigureStyle();
 
 		// Without WebGL the flat list below stays.
 		let observer: IntersectionObserver | undefined;
@@ -66,15 +64,6 @@
 			row.style.top = `${y}px`;
 			row.style.visibility = shown ? 'visible' : 'hidden';
 			row.style.setProperty('--leader', `${Math.max(0, row.offsetLeft - x - 4)}px`);
-		}
-	}
-
-	function restyle() {
-		comic = !comic;
-		try {
-			localStorage.setItem('figure-style', comic ? 'comic' : 'pencil');
-		} catch {
-			// Without storage the pick lasts until the page is left.
 		}
 	}
 
@@ -125,7 +114,7 @@
 						{landed === stack.length ? 'all 7 layers landed' : `building… ${landed}/${stack.length}`}
 					</span>
 					{#if !still}<button class="btn" onclick={() => (run++, (selected = -1))}>rebuild stack</button>{/if}
-					<button class="btn" aria-pressed={comic} onclick={restyle}>comic style</button>
+					<button class="btn" onclick={toggleFigureStyle}>{comic ? 'simple pencil style' : 'comic style'}</button>
 				</div>
 			{/if}
 		</div>
