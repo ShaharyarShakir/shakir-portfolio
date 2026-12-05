@@ -17,6 +17,8 @@
 		cover = false,
 		stamp = cover ? 'DEPLOYED' : '',
 		keys = [],
+		pinned = false,
+		turn = 0,
 	}: {
 		def: FigureDef;
 		number: number;
@@ -30,6 +32,10 @@
 		stamp?: string;
 		/** The words printed in the figure, repeated as text where they are too small to read. */
 		keys?: string[];
+		/** The journey's one canvas, whose figure changes with the scroll. */
+		pinned?: boolean;
+		/** Extra sideways tilt, driven by the scroll. */
+		turn?: number;
 	} = $props();
 
 	let Stage = $state.raw<Component<Record<string, unknown>>>();
@@ -101,6 +107,12 @@
 		};
 	});
 
+	// A hover label belongs to the figure it was read from.
+	$effect(() => {
+		void def;
+		part = null;
+	});
+
 	function move(event: PointerEvent) {
 		const box = frame.getBoundingClientRect();
 		cursor = { x: event.clientX - box.left, y: event.clientY - box.top };
@@ -113,7 +125,7 @@
 	}
 </script>
 
-<figure id={cover ? undefined : `fig-${number}`} class:cover class:comic>
+<figure id={cover || pinned ? undefined : `fig-${number}`} class:cover class:comic>
 	<div
 		class="plate"
 		bind:this={frame}
@@ -123,7 +135,7 @@
 		aria-label="Fig. {number}: {description}"
 	>
 		{#if Stage}
-			<Stage figure={def} visible={visible && ready} {still} {pointer} {run} {comic} onphase={(p: string) => (phase = p)} onpart={(p: string | null) => (part = p)} />
+			<Stage figure={def} visible={visible && ready} {still} pointer={{ x: pointer.x + turn, y: pointer.y }} {run} {comic} onphase={(p: string) => (phase = p)} onpart={(p: string | null) => (part = p)} />
 		{:else}
 			<div class="fallback">{@render fallback()}</div>
 		{/if}

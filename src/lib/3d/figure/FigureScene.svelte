@@ -2,7 +2,7 @@
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { interactivity } from '@threlte/extras';
 	import { onDestroy } from 'svelte';
-	import { BackSide, BoxGeometry, Color, Float32BufferAttribute, InstancedMesh, Mesh, MeshBasicMaterial, Object3D, SphereGeometry, SRGBColorSpace, Texture, TextureLoader, type PerspectiveCamera, type WebGLRenderer } from 'three';
+	import { BackSide, BoxGeometry, Color, Float32BufferAttribute, InstancedMesh, Mesh, MeshBasicMaterial, Object3D, SphereGeometry, SRGBColorSpace, Texture, TextureLoader, type PerspectiveCamera } from 'three';
 	import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 	import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 	import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
@@ -41,11 +41,11 @@
 	const COMPILE_AT = 3.9;
 	const RUNNING_AT = 5.1;
 
-	// A canvas draws one figure for its whole life.
+	// A scene draws one figure for its whole life.
 	// svelte-ignore state_referenced_locally
 	const def = figure;
 
-	const { size, invalidate, renderer } = useThrelte();
+	const { size, invalidate } = useThrelte();
 	interactivity();
 
 	const line = (wobble: number, width: number, segments = def.segments) => {
@@ -447,8 +447,6 @@
 		core?.geometry.dispose();
 		pulses.dispose();
 		rims.dispose();
-		// Hand the WebGL context back now, not when the canvas is garbage collected.
-		(renderer as WebGLRenderer).forceContextLoss();
 		for (const token of tokens) {
 			token.texture.dispose();
 			token.material.dispose();
