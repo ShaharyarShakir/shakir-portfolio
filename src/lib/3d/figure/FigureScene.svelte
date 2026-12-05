@@ -8,6 +8,7 @@
 	import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 	import { theme } from '$lib/notebook/theme.svelte';
 	import { screenMaterial } from './screen';
+	import { sentenceTexture, type Page } from './sentence';
 	import { solidMaterial } from './solid';
 	import { strokes } from './strokes';
 	import { tokenTexture } from './token';
@@ -88,22 +89,36 @@
 		return { ...screen, material, textures, shown: 0 };
 	});
 
-	/** Time to write one word, the share of it spent drawing arcs, and the rest before starting over. */
+	/** Time to write one word, the share of it spent paying attention, and the rest before starting over. */
 	const STEP = 1.2;
-	const ARCS = 0.55;
+	const LOOK = 0.55;
 	const REST = 3;
-	const prompt = def.sentence?.prompt ?? 0;
-	const tokens = (def.sentence?.tokens ?? []).map((token) => {
-		const { texture, paint: print } = tokenTexture(token.text, ...token.size);
-		const material = screenMaterial();
-		material.uniforms.uMap.value = material.uniforms.uNext.value = texture;
-		const geometry = token.attention.length ? new LineSegmentsGeometry().setPositions(strokes(token.attention, 0.5)) : null;
-		const stroke = new LineMaterial({ linewidth: 1.6, transparent: true });
-		const arcs = geometry ? new LineSegments2(geometry, stroke) : null;
-		return { ...token, texture, print, material, geometry, stroke, arcs, count: geometry?.attributes.instanceStart.count ?? 0 };
-	});
-	let words = $state.raw<boolean[]>([]);
-	let written = '';
+	/** The highlight fades in over this many repaints, not one every frame. */
+	const SHADES = 6;
+	const sentence = def.sentence;
+	const prompt = sentence?.prompt ?? 0;
+	const output = sentence
+		? { ...sentenceTexture(sentence.words, ...sentence.size), material: screenMaterial() }
+		: null;
+	if (output) output.material.uniforms.uMap.value = output.material.uniforms.uNext.value = output.texture;
+	let page: Page = { written: 0, attention: [] };
+	let sheet = { card: '', ink: '', accent: '' };
+	let printed = '';
+
+	/** An illustration, not a real model: nearer words and repeated ones get more. */
+	function lookAt(words: string[], next: number, strength: number) {
+		const bare = (word: string) => word.replace(/\W/g, '').toLowerCase();
+		return words.slice(0, next).map((word, i) => {
+			const weight = bare(word) === bare(words[next]) ? 1 : 1 / (next - i) ** 0.7;
+			return Math.round(weight * strength * SHADES) / SHADES;
+		});
+	}
+
+	function print() {
+		if (!output || !sheet.card) return;
+		output.paint(page, sheet);
+		invalidate();
+	}
 
 	const labels = (def.labels ?? []).map((item) => {
 		const { texture, paint: print } = tokenTexture(item.text, ...item.size);
@@ -280,31 +295,28 @@
 			screen.shown = turn % length;
 		}
 
-		if (tokens.length) {
-			const writes = tokens.length - prompt;
+		if (sentence && output) {
+			output.material.uniforms.uSweep.value = sweep;
+			const writes = sentence.words.length - prompt;
 			const since = still ? writes * STEP : Math.max(0, pose - RUNNING_AT) % (writes * STEP + REST);
 			const turn = Math.min(writes, Math.floor(since / STEP));
-			const drawn = turn < writes ? (since / STEP - turn) / ARCS : 1;
-			// The word being worked out gets its arcs first, then appears.
-			const newest = turn < writes && drawn >= 1 ? turn : turn - 1;
-			const arcsOf = prompt + Math.min(turn, writes - 1);
-			const shown = tokens.map((_, i) => compiled === 1 && i <= prompt + newest);
-			for (const [i, token] of tokens.entries()) {
-				token.material.uniforms.uSweep.value = sweep;
-				if (!token.arcs || !token.geometry) continue;
-				token.arcs.visible = compiled === 1 && i === arcsOf;
-				token.geometry.instanceCount = Math.ceil(token.count * Math.min(1, still ? 1 : drawn));
-			}
+			const drawn = turn < writes ? (since / STEP - turn) / LOOK : 1;
+			// The model looks back at earlier words first, then the new one appears.
+			const written = compiled === 1 ? prompt + (turn < writes && drawn >= 1 ? turn + 1 : turn) : 0;
+			const next = prompt + Math.min(turn, writes - 1);
+			const strength = compiled < 1 ? 0 : still ? 1 : Math.min(1, drawn);
+			const attention = lookAt(sentence.words, next, strength);
 			// The signal crosses the network, column by column, before the word lands.
 			if (neurons.length) {
 				const wave = compiled === 1 && turn < writes && !still ? Math.floor(drawn * columns) : -1;
 				fire(still ? columns - 1 : wave, turn);
 				fired.visible = compiled === 1;
 			}
-			const key = shown.join();
-			if (key !== written) {
-				written = key;
-				words = shown;
+			const key = `${written} ${attention.join()}`;
+			if (key !== printed) {
+				printed = key;
+				page = { written, attention };
+				print();
 			}
 		}
 
@@ -373,8 +385,7 @@
 
 	$effect(() => {
 		clean.material.linewidth = comic ? 3 : 1.4;
-		for (const token of tokens) token.stroke.linewidth = comic ? 2.8 : 1.6;
-		for (const material of [...materials, ...[...screens, ...tokens, ...labels].map((item) => item.material)]) {
+		for (const material of [...materials, ...[...screens, ...labels, ...(output ? [output] : [])].map((item) => item.material)]) {
 			material.uniforms.uComic.value = comic ? 1 : 0;
 			material.uniforms.uCell.value = 7 * Math.min(devicePixelRatio, 2);
 		}
@@ -416,14 +427,15 @@
 		for (const screen of screens) screen.material.uniforms.uEdge.value = colours.accent;
 		const css = (name: string) => styles.getPropertyValue(name).trim();
 		const [card, ink] = [css('--card'), css('--ink')];
-		const print = () => {
-			for (const item of [...tokens, ...labels]) item.print(card, ink);
+		sheet = { card, ink, accent: css('--accent') };
+		const stamp = () => {
+			for (const item of labels) item.print(card, ink);
+			print();
 			invalidate();
 		};
-		for (const token of tokens) token.stroke.color = colours.accent;
-		print();
+		stamp();
 		// The web font may land after the first print.
-		if (tokens.length || labels.length) void document.fonts.load("500 16px 'IBM Plex Mono'").then(print);
+		if (output || labels.length) void document.fonts.load("500 16px 'IBM Plex Mono'").then(stamp);
 	});
 
 	onDestroy(() => {
@@ -447,12 +459,8 @@
 		core?.geometry.dispose();
 		pulses.dispose();
 		rims.dispose();
-		for (const token of tokens) {
-			token.texture.dispose();
-			token.material.dispose();
-			token.geometry?.dispose();
-			token.stroke.dispose();
-		}
+		output?.texture.dispose();
+		output?.material.dispose();
 		for (const screen of screens) {
 			screen.material.dispose();
 			for (const texture of screen.textures) texture.dispose();
@@ -527,12 +535,11 @@
 			<T is={pods} {...part('a pod')} />
 		{/if}
 
-		{#each tokens as token, i}
-			<T.Mesh position={token.position} rotation.y={token.yaw} material={token.material} visible={words[i] ?? false} {...part(`token ${i + 1}: ${token.text}`)}>
-				<T.PlaneGeometry args={token.size} />
+		{#if sentence && output}
+			<T.Mesh position={sentence.position} rotation.y={sentence.yaw} material={output.material} {...part('the output screen')}>
+				<T.PlaneGeometry args={sentence.size} />
 			</T.Mesh>
-			{#if token.arcs}<T is={token.arcs} />{/if}
-		{/each}
+		{/if}
 
 		{#each def.hotspots as spot}
 			<T.Mesh position={spot.position} {...part(spot.part)}>
