@@ -25,6 +25,7 @@ The site is still being built, one feature at a time. Content that isn't ready y
 | --- | --- |
 | Framework | SvelteKit 2, Svelte 5, TypeScript |
 | 3D | Three.js through Threlte |
+| Scrolling | Lenis and GSAP ScrollTrigger |
 | Styling | Tailwind CSS 4 and one set of CSS variables, shared with the 3D materials |
 | Hosting | Cloudflare Workers, with prerendered pages |
 | Tooling | Bun, ESLint, svelte-check, Husky, GitHub Actions |

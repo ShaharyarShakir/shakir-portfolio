@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import Footer from '$lib/notebook/Footer.svelte';
 	import Loader from '$lib/notebook/Loader.svelte';
 	import Header from '$lib/notebook/Header.svelte';
 	import Palette from '$lib/notebook/Palette.svelte';
+	import { smoothScroll } from '$lib/notebook/scroll';
 	import Tldr from '$lib/notebook/Tldr.svelte';
 	import { site } from '$lib/notebook/site.svelte';
 	import { theme } from '$lib/notebook/theme.svelte';
@@ -12,10 +13,20 @@
 
 	let { children } = $props();
 
+	let scroll: ReturnType<typeof smoothScroll> | undefined;
+
 	onMount(() => {
 		if (new URLSearchParams(location.search).get('mode') === 'tldr') site.tldr = true;
-		return theme.init();
+		scroll = smoothScroll();
+		const stopTheme = theme.init();
+		return () => {
+			scroll?.destroy();
+			stopTheme?.();
+		};
 	});
+
+	// Covers jumps that are not clicks on links, such as the scratchpad's `goto`.
+	beforeNavigate(() => scroll?.halt());
 
 	// A reload of the home page starts at the cover, so its animations are seen again.
 	afterNavigate(({ type, to }) => {

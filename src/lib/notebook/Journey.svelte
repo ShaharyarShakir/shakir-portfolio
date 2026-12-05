@@ -9,6 +9,7 @@
 	import Figure6, { figure as devops } from './Figure6.svelte';
 	import Figure7, { figure as whole } from './Figure7.svelte';
 	import Heading from './Heading.svelte';
+	import { loadScrollTrigger } from './scroll';
 	import Wire from './Wire.svelte';
 
 	const figures = [systems, fullStack, webMobile, ai, mlops, devops, whole];
@@ -16,6 +17,8 @@
 	const ROOM = '(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)';
 	/** How long the scroll must rest on a figure before it is drawn, so passing ones are skipped. */
 	const SETTLE = 150;
+	/** How long, in seconds, the journey takes to catch up with the scroll. */
+	const SCRUB = 0.4;
 
 	/** The stacked figures render first, and stay where pinning does not suit. */
 	let pinned = $state(false);
@@ -27,15 +30,23 @@
 	/** How far through its stretch of scroll, from 0 to 1. */
 	let within = $state(0.5);
 
-	function read() {
-		if (!track || !stage) return;
-		const box = track.getBoundingClientRect();
-		const step = (box.height - stage.offsetHeight) / figures.length;
-		if (step <= 0) return;
-		const top = parseFloat(getComputedStyle(stage).top) || 0;
-		const steps = Math.min(figures.length - 0.001, Math.max(0, (top - box.top) / step));
+	/** Set once ScrollTrigger has taken over from the plain scroll listener. */
+	let scrubbed = false;
+
+	/** The length of scroll that the stage stays pinned for. */
+	const length = () => (track && stage ? track.offsetHeight - stage.offsetHeight : 0);
+	const header = () => (stage && parseFloat(getComputedStyle(stage).top)) || 0;
+
+	/** `progress` is how far through the whole journey, from 0 to 1. */
+	function place(progress: number) {
+		const steps = Math.min(figures.length - 0.001, Math.max(0, progress * figures.length));
 		at = Math.floor(steps);
 		within = steps - at;
+	}
+
+	function read() {
+		if (scrubbed || !track || length() <= 0) return;
+		place((header() - track.getBoundingClientRect().top) / length());
 	}
 
 	$effect(() => {
@@ -45,7 +56,41 @@
 	});
 
 	$effect(() => {
-		if (pinned && track) read();
+		if (!pinned || !track || !stage) return;
+		const trigger = track;
+		read();
+		let gone = false;
+		let stop: (() => void) | undefined;
+		// If this fails to load, the scroll listener carries on unsmoothed.
+		loadScrollTrigger().then(({ gsap, ScrollTrigger }) => {
+			if (gone) return;
+			const journey = { progress: 0 };
+			const tween = gsap.to(journey, {
+				progress: 1,
+				ease: 'none',
+				onUpdate: () => place(journey.progress),
+				scrollTrigger: { trigger, start: () => `top ${header()}px`, end: () => `+=${length()}`, scrub: SCRUB, invalidateOnRefresh: true },
+			});
+			scrubbed = true;
+			// Content above can change height without the window resizing, which moves the journey.
+			let timer: ReturnType<typeof setTimeout>;
+			const resized = new ResizeObserver(() => {
+				clearTimeout(timer);
+				timer = setTimeout(() => ScrollTrigger.refresh(), 200);
+			});
+			resized.observe(document.body);
+			stop = () => {
+				clearTimeout(timer);
+				resized.disconnect();
+				tween.scrollTrigger?.kill();
+				tween.kill();
+				scrubbed = false;
+			};
+		});
+		return () => {
+			gone = true;
+			stop?.();
+		};
 	});
 
 	onMount(() => {
