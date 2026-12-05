@@ -15,7 +15,7 @@
 	import Scratchpad from '$lib/notebook/Scratchpad.svelte';
 	import Stack from '$lib/notebook/Stack.svelte';
 	import { getAllPosts } from '$lib/utils/blog';
-	import SEO from '../components/SEO.svelte';
+	import SEO from '$lib/notebook/SEO.svelte';
 
 	const latest = getAllPosts().slice(0, 3);
 	const jsonLd = {

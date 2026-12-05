@@ -2,7 +2,7 @@
 	import { SITE_URL } from '$lib/data/contact';
 	import NoteList from '$lib/notebook/NoteList.svelte';
 	import { getAllPosts } from '$lib/utils/blog';
-	import SEO from '../../components/SEO.svelte';
+	import SEO from '$lib/notebook/SEO.svelte';
 
 	const posts = getAllPosts();
 	const topicOf = (slug: string) => slug.split('-')[0];
