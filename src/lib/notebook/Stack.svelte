@@ -17,6 +17,8 @@
 	let frame: HTMLElement;
 	let visible = $state(false);
 	let still = $state(false);
+	/** Known as soon as the page runs, so the buttons hold their space before the tower loads. */
+	let webgl = $state(false);
 	let run = $state(0);
 	let landed = $state(0);
 	let pointer = $state({ x: 0, y: 0 });
@@ -34,6 +36,7 @@
 		// Without WebGL the flat list below stays.
 		let observer: IntersectionObserver | undefined;
 		if (document.createElement('canvas').getContext('webgl2')) {
+			webgl = true;
 			let loading = false;
 			observer = new IntersectionObserver(
 				([entry]) => {
@@ -108,7 +111,7 @@
 					{/each}
 				</ol>
 			</div>
-			{#if Stage}
+			{#if webgl}
 				<div class="controls">
 					<span class="mono status" aria-hidden="true">
 						{landed === stack.length ? 'all 7 layers landed' : `building… ${landed}/${stack.length}`}
