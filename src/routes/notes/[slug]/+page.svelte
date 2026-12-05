@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { SITE_URL } from '$lib/data/contact';
 	import { formatDate } from '$lib/notebook/content';
-	import SEO from '../../../components/SEO.svelte';
+	import SEO from '$lib/notebook/SEO.svelte';
 
 	let { data } = $props();
 	const post = $derived(data.post);

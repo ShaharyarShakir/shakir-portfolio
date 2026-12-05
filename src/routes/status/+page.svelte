@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { SITE_URL } from '$lib/data/contact';
 	/* global __BUILD_TIME__, __COMMIT__ */
-	import SEO from '../../components/SEO.svelte';
+	import SEO from '$lib/notebook/SEO.svelte';
 
 	const rows = [
 		['build time', __BUILD_TIME__],

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { SITE_URL } from '$lib/data/contact';
 	import Projects from '$lib/notebook/Projects.svelte';
-	import SEO from '../../components/SEO.svelte';
+	import SEO from '$lib/notebook/SEO.svelte';
 </script>
 
 <SEO title="Projects" description="Projects built by Shaharyar Shakir." canonicalUrl="{SITE_URL}/projects" />

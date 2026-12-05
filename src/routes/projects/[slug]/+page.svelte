@@ -2,7 +2,7 @@
 	import { SITE_URL } from '$lib/data/contact';
 	import { layerLabel } from '$lib/notebook/content';
 	import Sketch from '$lib/notebook/Sketch.svelte';
-	import SEO from '../../../components/SEO.svelte';
+	import SEO from '$lib/notebook/SEO.svelte';
 
 	let { data } = $props();
 	const p = $derived(data.project);
