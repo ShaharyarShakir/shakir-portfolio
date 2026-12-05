@@ -1,18 +1,16 @@
 <script lang="ts">
-	import { chip } from '$lib/3d/fig1/geometry';
-	import Chip from './Chip.svelte';
+	import { kernel } from '$lib/3d/systems/geometry';
 	import Figure from './Figure.svelte';
-
-	let { cover = false }: { cover?: boolean } = $props();
+	import Wire from './Wire.svelte';
 </script>
 
 <Figure
-	def={chip}
+	def={kernel}
 	number={1}
-	name={cover ? 'the chip' : 'systems'}
-	caption="A CPU chip, with data pulsing along its traces."
-	label="a CPU chip on a circuit board, with data flowing in and out along its traces."
-	{cover}
+	name="systems"
+	caption="A kernel passing requests from programs down to the hardware."
+	label="three programs calling a kernel, which has a scheduler, paging and drivers, above the processor, memory and disk."
+	keys={['programs: shell · editor · server', 'kernel: scheduler · paging · drivers', 'hardware: cpu · memory · disk']}
 >
-	{#snippet fallback()}<Chip />{/snippet}
+	{#snippet fallback()}<Wire def={kernel} />{/snippet}
 </Figure>
