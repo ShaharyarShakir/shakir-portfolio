@@ -38,7 +38,7 @@
 			return;
 		}
 		status = 'sending';
-		const result = await sendContactMessage({ ...form });
+		const result = await sendContactMessage({ ...form, website: trap });
 		if (result.success) {
 			lastSent = Date.now();
 			status = 'sent';
