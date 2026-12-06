@@ -2,6 +2,7 @@
 	import { contact } from '$lib/data/contact';
 	import { layerLabel, type Entry } from './content';
 	import Sketch from './Sketch.svelte';
+	import SpiralRings from './SpiralRings.svelte';
 
 	/** `single` is the phone version: one page at a time, rings down the left edge. */
 	let { entries, single = false }: { entries: Entry[]; single?: boolean } = $props();
@@ -9,7 +10,9 @@
 	/** Spread 0 shows entry 1. Turning leaf k shows entry k + 2; the last turn shows the end page. */
 	let at = $state(0);
 	const total = $derived(entries.length);
-	const RINGS = $derived(single ? 15 : 17);
+	const RINGS = $derived(single ? 15 : 16);
+	/** A little taller than the pages, so the last ring is not cut off. */
+	const RING_H = $derived(RINGS * 36 + 14);
 	/** Turns available: one per spread, or one per page on a phone. */
 	const last = $derived(single ? total * 2 : total);
 	const entryAt = $derived(Math.min(total - 1, single ? Math.floor(at / 2) : at));
@@ -17,11 +20,18 @@
 	const go = (to: number) => (at = Math.max(0, Math.min(last, to)));
 	const heading = $derived(at < last ? `Entry ${entries[entryAt].no}, ${entries[entryAt].title}` : 'End of the book');
 
+	let book: HTMLElement;
+
+	/** Arrow keys turn the page while focus is inside the book or its controls. */
 	function onkeydown(e: KeyboardEvent) {
+		const focus = document.activeElement;
+		if (!focus || !(book.contains(focus) || book.nextElementSibling?.contains(focus))) return;
 		if (e.key === 'ArrowRight') go(at + 1);
 		else if (e.key === 'ArrowLeft') go(at - 1);
 	}
 </script>
+
+<svelte:window {onkeydown} />
 
 {#snippet left(entry: Entry, page: number)}
 	<div class="page l">
@@ -64,7 +74,7 @@
 	</div>
 {/snippet}
 
-<div class="book" class:single role="group" aria-roledescription="sketchbook" aria-label="Projects, one entry per page" {onkeydown}>
+<div class="book" class:single role="group" aria-roledescription="sketchbook" aria-label="Projects, one entry per page" bind:this={book}>
 	{#if single}
 		<div class="base right" inert={at < last}>{@render endPage()}</div>
 		{#each { length: total * 2 } as _, j}
@@ -90,18 +100,12 @@
 		{/each}
 	{/if}
 
-	<div class="rings" aria-hidden="true">
-		{#each { length: RINGS } as _}
-			<svg viewBox="0 0 52 36" width="52" height="36">
-				<path class="shade" d="M7 29 C 8 8, 44 8, 45 29" />
-				<path class="wire" d="M7 29 C 8 8, 44 8, 45 29" />
-				<path class="sheen" d="M9 27 C 11 11, 41 11, 43 27" />
-				<path class="glint" d="M15 17 C 21 12.5, 31 12.5, 37 17" />
-				<circle cx="7" cy="29" r="3.4" />
-				<circle cx="45" cy="29" r="3.4" />
-			</svg>
-		{/each}
-	</div>
+	{#if single}
+		<div class="rings single-rings"><SpiralRings count={RINGS} width={100} height={RING_H} x={17} /></div>
+	{:else}
+		<div class="spine" aria-hidden="true"></div>
+		<div class="rings"><SpiralRings count={RINGS} width={120} height={RING_H} /></div>
+	{/if}
 </div>
 
 <div class="controls">
@@ -112,7 +116,7 @@
 
 <style>
 	.book {
-		--page-h: 612px; /* 17 rings, 36px apart */
+		--page-h: 576px; /* 16 rings, 36px apart */
 		position: relative;
 		height: var(--page-h);
 		max-width: 1040px;
@@ -123,7 +127,7 @@
 	.leaf {
 		position: absolute;
 		top: 0;
-		width: 50%;
+		width: calc(50% - 14px);
 		height: 100%;
 	}
 	.base.left {
@@ -131,10 +135,11 @@
 	}
 	.base.right,
 	.leaf {
-		left: 50%;
+		left: calc(50% + 14px);
 	}
 	.leaf {
-		transform-origin: left center;
+		/* Turn about the middle of the gutter, where the rings are. */
+		transform-origin: -14px center;
 		transform-style: preserve-3d;
 		transition:
 			transform 0.9s cubic-bezier(0.45, 0.05, 0.25, 1),
@@ -165,12 +170,12 @@
 		border: 1px solid var(--grid);
 	}
 	.page.l {
-		padding-right: 52px;
+		padding-right: 40px;
 		border-radius: 6px 0 0 6px;
 		background-image: linear-gradient(to left, color-mix(in srgb, var(--ink) 7%, transparent), transparent 56px);
 	}
 	.page.r {
-		padding-left: 52px;
+		padding-left: 40px;
 		border-radius: 0 6px 6px 0;
 		background-image: linear-gradient(to right, color-mix(in srgb, var(--ink) 7%, transparent), transparent 56px);
 	}
@@ -184,10 +189,10 @@
 		background: radial-gradient(circle at 13px 29px, color-mix(in srgb, var(--ink) 22%, var(--card)) 0 5px, var(--grid) 5px 6px, transparent 6px) 0 0 / 26px 36px repeat-y;
 	}
 	.l::before {
-		right: 6px;
+		right: -3px;
 	}
 	.r::before {
-		left: 6px;
+		left: -3px;
 	}
 	.num {
 		position: absolute;
@@ -223,46 +228,23 @@
 		color: var(--accent);
 	}
 
-	/* The spiral: one wire coil per hole pair, arching over the gutter into the holes. */
+	/* The rings sit over a visible gutter, so each loop shows whole. */
 	.rings {
 		position: absolute;
 		z-index: 1000;
 		top: 0;
+		left: calc(50% - 60px);
+	}
+	.single-rings {
+		left: -72px;
+	}
+	.spine {
+		position: absolute;
+		top: 0;
 		bottom: 0;
-		left: calc(50% - 26px);
-		width: 52px;
-		pointer-events: none;
-	}
-	.rings svg {
-		display: block;
-		overflow: visible;
-	}
-	.rings path {
-		fill: none;
-		stroke-linecap: round;
-	}
-	.shade {
-		stroke: var(--ink);
-		stroke-width: 5;
-		opacity: 0.22;
-		transform: translateY(3px);
-	}
-	.wire {
-		stroke: var(--graphite);
-		stroke-width: 4.8;
-	}
-	.sheen {
-		stroke: color-mix(in srgb, var(--graphite) 45%, var(--paper));
-		stroke-width: 2.4;
-	}
-	.glint {
-		stroke: var(--paper);
-		stroke-width: 0.9;
-		opacity: 0.85;
-	}
-	.rings circle {
-		fill: var(--ink);
-		opacity: 0.55;
+		left: calc(50% - 14px);
+		width: 28px;
+		background: linear-gradient(to right, color-mix(in srgb, var(--ink) 30%, var(--paper)), color-mix(in srgb, var(--ink) 44%, var(--paper)) 50%, color-mix(in srgb, var(--ink) 30%, var(--paper)));
 	}
 
 	/* Phone: one page wide, spine on the left. */
@@ -272,12 +254,15 @@
 		margin-inline: auto;
 		width: calc(100% - 36px);
 		left: 12px;
-		overflow-x: clip;
 	}
 	.single .base,
 	.single .leaf {
 		left: 0;
 		width: 100%;
+		transform-origin: left center;
+	}
+	.single .page::before {
+		left: 6px;
 	}
 	.single .page.l,
 	.single .page.r {
@@ -299,9 +284,6 @@
 	}
 	.single img {
 		aspect-ratio: 2 / 1;
-	}
-	.single .rings {
-		left: -26px;
 	}
 
 	.controls {
