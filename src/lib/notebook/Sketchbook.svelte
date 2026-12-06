@@ -10,9 +10,9 @@
 	/** Spread 0 shows entry 1. Turning leaf k shows entry k + 2; the last turn shows the end page. */
 	let at = $state(0);
 	const total = $derived(entries.length);
-	const RINGS = $derived(single ? 15 : 16);
+	const RINGS = $derived(single ? 19 : 20);
 	/** A little taller than the pages, so the last ring is not cut off. */
-	const RING_H = $derived(RINGS * 36 + 14);
+	const RING_H = $derived(22 * 2 + 28 * (RINGS - 1) + 14);
 	/** Turns available: one per spread, or one per page on a phone. */
 	const last = $derived(single ? total * 2 : total);
 	const entryAt = $derived(Math.min(total - 1, single ? Math.floor(at / 2) : at));
@@ -116,7 +116,7 @@
 
 <style>
 	.book {
-		--page-h: 576px; /* 16 rings, 36px apart */
+		--page-h: 576px; /* 20 rings, 28px apart */
 		position: relative;
 		height: var(--page-h);
 		max-width: 1040px;
@@ -186,7 +186,7 @@
 		top: 0;
 		bottom: 0;
 		width: 26px;
-		background: radial-gradient(circle at 13px 29px, color-mix(in srgb, var(--ink) 22%, var(--card)) 0 5px, var(--grid) 5px 6px, transparent 6px) 0 0 / 26px 36px repeat-y;
+		background: radial-gradient(circle at 13px 22px, color-mix(in srgb, var(--ink) 22%, var(--card)) 0 5px, var(--grid) 5px 6px, transparent 6px) 0 0 / 26px 28px repeat-y;
 	}
 	.l::before {
 		right: -3px;
@@ -249,7 +249,7 @@
 
 	/* Phone: one page wide, spine on the left. */
 	.single {
-		--page-h: 540px; /* 15 rings */
+		--page-h: 548px; /* 19 rings */
 		max-width: 460px;
 		margin-inline: auto;
 		width: calc(100% - 36px);
