@@ -2,6 +2,7 @@
 	import { stack } from '$lib/data/stack';
 	import { entries, layerLabel } from './content';
 	import ProjectCard from './ProjectCard.svelte';
+	import Sketchbook from './Sketchbook.svelte';
 
 	const PAGE = 6;
 	let filter = $state('all');
@@ -21,23 +22,43 @@
 		<button class="btn" aria-pressed={filter === l.id} onclick={() => show(l.id)}>{layerLabel(l.id)}</button>
 	{/each}
 </div>
-<div class="grid-cards">
+{#key filter}
+	{#if shown.length}
+		<div class="book-only"><Sketchbook entries={shown} /></div>
+		<div class="phone-only"><Sketchbook entries={shown} single /></div>
+	{/if}
+{/key}
+<div class="grid-cards cards-only">
 	{#each shown as entry, i (entry.slug)}
 		<div class="slot" class:later={i >= limit}><ProjectCard {entry} /></div>
 	{/each}
 </div>
 {#if limit < shown.length}
-	<p class="more">
+	<p class="more cards-only">
 		<button class="btn primary" onclick={() => (limit += PAGE)}>load more ↓</button>
 		<span class="mono" aria-live="polite">showing {limit} of {shown.length}</span>
 	</p>
 {/if}
 
 <svelte:head>
-	<noscript><style>.grid-cards > .later { display: contents !important; }</style></noscript>
+	<noscript><style>.cards-only { display: grid !important; } .book-only, .phone-only { display: none !important; } .grid-cards > .later { display: contents !important; }</style></noscript>
 </svelte:head>
 
 <style>
+	/* The two-page book needs room; phones get a one-page book. The card grid is for readers without JavaScript. */
+	@media (max-width: 859px) {
+		.book-only {
+			display: none;
+		}
+	}
+	@media (min-width: 860px) {
+		.phone-only {
+			display: none;
+		}
+	}
+	.cards-only {
+		display: none !important;
+	}
 	.slot {
 		display: contents;
 	}
