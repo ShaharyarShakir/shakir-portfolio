@@ -16,7 +16,7 @@
 	/** Screens that can hold a whole figure under the header, for people who allow motion. */
 	const ROOM = '(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)';
 	/** How long the scroll must rest on a figure before it is drawn, so passing ones are skipped. */
-	const SETTLE = 150;
+	const SETTLE = 60;
 	/** How long, in seconds, the journey takes to catch up with the scroll. */
 	const SCRUB = 0.4;
 
@@ -29,6 +29,8 @@
 	let shown = $state(0);
 	/** How far through its stretch of scroll, from 0 to 1. */
 	let within = $state(0.5);
+	/** After the first figure, the ones reached by scrolling sketch faster. */
+	let moved = $state(false);
 
 	/** Set once ScrollTrigger has taken over from the plain scroll listener. */
 	let scrubbed = false;
@@ -54,8 +56,26 @@
 
 	$effect(() => {
 		const next = at;
-		const timer = setTimeout(() => (shown = next), SETTLE);
+		const timer = setTimeout(() => {
+			if (next !== untrack(() => shown)) moved = true;
+			shown = next;
+		}, SETTLE);
 		return () => clearTimeout(timer);
+	});
+
+	// The screenshots either side are fetched early, so a figure is not left waiting for them.
+	const warmed: Record<string, boolean> = {};
+	$effect(() => {
+		if (!pinned) return;
+		for (const figure of [figures[at - 1], figures[at + 1]]) {
+			for (const { slides } of figure?.def.screens ?? []) {
+				for (const { src } of slides) {
+					if (warmed[src]) continue;
+					warmed[src] = true;
+					new Image().src = src;
+				}
+			}
+		}
 	});
 
 	$effect(() => {
@@ -123,7 +143,7 @@
 						</a>
 					{/each}
 				</nav>
-				<Figure {...figures[shown]} pinned turn={(within - 0.5) * 0.3}>
+				<Figure {...figures[shown]} pinned quick={moved} turn={(within - 0.5) * 0.3}>
 					{#snippet fallback()}<Wire def={figures[shown].def} />{/snippet}
 				</Figure>
 			</div>
