@@ -19,6 +19,7 @@
 		keys = [],
 		pinned = false,
 		turn = 0,
+		quick = false,
 	}: {
 		def: FigureDef;
 		number: number;
@@ -36,6 +37,8 @@
 		pinned?: boolean;
 		/** Extra sideways tilt, driven by the scroll. */
 		turn?: number;
+		/** Arrived at by scrolling the journey, so it sketches faster. */
+		quick?: boolean;
 	} = $props();
 
 	let Stage = $state.raw<Component<Record<string, unknown>>>();
@@ -138,7 +141,7 @@
 		aria-label="Fig. {number}: {description}"
 	>
 		{#if Stage}
-			<Stage figure={def} visible={visible && ready} {still} pointer={{ x: pointer.x + turn, y: pointer.y }} {run} {comic} onphase={(p: string) => (phase = p)} onpart={(p: string | null) => (part = p)} />
+			<Stage figure={def} visible={visible && ready} {still} pointer={{ x: pointer.x + turn, y: pointer.y }} {run} {comic} {quick} onphase={(p: string) => (phase = p)} onpart={(p: string | null) => (part = p)} />
 		{:else}
 			<div class="fallback">{@render fallback()}</div>
 		{/if}

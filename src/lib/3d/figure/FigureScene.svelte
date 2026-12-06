@@ -23,6 +23,7 @@
 		onphase,
 		onpart,
 		comic,
+		quick = false,
 	}: {
 		figure: FigureDef;
 		visible: boolean;
@@ -36,11 +37,19 @@
 		onpart: (part: string | null) => void;
 		/** Comic print style: halftone, heavy ink, misregistered colour, posed at 12 a second. */
 		comic: boolean;
+		/** Arrived at by scrolling the journey: sketch and compile faster, then run at normal speed. */
+		quick?: boolean;
 	} = $props();
 
 	const DRAWN = 3.6;
 	const COMPILE_AT = 3.9;
 	const RUNNING_AT = 5.1;
+	/** How much faster a `quick` figure gets to running: about two seconds instead of five. */
+	const PACE = 2.5;
+	// "sketch again" is asked for, so it gets the full slow drawing.
+	// svelte-ignore state_referenced_locally
+	let fast = quick;
+	let restarted = false;
 
 	// A scene draws one figure for its whole life.
 	// svelte-ignore state_referenced_locally
@@ -368,7 +377,7 @@
 
 	useTask(
 		(delta) => {
-			time += Math.min(delta, 0.05);
+			time += Math.min(delta, 0.05) * (fast && time < RUNNING_AT ? PACE : 1);
 			tilt.x += (pointer.x - tilt.x) * 0.06;
 			tilt.y += (pointer.y - tilt.y) * 0.06;
 			paint();
@@ -378,6 +387,8 @@
 
 	$effect(() => {
 		void run;
+		if (restarted) fast = false;
+		restarted = true;
 		time = still ? RUNNING_AT + 1 : 0;
 		paint();
 		invalidate();
