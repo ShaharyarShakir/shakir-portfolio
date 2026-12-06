@@ -23,7 +23,10 @@
 	{/each}
 </div>
 {#key filter}
-	{#if shown.length}<div class="book-only"><Sketchbook entries={shown} /></div>{/if}
+	{#if shown.length}
+		<div class="book-only"><Sketchbook entries={shown} /></div>
+		<div class="phone-only"><Sketchbook entries={shown} single /></div>
+	{/if}
 {/key}
 <div class="grid-cards cards-only">
 	{#each shown as entry, i (entry.slug)}
@@ -38,20 +41,23 @@
 {/if}
 
 <svelte:head>
-	<noscript><style>.grid-cards > .later { display: contents !important; }</style></noscript>
+	<noscript><style>.cards-only { display: grid !important; } .book-only, .phone-only { display: none !important; } .grid-cards > .later { display: contents !important; }</style></noscript>
 </svelte:head>
 
 <style>
-	/* The sketchbook needs two pages side by side; narrow screens keep the card grid. */
+	/* The two-page book needs room; phones get a one-page book. The card grid is for readers without JavaScript. */
 	@media (max-width: 859px) {
 		.book-only {
 			display: none;
 		}
 	}
 	@media (min-width: 860px) {
-		.cards-only {
-			display: none !important;
+		.phone-only {
+			display: none;
 		}
+	}
+	.cards-only {
+		display: none !important;
 	}
 	.slot {
 		display: contents;

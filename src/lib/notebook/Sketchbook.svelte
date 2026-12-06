@@ -3,15 +3,19 @@
 	import { layerLabel, type Entry } from './content';
 	import Sketch from './Sketch.svelte';
 
-	let { entries }: { entries: Entry[] } = $props();
+	/** `single` is the phone version: one page at a time, rings down the left edge. */
+	let { entries, single = false }: { entries: Entry[]; single?: boolean } = $props();
 
 	/** Spread 0 shows entry 1. Turning leaf k shows entry k + 2; the last turn shows the end page. */
 	let at = $state(0);
 	const total = $derived(entries.length);
-	const RINGS = 17;
+	const RINGS = $derived(single ? 15 : 17);
+	/** Turns available: one per spread, or one per page on a phone. */
+	const last = $derived(single ? total * 2 : total);
+	const entryAt = $derived(Math.min(total - 1, single ? Math.floor(at / 2) : at));
 
-	const go = (to: number) => (at = Math.max(0, Math.min(total, to)));
-	const heading = $derived(at < total ? `Entry ${entries[at].no}, ${entries[at].title}` : 'End of the book');
+	const go = (to: number) => (at = Math.max(0, Math.min(last, to)));
+	const heading = $derived(at < last ? `Entry ${entries[entryAt].no}, ${entries[entryAt].title}` : 'End of the book');
 
 	function onkeydown(e: KeyboardEvent) {
 		if (e.key === 'ArrowRight') go(at + 1);
@@ -52,34 +56,47 @@
 	</div>
 {/snippet}
 
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<div class="book" role="group" aria-roledescription="sketchbook" aria-label="Projects, one entry per page" {onkeydown}>
-	<div class="base left" inert={at > 0}>{@render left(entries[0], 1)}</div>
-	<div class="base right" inert={at < total}>
-		<div class="page r end">
-			<span class="mono">end of the book</span>
-			<p class="hand">that's every entry for now</p>
-			<a class="btn" href={contact.github} target="_blank" rel="noopener">all my code on GitHub ↗</a>
-		</div>
+{#snippet endPage()}
+	<div class="page r end">
+		<span class="mono">end of the book</span>
+		<p class="hand">that's every entry for now</p>
+		<a class="btn" href={contact.github} target="_blank" rel="noopener">all my code on GitHub ↗</a>
 	</div>
+{/snippet}
 
-	{#each entries as entry, k (entry.slug)}
-		{@const turned = k < at}
-		<div class="leaf" class:turned style:z-index={turned ? k + 1 : total - k}>
-			<div class="face front" inert={turned}>{@render right(entry, k * 2 + 2)}</div>
-			<div class="face back" inert={!turned}>
-				{#if k + 1 < total}{@render left(entries[k + 1], k * 2 + 3)}{:else}{@render more(k * 2 + 3)}{/if}
+<div class="book" class:single role="group" aria-roledescription="sketchbook" aria-label="Projects, one entry per page" {onkeydown}>
+	{#if single}
+		<div class="base right" inert={at < last}>{@render endPage()}</div>
+		{#each { length: total * 2 } as _, j}
+			{@const turned = j < at}
+			<div class="leaf" class:turned style:z-index={turned ? j + 1 : total * 2 - j}>
+				<div class="face front" inert={turned}>
+					{#if j % 2 === 0}{@render left(entries[j / 2], j + 1)}{:else}{@render right(entries[(j - 1) / 2], j + 1)}{/if}
+				</div>
 			</div>
-		</div>
-	{/each}
+		{/each}
+	{:else}
+		<div class="base left" inert={at > 0}>{@render left(entries[0], 1)}</div>
+		<div class="base right" inert={at < total}>{@render endPage()}</div>
+
+		{#each entries as entry, k (entry.slug)}
+			{@const turned = k < at}
+			<div class="leaf" class:turned style:z-index={turned ? k + 1 : total - k}>
+				<div class="face front" inert={turned}>{@render right(entry, k * 2 + 2)}</div>
+				<div class="face back" inert={!turned}>
+					{#if k + 1 < total}{@render left(entries[k + 1], k * 2 + 3)}{:else}{@render more(k * 2 + 3)}{/if}
+				</div>
+			</div>
+		{/each}
+	{/if}
 
 	<div class="rings" aria-hidden="true">{#each { length: RINGS } as _}<i></i>{/each}</div>
 </div>
 
 <div class="controls">
-	<button class="btn" onclick={() => go(at - 1)} disabled={at === 0} aria-label="Previous entry">← previous</button>
-	<span class="mono" aria-live="polite">{at < total ? `entry ${at + 1} of ${total}` : 'the end'}<span class="sr">: {heading}</span></span>
-	<button class="btn primary" onclick={() => go(at + 1)} disabled={at === total} aria-label="Next entry">next →</button>
+	<button class="btn" onclick={() => go(at - 1)} disabled={at === 0} aria-label="Previous entry">{single ? '←' : '← previous'}</button>
+	<span class="mono" aria-live="polite">{at < last ? `entry ${entryAt + 1} of ${total}` : 'the end'}<span class="sr">: {heading}</span></span>
+	<button class="btn primary" onclick={() => go(at + 1)} disabled={at === last} aria-label="Next entry">{single ? '→' : 'next →'}</button>
 </div>
 
 <style>
@@ -219,12 +236,55 @@
 		box-shadow: 0 2px 3px color-mix(in srgb, var(--ink) 35%, transparent);
 	}
 
+	/* Phone: one page wide, spine on the left. */
+	.single {
+		--page-h: 540px; /* 15 rings */
+		max-width: 460px;
+		margin-inline: auto;
+		width: calc(100% - 36px);
+		left: 12px;
+		overflow-x: clip;
+	}
+	.single .base,
+	.single .leaf {
+		left: 0;
+		width: 100%;
+	}
+	.single .page.l,
+	.single .page.r {
+		padding: 28px 22px 40px 50px;
+		border-radius: 0 6px 6px 0;
+		background-image: linear-gradient(to right, color-mix(in srgb, var(--ink) 12%, transparent), transparent 70px);
+	}
+	.single .page.l::before {
+		right: auto;
+		left: 6px;
+	}
+	.single .l .num {
+		left: auto;
+		inset-inline: auto 22px;
+	}
+	.single .page {
+		gap: 8px;
+		overflow-y: auto;
+	}
+	.single img {
+		aspect-ratio: 2 / 1;
+	}
+	.single .rings {
+		left: -18px;
+		width: 44px;
+	}
+
 	.controls {
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 20px;
 		margin-top: 28px;
+	}
+	.controls .mono {
+		white-space: nowrap;
 	}
 	.sr {
 		position: absolute;
