@@ -2,6 +2,7 @@
 	import { stack } from '$lib/data/stack';
 	import { entries, layerLabel } from './content';
 	import ProjectCard from './ProjectCard.svelte';
+	import Sketchbook from './Sketchbook.svelte';
 
 	const PAGE = 6;
 	let filter = $state('all');
@@ -21,13 +22,16 @@
 		<button class="btn" aria-pressed={filter === l.id} onclick={() => show(l.id)}>{layerLabel(l.id)}</button>
 	{/each}
 </div>
-<div class="grid-cards">
+{#key filter}
+	{#if shown.length}<div class="book-only"><Sketchbook entries={shown} /></div>{/if}
+{/key}
+<div class="grid-cards cards-only">
 	{#each shown as entry, i (entry.slug)}
 		<div class="slot" class:later={i >= limit}><ProjectCard {entry} /></div>
 	{/each}
 </div>
 {#if limit < shown.length}
-	<p class="more">
+	<p class="more cards-only">
 		<button class="btn primary" onclick={() => (limit += PAGE)}>load more ↓</button>
 		<span class="mono" aria-live="polite">showing {limit} of {shown.length}</span>
 	</p>
@@ -38,6 +42,17 @@
 </svelte:head>
 
 <style>
+	/* The sketchbook needs two pages side by side; narrow screens keep the card grid. */
+	@media (max-width: 859px) {
+		.book-only {
+			display: none;
+		}
+	}
+	@media (min-width: 860px) {
+		.cards-only {
+			display: none !important;
+		}
+	}
 	.slot {
 		display: contents;
 	}
