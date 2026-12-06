@@ -6,7 +6,9 @@
 	import Polaroid from './Polaroid.svelte';
 
 	// Splitting on a captured group puts the phrases at the odd positions.
-	const bio = about.bio.split(new RegExp(`(${about.underline.join('|')})`));
+	// The heading already says who I am, so the paragraph starts at "a CS student".
+	const lead = about.bio.replace(/^I'm [^—]+— a /, 'A ');
+	const bio = lead.split(new RegExp(`(${about.underline.join('|')})`));
 
 	// Underlined in the prerendered page; erased only if they can be drawn again.
 	let text: HTMLElement;
