@@ -90,7 +90,18 @@
 		{/each}
 	{/if}
 
-	<div class="rings" aria-hidden="true">{#each { length: RINGS } as _}<i></i>{/each}</div>
+	<div class="rings" aria-hidden="true">
+		{#each { length: RINGS } as _}
+			<svg viewBox="0 0 52 36" width="52" height="36">
+				<path class="shade" d="M7 29 C 8 8, 44 8, 45 29" />
+				<path class="wire" d="M7 29 C 8 8, 44 8, 45 29" />
+				<path class="sheen" d="M9 27 C 11 11, 41 11, 43 27" />
+				<path class="glint" d="M15 17 C 21 12.5, 31 12.5, 37 17" />
+				<circle cx="7" cy="29" r="3.4" />
+				<circle cx="45" cy="29" r="3.4" />
+			</svg>
+		{/each}
+	</div>
 </div>
 
 <div class="controls">
@@ -152,17 +163,16 @@
 		overflow: hidden;
 		background: var(--card);
 		border: 1px solid var(--grid);
-		box-shadow: 0 8px 16px -14px color-mix(in srgb, var(--ink) 60%, transparent);
 	}
 	.page.l {
 		padding-right: 52px;
 		border-radius: 6px 0 0 6px;
-		background-image: linear-gradient(to left, color-mix(in srgb, var(--ink) 12%, transparent), transparent 70px);
+		background-image: linear-gradient(to left, color-mix(in srgb, var(--ink) 7%, transparent), transparent 56px);
 	}
 	.page.r {
 		padding-left: 52px;
 		border-radius: 0 6px 6px 0;
-		background-image: linear-gradient(to right, color-mix(in srgb, var(--ink) 12%, transparent), transparent 70px);
+		background-image: linear-gradient(to right, color-mix(in srgb, var(--ink) 7%, transparent), transparent 56px);
 	}
 	/* Punched holes where the rings pass through. */
 	.page::before {
@@ -171,7 +181,7 @@
 		top: 0;
 		bottom: 0;
 		width: 26px;
-		background: radial-gradient(circle at 13px 29px, var(--paper) 0 5px, var(--grid) 5px 6px, transparent 6px) 0 0 / 26px 36px repeat-y;
+		background: radial-gradient(circle at 13px 29px, color-mix(in srgb, var(--ink) 22%, var(--card)) 0 5px, var(--grid) 5px 6px, transparent 6px) 0 0 / 26px 36px repeat-y;
 	}
 	.l::before {
 		right: 6px;
@@ -213,7 +223,7 @@
 		color: var(--accent);
 	}
 
-	/* The spiral: one ring per hole, over every page. */
+	/* The spiral: one wire coil per hole pair, arching over the gutter into the holes. */
 	.rings {
 		position: absolute;
 		z-index: 1000;
@@ -221,19 +231,38 @@
 		bottom: 0;
 		left: calc(50% - 26px);
 		width: 52px;
-		display: flex;
-		flex-direction: column;
-		gap: 22px;
-		padding-top: 22px;
 		pointer-events: none;
 	}
-	.rings i {
-		flex: none;
-		height: 14px;
-		border: 3px solid var(--graphite);
-		border-radius: 999px;
-		background: linear-gradient(to bottom, color-mix(in srgb, var(--paper) 40%, transparent), transparent);
-		box-shadow: 0 2px 3px color-mix(in srgb, var(--ink) 35%, transparent);
+	.rings svg {
+		display: block;
+		overflow: visible;
+	}
+	.rings path {
+		fill: none;
+		stroke-linecap: round;
+	}
+	.shade {
+		stroke: var(--ink);
+		stroke-width: 5;
+		opacity: 0.22;
+		transform: translateY(3px);
+	}
+	.wire {
+		stroke: var(--graphite);
+		stroke-width: 4.8;
+	}
+	.sheen {
+		stroke: color-mix(in srgb, var(--graphite) 45%, var(--paper));
+		stroke-width: 2.4;
+	}
+	.glint {
+		stroke: var(--paper);
+		stroke-width: 0.9;
+		opacity: 0.85;
+	}
+	.rings circle {
+		fill: var(--ink);
+		opacity: 0.55;
 	}
 
 	/* Phone: one page wide, spine on the left. */
@@ -254,7 +283,7 @@
 	.single .page.r {
 		padding: 28px 22px 40px 50px;
 		border-radius: 0 6px 6px 0;
-		background-image: linear-gradient(to right, color-mix(in srgb, var(--ink) 12%, transparent), transparent 70px);
+		background-image: linear-gradient(to right, color-mix(in srgb, var(--ink) 7%, transparent), transparent 56px);
 	}
 	.single .page.l::before {
 		right: auto;
@@ -272,8 +301,7 @@
 		aspect-ratio: 2 / 1;
 	}
 	.single .rings {
-		left: -18px;
-		width: 44px;
+		left: -26px;
 	}
 
 	.controls {
