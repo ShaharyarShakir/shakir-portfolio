@@ -19,6 +19,7 @@
 </script>
 
 <section class="tldr card" aria-label="One-card summary">
+	<div class="timer no-print" aria-hidden="true"></div>
 	<div class="top">
 		<div>
 			<h2>{about.name}</h2>
@@ -26,7 +27,7 @@
 		</div>
 		<span class="mono">60s read</span>
 	</div>
-	<p class="py-3"><b>Open to {about.availability.toLowerCase()}</b> · {about.location}</p>
+	<p class="status"><span class="dot" aria-hidden="true"></span><b>Open to {about.availability.toLowerCase()}</b> · {about.location}</p>
 	<dl>
 		<dt>STACK</dt>
 		<dd>{#each tools as layer}<div><b>{layer.label}:</b> {layer.tools.slice(0, 4).join(' · ')}</div>{/each}</dd>
@@ -38,9 +39,9 @@
 		<dd>BS Computer Science · graduating {about.graduationYear} · {#if about.university}{about.university}{:else}<span class="pending">university to be added</span>{/if}</dd>
 		<dt>LINKS</dt>
 		<dd>
-			<div><a href="mailto:{contact.email}">{contact.email}</a></div>
-			<div><a href={contact.github}>{contact.github.replace('https://', '')}</a></div>
-			<div><a href={contact.linkedin}>{contact.linkedin.replace('https://', '')}</a></div>
+			<div><a data-print={contact.email} href="mailto:{contact.email}">{contact.email}</a></div>
+			<div><a data-print={contact.github.replace('https://', '')} href={contact.github}>{contact.github.replace('https://', '')}</a></div>
+			<div><a data-print={contact.linkedin.replace('https://', '')} href={contact.linkedin}>{contact.linkedin.replace('https://', '')}</a></div>
 		</dd>
 	</dl>
 	<div class="actions no-print">
@@ -60,6 +61,48 @@
 	.tldr {
 		max-width: 760px;
 		margin: 32px auto;
+	}
+	.timer {
+		height: 3px;
+		margin: -22px -22px 18px;
+		background: var(--accent);
+		transform-origin: left;
+		animation: drain 60s linear 0.8s both;
+	}
+	@keyframes drain {
+		from {
+			transform: scaleX(0);
+		}
+		to {
+			transform: scaleX(1);
+		}
+	}
+	.status {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 8px;
+		padding-block: 12px;
+	}
+	.dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: #3aa05a;
+	}
+	:global(.dark) .dot {
+		background: #5cc47c;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.tldr {
+			animation: flip 0.6s cubic-bezier(0.3, 1.1, 0.4, 1);
+		}
+		@keyframes flip {
+			from {
+				opacity: 0;
+				transform: perspective(1200px) rotateY(70deg);
+			}
+		}
 	}
 	.top {
 		display: flex;
@@ -93,7 +136,13 @@
 		margin-top: 18px;
 	}
 	@media print {
+		a[data-print]::after {
+			content: ' — ' attr(data-print);
+			font-family: var(--mono);
+			font-size: 12px;
+		}
 		.tldr {
+			animation: none;
 			border: none;
 			background: #fff;
 			margin: 0;
