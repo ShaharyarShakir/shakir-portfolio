@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import Figure from './Figure.svelte';
 	import Figure1, { figure as systems } from './Figure1.svelte';
 	import Figure2, { figure as fullStack } from './Figure2.svelte';
@@ -40,8 +40,11 @@
 	/** `progress` is how far through the whole journey, from 0 to 1. */
 	function place(progress: number) {
 		const steps = Math.min(figures.length - 0.001, Math.max(0, progress * figures.length));
-		at = Math.floor(steps);
-		within = steps - at;
+		const figure = Math.floor(steps);
+		// `read` runs inside an effect: reading `at` there would make that effect depend on it and
+		// rebuild the scroll trigger on every figure change, so the drawn figure never settled.
+		if (figure !== untrack(() => at)) at = figure;
+		within = steps - figure;
 	}
 
 	function read() {
