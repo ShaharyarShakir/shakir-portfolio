@@ -29,7 +29,11 @@
 		comic,
 		pointer,
 		run,
+		pinned,
 		onselect,
+		onpick,
+		onmiss,
+		onnote,
 	}: {
 		/** Contributions per day; weeks run Sunday to Saturday, oldest first. */
 		weeks: number[][];
@@ -40,7 +44,15 @@
 		comic: boolean;
 		pointer: { x: number; y: number };
 		run: number;
+		/** The selected day was clicked: it rises, the rest dim and the camera moves in. */
+		pinned: boolean;
 		onselect: (index: number) => void;
+		/** A building was clicked. */
+		onpick: (index: number) => void;
+		/** A click in the canvas that missed every building. */
+		onmiss: () => void;
+		/** Where, in CSS pixels, the note for the pinned day goes; null when there is none. */
+		onnote: (at: { x: number; y: number } | null) => void;
 	} = $props();
 
 	const CELL = 8;
@@ -52,6 +64,10 @@
 	/** Seconds each building waits per step across the grid, and how long it takes to rise. */
 	const STEP = 0.032;
 	const RISE = 0.6;
+	/** How far a pinned building lifts, how much the rest fade, and how close the camera comes. */
+	const LIFT = 12;
+	const DIM = 0.6;
+	const CLOSER = 0.5;
 
 	const { size, invalidate } = useThrelte();
 	interactivity();
@@ -84,6 +100,7 @@
 			uComic: { value: 0 },
 			uCell: { value: 7 },
 			uLine: { value: 0.5 },
+			uDim: { value: 0 },
 		},
 		vertexShader: /* glsl */ `
 			attribute float aState;
@@ -109,6 +126,7 @@
 			uniform float uComic;
 			uniform float uCell;
 			uniform float uLine;
+			uniform float uDim;
 			varying vec3 vFace;
 			varying vec3 vLocal;
 			varying vec3 vHalf;
@@ -144,6 +162,8 @@
 				vec3 line = mix(uInk, uGraphite, empty);
 				// Empty lots are drawn lightly; buildings in full ink.
 				colour = mix(colour, line, edge * (1.0 - 0.45 * empty));
+				// Everything but the pinned day fades back into the paper.
+				colour = mix(colour, uPaper, uDim * (1.0 - step(2.5, vState)));
 				gl_FragColor = vec4(colour, 1.0);
 				#include <colorspace_fragment>
 			}
@@ -173,6 +193,10 @@
 	let camera: PerspectiveCamera | undefined;
 	let time = 0;
 	const tilt = { x: 0, y: 0 };
+	/** 0 to 1: how far into the pinned view, and the day it is about. */
+	let focus = 0;
+	let focusDay = -1;
+	let noted = false;
 	const matrix = new Matrix4();
 	const spin = new Quaternion();
 	const place = new Vector3();
@@ -192,6 +216,7 @@
 		camera.updateProjectionMatrix();
 		const centre = new Vector3(0, 8, 0);
 		let distance = spanX;
+		const day = days[focusDay];
 		for (let pass = 0; pass < 4; pass++) {
 			camera.position.copy(DIRECTION).multiplyScalar(distance).add(centre);
 			camera.lookAt(centre);
@@ -202,6 +227,11 @@
 				reach = Math.max(reach, Math.abs(probe.x), Math.abs(probe.y));
 			}
 			distance *= reach / 0.94;
+		}
+		if (day && focus > 0) {
+			const f = ease(focus);
+			centre.lerp(place.set(px(day.w), target[focusDay] / 2, pz(day.d)), f);
+			distance *= 1 - CLOSER * f;
 		}
 		camera.position.copy(DIRECTION).multiplyScalar(distance).add(centre);
 		camera.lookAt(centre);
@@ -228,7 +258,24 @@
 			scale.set(FOOT, height, FOOT);
 			mesh.setMatrixAt(i, matrix.compose(place, spin, scale));
 		}
+		if (focusDay >= 0 && focus > 0) {
+			const { w, d } = days[focusDay];
+			const p = still ? 1 : Math.min(1, Math.max(0, (pose - (w + d * 0.5) * STEP) / RISE));
+			const height = target[focusDay] * ease(p) + LIFT * ease(focus);
+			place.set(px(w), height / 2, pz(d));
+			scale.set(FOOT, height, FOOT);
+			mesh.setMatrixAt(focusDay, matrix.compose(place, spin, scale));
+			// The note sits just above the roof.
+			place.set(px(w), height + 2, pz(d));
+			city.updateMatrixWorld();
+			city.localToWorld(place).project(camera);
+		}
 		mesh.instanceMatrix.needsUpdate = true;
+		material.uniforms.uDim.value = DIM * ease(focus);
+		const show = pinned && focus > 0.6;
+		if (show) onnote({ x: ((place.x + 1) / 2) * $size.width, y: ((1 - place.y) / 2) * $size.height });
+		else if (noted) onnote(null);
+		noted = show;
 
 		// The plot's edge is drawn first, then inked.
 		const sketched = still ? 1 : Math.min(1, time / 0.8);
@@ -248,6 +295,8 @@
 	useTask(
 		(delta) => {
 			time += Math.min(delta, 0.05);
+			focus = Math.min(1, Math.max(0, focus + (pinned ? 1 : -1) * Math.min(delta, 0.05) * 2.5));
+			if (!pinned && focus === 0) focusDay = -1;
 			tilt.x += (pointer.x - tilt.x) * 0.06;
 			tilt.y += (pointer.y - tilt.y) * 0.06;
 			paint();
@@ -270,6 +319,16 @@
 	// These change what is on screen even when nothing is animating.
 	$effect(() => {
 		void [selected, comic, still, $size.width, $size.height];
+		untrack(repaint);
+	});
+
+	$effect(() => {
+		if (pinned) focusDay = selected;
+		// Reduced motion goes straight to the pinned view and back.
+		if (still) {
+			focus = pinned ? 1 : 0;
+			if (!pinned) focusDay = -1;
+		}
 		untrack(repaint);
 	});
 
@@ -331,9 +390,11 @@
 		is={mesh}
 		onpointermove={(event: { instanceId?: number; stopPropagation: () => void }) => {
 			event.stopPropagation();
-			if (event.instanceId !== undefined) onselect(event.instanceId);
+			// While a day is pinned, hovering does not move away from it.
+			if (event.instanceId !== undefined && !pinned) onselect(event.instanceId);
 		}}
-		onclick={(event: { instanceId?: number }) => event.instanceId !== undefined && onselect(event.instanceId)}
+		onclick={(event: { instanceId?: number }) => event.instanceId !== undefined && onpick(event.instanceId)}
+		onpointermissed={onmiss}
 		onpointerenter={() => (document.body.style.cursor = 'crosshair')}
 		onpointerleave={() => (document.body.style.cursor = '')}
 	/>

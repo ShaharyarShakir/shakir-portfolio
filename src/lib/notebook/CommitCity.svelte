@@ -34,6 +34,9 @@
 		: [];
 
 	let selected = $state(-1);
+	/** A clicked day stays picked, with a note on its building, until let go. */
+	let pinned = $state(false);
+	let note = $state<{ x: number; y: number } | null>(null);
 	let Stage = $state.raw<Component<Record<string, unknown>>>();
 	let frame = $state<HTMLElement>();
 	let visible = $state(false);
@@ -82,8 +85,23 @@
 		pointer = { x: (event.clientX - box.left) / box.width - 0.5, y: (event.clientY - box.top) / box.height - 0.5 };
 	}
 
+	function pick(index: number) {
+		pinned = !(pinned && selected === index);
+		selected = index;
+	}
+
 	// Arrow keys walk the city: left and right by week, up and down by day.
+	// Enter pins the day, Escape lets it go.
 	function key(event: KeyboardEvent) {
+		if (event.key === 'Enter' || event.key === ' ') {
+			event.preventDefault();
+			pick(selected < 0 ? busiest : selected);
+			return;
+		}
+		if (event.key === 'Escape' && pinned) {
+			pinned = false;
+			return;
+		}
 		const step = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 }[event.key];
 		if (!step) return;
 		event.preventDefault();
@@ -104,12 +122,30 @@
 			onkeydown={key}
 			tabindex="0"
 			role="group"
-			aria-label="Daily GitHub contributions over the past year. Use the arrow keys to move between days."
+			aria-label="Daily GitHub contributions over the past year. Use the arrow keys to move between days, and Enter to pick one."
 		>
 			{#if Stage}
 				<div class="canvas" aria-hidden="true">
-					<Stage {weeks} {selected} {visible} {still} {comic} {pointer} {run} onselect={(i: number) => (selected = i)} />
+					<Stage
+						{weeks}
+						{selected}
+						{pinned}
+						{visible}
+						{still}
+						{comic}
+						{pointer}
+						{run}
+						onselect={(i: number) => (selected = i)}
+						onpick={pick}
+						onmiss={() => (pinned = false)}
+						onnote={(at: { x: number; y: number } | null) => (note = at)}
+					/>
 				</div>
+				{#if pinned && note && selected >= 0}
+					<span class="hand note" class:comic style="left:{note.x}px; top:{note.y}px" aria-hidden="true">
+						{dayOf(selected)} · {plural(counts[selected])}
+					</span>
+				{/if}
 			{/if}
 			<!-- Readable before the city loads, and the whole picture without WebGL. -->
 			<div class="lots" aria-hidden="true">
@@ -118,7 +154,8 @@
 		</div>
 		{#if webgl}
 			<div class="controls">
-				{#if !still}<button class="btn" onclick={() => (run++, (selected = -1))}>rebuild city</button>{/if}
+				{#if !still}<button class="btn" onclick={() => (run++, (selected = -1), (pinned = false))}>rebuild city</button>{/if}
+				{#if pinned}<button class="btn" onclick={() => (pinned = false)}>back to the whole year</button>{/if}
 				<button class="btn" onclick={toggleFigureStyle}>{comic ? 'simple pencil style' : 'comic style'}</button>
 			</div>
 		{/if}
@@ -127,7 +164,7 @@
 				<span class="mono">{dayOf(selected)}</span>
 				<strong>{plural(counts[selected])}</strong>
 			{:else}
-				<span class="mono">hover, tap or use the arrow keys to read a day</span>
+				<span class="mono">hover to read a day, click to pick one, or use the arrow keys and Enter</span>
 			{/if}
 		</div>
 		<dl class="stats">
@@ -195,6 +232,30 @@
 	}
 	.lots i.busiest {
 		outline: 2px solid var(--ink);
+	}
+	/* The pinned day's handwritten note, over its building. */
+	.note {
+		position: absolute;
+		transform: translate(-50%, -100%) rotate(-3deg);
+		white-space: nowrap;
+		pointer-events: none;
+		font-size: 28px;
+		color: var(--accent);
+		background: var(--paper);
+		padding: 0 6px;
+		line-height: 1.1;
+	}
+	.note.comic {
+		font-family: var(--mono);
+		font-size: 12px;
+		font-weight: 500;
+		text-transform: uppercase;
+		color: var(--sticky-ink);
+		background: var(--sticky);
+		border: 2px solid var(--ink);
+		box-shadow: 3px 3px 0 var(--ink);
+		padding: 4px 10px;
+		transform: translate(-50%, calc(-100% - 6px));
 	}
 	.city:focus-visible {
 		outline: 2px solid var(--accent);
