@@ -3,11 +3,11 @@ import { profileData } from './profile';
 
 /**
  * Text comes from the old timeline, unchanged. Stamps are drafts: confirm.
- * The old order puts 2025 above "2026 · discovered mlops"; this sorts newest first.
+ * The old order puts 2025 above "2026 · moved into machine learning"; this sorts newest first.
  */
 const stamps: Record<string, BuildStamp> = {
   'building in public': 'IN PROGRESS',
-  'discovered mlops': 'BUILT',
+  'moved into machine learning': 'BUILT',
   'went deep on cloud & infra': 'BUILT',
   'started CS': 'LEARNED',
   'wrote my first line of code': 'INIT',

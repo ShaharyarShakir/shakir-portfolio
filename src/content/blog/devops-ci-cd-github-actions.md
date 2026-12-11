@@ -2,7 +2,7 @@
 title: Building Zero-Downtime CI/CD Pipelines with GitHub Actions & Docker Rollouts
 date: 2026-06-06
 description: Learn how to design robust CI/CD workflows using GitHub Actions, Docker multi-stage builds, matrix testing, and automated blue-green container deployments.
-tags: [devops, cicd, github-actions, docker]
+tags: [infrastructure, cicd, github-actions, docker]
 ---
 
 ## Why Zero-Downtime Deployment Matters

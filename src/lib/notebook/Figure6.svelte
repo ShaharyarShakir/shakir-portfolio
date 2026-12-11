@@ -5,7 +5,7 @@
 	export const figure = {
 		def: cluster,
 		number: 6,
-		name: 'devops',
+		name: 'infrastructure',
 		caption: 'A cluster where pods spawn, fail and heal themselves.',
 		label: 'a control plane connected to three worker nodes, where a failing pod is removed and a new one takes its place.',
 	};

@@ -10,6 +10,6 @@ export const stack: StackLayer[] = [
   { id: 'web', label: 'web', tools: ['TypeScript', 'SvelteKit', 'Svelte', 'React', 'Next.js', 'Vite', 'Tailwind CSS'] },
   { id: 'mobile', label: 'mobile', tools: ['React Native', 'Expo'] },
   { id: 'ai', label: 'ai', tools: ['OpenAI', 'Gemini', 'Mistral AI', 'Groq', 'Ollama', 'pgvector'] },
-  { id: 'mlops', label: 'mlops', tools: ['MLflow', 'DVC', 'LightGBM'] },
-  { id: 'devops', label: 'devops', tools: ['Docker', 'Kubernetes', 'Jenkins', 'Terraform', 'AWS EKS', 'Cloudflare', 'Nginx', 'Git'] },
+  { id: 'mlops', label: 'model engineering', tools: ['MLflow', 'DVC', 'LightGBM'] },
+  { id: 'devops', label: 'infrastructure', tools: ['Docker', 'Kubernetes', 'Jenkins', 'Terraform', 'AWS EKS', 'Cloudflare', 'Nginx', 'Git'] },
 ];

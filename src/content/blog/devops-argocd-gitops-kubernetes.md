@@ -2,7 +2,7 @@
 title: Declarative GitOps Continuous Delivery with ArgoCD & Kubernetes
 date: 2026-06-04
 description: Implement true GitOps continuous delivery by deploying ArgoCD to manage multi-cluster Kubernetes applications declaratively from Git repositories.
-tags: [devops, gitops, argocd, kubernetes, continuous-delivery]
+tags: [infrastructure, gitops, argocd, kubernetes, continuous-delivery]
 ---
 
 ## What is GitOps?

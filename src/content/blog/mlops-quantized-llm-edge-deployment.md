@@ -2,7 +2,7 @@
 title: Deploying Quantized LLMs on Edge Devices with ONNX Runtime & TensorRT
 date: 2026-06-22
 description: Optimizing large language models for resource-constrained edge hardware using INT8/INT4 weight quantization, ONNX conversion, and NVIDIA TensorRT execution.
-tags: [mlops, llm, edge-ai, onnx, tensorrt]
+tags: [model-engineering, llm, edge-ai, onnx, tensorrt]
 ---
 
 ## The Edge Inference Challenge

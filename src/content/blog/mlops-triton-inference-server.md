@@ -2,7 +2,7 @@
 title: High-Throughput Concurrent Model Serving with NVIDIA Triton Inference Server
 date: 2026-06-28
 description: Deploy multi-model AI inference microservices using NVIDIA Triton, dynamic batching, GPU memory isolation, and TensorRT / ONNX backend execution.
-tags: [mlops, triton, model-serving, nvidia, inference]
+tags: [model-engineering, triton, model-serving, nvidia, inference]
 ---
 
 ## The Challenge of Multi-Model AI Serving

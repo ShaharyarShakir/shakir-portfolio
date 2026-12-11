@@ -2,7 +2,7 @@
 title: Deploying Production-Grade Kubernetes on AWS EKS with Terraform & Helm
 date: 2026-06-02
 description: A complete production guide to provisioning AWS EKS clusters using Terraform modules, configuring Helm charts, and enforcing IAM Roles for Service Accounts (IRSA).
-tags: [devops, kubernetes, aws, terraform, helm]
+tags: [infrastructure, kubernetes, aws, terraform, helm]
 ---
 
 ## Introduction to Cloud-Native EKS Infrastructure

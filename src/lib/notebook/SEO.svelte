@@ -14,7 +14,7 @@
   let {
     title = 'Shaharyar Shakir | Engineer',
     description = 'Shaharyar Shakir is an engineer based in Pakistan, building web apps, cloud pipelines, AI integrations and mobile software.',
-    keywords = 'Shaharyar Shakir, Web Developer Pakistan, DevOps Engineer Pakistan, MLOps Specialist, React Native Mobile Developer, Full Stack Web Development, Cloud Infrastructure, Docker, Kubernetes, SvelteKit, TypeScript, Python, Software Engineer Portfolio',
+    keywords = 'Shaharyar Shakir, Engineer Pakistan, Cloud Infrastructure, Docker, Kubernetes, SvelteKit, TypeScript, Python, Engineer Portfolio',
     ogImage = '/images/avatar.jpg',
     canonicalUrl = SITE_URL,
     type = 'website',
@@ -44,7 +44,7 @@
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:url" content={canonicalUrl} />
-  <meta property="og:site_name" content="Shaharyar Shakir — Web Dev, DevOps & MLOps Services" />
+  <meta property="og:site_name" content="Shaharyar Shakir — Engineer" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />

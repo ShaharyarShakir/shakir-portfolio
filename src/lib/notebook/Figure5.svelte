@@ -5,7 +5,7 @@
 	export const figure = {
 		def: pipeline,
 		number: 5,
-		name: 'mlops',
+		name: 'model engineering',
 		keys: ['version → package → train → evaluate → deploy'],
 		caption: 'A model versioned, containerized and moving from train to deploy.',
 		label: 'a model moving along five stages: version, package, train, evaluate and deploy.',

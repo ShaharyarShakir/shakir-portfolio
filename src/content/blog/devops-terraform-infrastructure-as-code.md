@@ -2,7 +2,7 @@
 title: Infrastructure as Code at Scale: Modular Terraform & Remote State Management
 date: 2026-06-14
 description: Design clean, scalable Terraform modules with AWS S3 remote backend locking, environment staging separation, and automated linting with tflint.
-tags: [devops, terraform, iac, aws, cloud]
+tags: [infrastructure, terraform, iac, aws, cloud]
 ---
 
 ## Why Ad-Hoc Terraform Fails in Teams

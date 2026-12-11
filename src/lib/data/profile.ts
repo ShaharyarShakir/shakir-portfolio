@@ -5,15 +5,15 @@ export const profileData: ProfileData = {
   name: "Shaharyar Shakir",
   role: "CS Student & Hands-on Builder",
   location: "Pakistan 🇵🇰",
-  lead: "I'm Shaharyar — a CS student and hands-on builder based in Pakistan. I work across DevOps, MLOps, Full-Stack Web, and React Native. I care about shipping real things, not collecting certificates.",
+  lead: "I'm Shaharyar — a CS student and hands-on builder based in Pakistan. I'm an engineer who works from bare metal to the browser. I care about shipping real things, not collecting certificates.",
   github: contact.github,
   linkedin: contact.linkedin,
   timeline: [
     {
       year: '2026 — now',
       title: 'building in public',
-      body: 'actively working across devops, mlops, full-stack, and react native. shipping the 200 projects repo, applying to remote roles, and sharpening skills daily.',
-      tags: ['devops', 'mlops', 'react native', 'full stack'],
+      body: 'actively engineering from bare metal to the browser. shipping the 200 projects repo, applying to remote roles, and sharpening skills daily.',
+      tags: ['engineering'],
     },
     {
       year: '2025',
@@ -23,7 +23,7 @@ export const profileData: ProfileData = {
     },
     {
       year: '2026',
-      title: 'discovered mlops',
+      title: 'moved into machine learning',
       body: 'built a youtube sentiment analysis pipeline using dvc, mlflow, and lightgbm. shipped a chrome extension that surfaces scores on any video.',
       tags: ['dvc', 'mlflow', 'lightgbm', 'fastapi'],
     },
