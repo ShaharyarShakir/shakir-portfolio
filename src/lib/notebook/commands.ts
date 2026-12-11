@@ -1,5 +1,6 @@
 import { goto } from '$app/navigation';
 import { about } from '$lib/data/about';
+import { generalAnswers, topicAnswers } from '$lib/data/answers';
 import { contact } from '$lib/data/contact';
 import { buildLog } from '$lib/data/buildlog';
 import { stack } from '$lib/data/stack';
@@ -21,33 +22,37 @@ const help = [
 	'goto <section>     jump to a section',
 	'theme <mode>       light | dark | auto',
 	'tldr               recruiter mode',
-	'ask <question>     search my notebook',
+	'ask <question>     ask me something',
 	'clear              wipe the pad',
 ].join('\n');
 
-/** Local keyword lookup over my own content, until /api/ask exists. */
-function ask(question: string) {
-	const stop = new Set(['what', 'your', 'you', 'are', 'the', 'about', 'tell', 'have', 'with', 'and', 'did', 'does', 'how', 'any', 'project', 'projects', 'work']);
-	const words = question.toLowerCase().match(/[a-z0-9+#]{2,}/g)?.filter((w) => !stop.has(w)) ?? [];
+const find = (list: typeof topicAnswers, question: string) => list.find((a) => a.match.test(question))?.answer;
+
+/** Projects and build log entries that name a tool in the question. */
+function lookup(question: string) {
+	const words = question.match(/[a-z0-9+#]{2,}/g) ?? [];
 	const docs = [
-		...entries.map((e) => ({
-			src: e.title,
-			text: e.description,
-			hay: `${e.title} ${e.description} ${e.layer} ${e.also.join(' ')} ${e.techs.map((t) => t.label).join(' ')}`,
-		})),
-		...buildLog.map((b) => ({ src: `build log ${b.date}`, text: b.body, hay: `${b.title} ${b.body} ${b.tags.join(' ')}` })),
-		{ src: 'about', text: about.bio, hay: `${about.bio} who are you availability internship location` },
+		...entries.map((e) => ({ src: e.title, text: e.description, tags: [e.title, ...e.techs.map((t) => t.label)] })),
+		...buildLog.map((b) => ({ src: `build log ${b.date}`, text: b.body, tags: b.tags })),
 	];
-	const scored = docs
-		.map((d) => {
-			const hay = new Set(d.hay.toLowerCase().match(/[a-z0-9+#]{2,}/g));
-			return { ...d, score: words.filter((w) => hay.has(w)).length };
+	return docs
+		.filter((d) => {
+			const tags = new Set(d.tags.join(' ').toLowerCase().match(/[a-z0-9+#]{2,}/g));
+			return words.some((w) => !['ai', 'full', 'stack'].includes(w) && tags.has(w));
 		})
-		.filter((d) => d.score > 0)
-		.sort((a, b) => b.score - a.score)
-		.slice(0, 2);
-	if (!scored.length) return "I don't have that in my notebook yet.";
-	return scored.map((d) => `${d.text}\n  ↳ source: ${d.src}`).join('\n\n');
+		.slice(0, 2)
+		.map((d) => `${d.text}\n  ↳ source: ${d.src}`)
+		.join('\n\n');
+}
+
+function ask(question: string) {
+	const q = question.toLowerCase();
+	return (
+		find(topicAnswers, q) ||
+		lookup(q) ||
+		find(generalAnswers, q) ||
+		`I don't have that in my notebook yet. Write to me: ${contact.email}`
+	);
 }
 
 /** Returns the text to print. `clear` is handled by the caller. */
@@ -89,6 +94,8 @@ export function run(input: string): string {
 		case 'ask':
 			return arg ? ask(arg) : 'usage: ask <question>';
 		default:
+			// Anything that reads like a sentence is a question, with or without "ask".
+			if (rest.length || name.endsWith('?')) return ask(input);
 			return `unknown command "${name}". try: help`;
 	}
 }
