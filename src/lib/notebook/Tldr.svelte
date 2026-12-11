@@ -25,14 +25,14 @@
 			<h2>{about.name}</h2>
 			<p class="muted">CS student · engineer, from bare metal to the browser</p>
 		</div>
-		<span class="mono">60s read</span>
+		<span class="mono read">60s read</span>
 	</div>
-	<p class="status"><span class="dot" aria-hidden="true"></span><b>Open to {about.availability.toLowerCase()}</b> · {about.location}</p>
+	<p class="status"><span class="dot" aria-hidden="true"></span><span><b>Open to {about.availability.toLowerCase()}</b> · {about.location}</span></p>
 	<dl>
 		<dt>STACK</dt>
 		<dd>{#each tools as layer}<div><b>{layer.label}:</b> {layer.tools.slice(0, 4).join(' · ')}</div>{/each}</dd>
 		<dt>BUILT</dt>
-		<dd>{#each entries.slice(0, 3) as e}<div><b>{e.title}</b>: {e.description}</div>{/each}</dd>
+		<dd>{#each entries.slice(0, 3) as e}<div class="built"><b>{e.title}</b>: {e.description}</div>{/each}</dd>
 		<dt>WINS</dt>
 		<dd>{#if credentials.length}{credentials.map((c) => c.title).join(' · ')}{:else}<span class="pending">certificates to be added</span>{/if}</dd>
 		<dt>EDU</dt>
@@ -134,6 +134,63 @@
 		flex-wrap: wrap;
 		gap: 10px;
 		margin-top: 18px;
+	}
+	/* Phones: labels sit above their text, so the text gets the full width. */
+	@media screen and (max-width: 600px) {
+		.tldr {
+			margin: 16px -16px 24px;
+			padding: 18px;
+		}
+		.timer {
+			margin: -18px -18px 16px;
+		}
+		.read {
+			white-space: nowrap;
+		}
+		.top {
+			flex-direction: column-reverse;
+			align-items: flex-start;
+			gap: 6px;
+		}
+		h2 {
+			font-size: 32px;
+		}
+		.status {
+			align-items: baseline;
+			flex-wrap: nowrap;
+		}
+		.dot {
+			flex: none;
+		}
+		dl {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		dt {
+			padding-bottom: 0;
+			color: var(--accent);
+		}
+		dd {
+			border-top: 0;
+			padding-top: 4px;
+		}
+		.built {
+			display: -webkit-box;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
+			overflow: hidden;
+		}
+		.built + .built {
+			margin-top: 10px;
+		}
+		.actions {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+		}
+		.actions .btn {
+			padding-inline: 6px;
+			text-align: center;
+		}
 	}
 	@media print {
 		a[data-print]::after {
