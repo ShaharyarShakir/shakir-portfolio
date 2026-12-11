@@ -7,7 +7,7 @@
 		number: 3,
 		name: 'web + mobile',
 		caption: 'Browser windows and phones showing my project screenshots.',
-		label: 'two browser windows showing BarbHQ, Brainrot Studio, AI Gym Planner and Gossip, and a phone showing WanderWise AI. A second phone is waiting for the BarbHQ mobile screenshot.',
+		label: 'two browser windows showing Dispatcher, Document Copilot, Crux and vmsan UI, and two phones waiting for mobile screenshots.',
 	};
 </script>
 
