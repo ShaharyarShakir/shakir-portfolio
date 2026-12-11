@@ -2,7 +2,7 @@
 title: Distributed Multi-GPU Model Training with Ray Train & PyTorch FSDP
 date: 2026-06-20
 description: Scale massive Deep Learning model training across multi-node GPU clusters using Ray Train, PyTorch Fully Sharded Data Parallel (FSDP), and NCCL communication backends.
-tags: [mlops, ray, distributed-training, pytorch, fsdp]
+tags: [model-engineering, ray, distributed-training, pytorch, fsdp]
 ---
 
 ## The Single-GPU Memory Wall

@@ -23,7 +23,7 @@
 	<div class="top">
 		<div>
 			<h2>{about.name}</h2>
-			<p class="muted">CS student · DevOps, MLOps &amp; full-stack</p>
+			<p class="muted">CS student · engineer, from bare metal to the browser</p>
 		</div>
 		<span class="mono">60s read</span>
 	</div>

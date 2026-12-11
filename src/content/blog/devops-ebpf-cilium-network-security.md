@@ -2,7 +2,7 @@
 title: Kernel-Level Security Observability & Networking with eBPF and Cilium
 date: 2026-06-12
 description: Harness extended Berkeley Packet Filters (eBPF) and Cilium to achieve high-performance Kubernetes networking, transparent TLS encryption, and L7 security policies.
-tags: [devops, ebpf, cilium, security, networking]
+tags: [infrastructure, ebpf, cilium, security, networking]
 ---
 
 ## The Limitations of IPTables in Kubernetes

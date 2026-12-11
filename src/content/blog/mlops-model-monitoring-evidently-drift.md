@@ -2,7 +2,7 @@
 title: Detecting Concept Drift & Data Corruption in Production Models with Evidently AI
 date: 2026-06-30
 description: Build automated real-time model monitoring pipelines to catch data drift, prediction degradation, and numerical anomalies using Evidently AI and Prometheus alerts.
-tags: [mlops, model-monitoring, data-drift, python]
+tags: [model-engineering, model-monitoring, data-drift, python]
 ---
 
 ## Why Models Fail Silently in Production

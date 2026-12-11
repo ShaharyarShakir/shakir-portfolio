@@ -1,8 +1,8 @@
 ---
-title: Production MLOps: Data Versioning with DVC and Tracking Experiments in MLflow
+title: Production Model Engineering: Data Versioning with DVC and Tracking Experiments in MLflow
 date: 2026-06-18
 description: Build a fully reproducible machine learning training pipeline combining Data Version Control (DVC) for storage tracking and MLflow for experiment metrics logging.
-tags: [mlops, dvc, mlflow, python, data-science]
+tags: [model-engineering, dvc, mlflow, python, data-science]
 ---
 
 ## The Machine Learning Reproducibility Crisis

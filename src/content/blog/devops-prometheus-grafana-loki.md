@@ -2,7 +2,7 @@
 title: Full-Stack Observability: Prometheus, Grafana, and Loki Microservice Monitoring
 date: 2026-06-10
 description: Set up complete metric collecting, distributed log aggregation, and real-time dashboard monitoring using Prometheus, Loki, and Grafana in Docker Compose.
-tags: [devops, observability, prometheus, grafana, logging]
+tags: [infrastructure, observability, prometheus, grafana, logging]
 ---
 
 ## Observability vs. Monitoring

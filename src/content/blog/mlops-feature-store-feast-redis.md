@@ -2,7 +2,7 @@
 title: Real-Time Feature Engineering: Implementing a Feast Feature Store with Redis
 date: 2026-06-26
 description: Eliminate training-serving skew by deploying a Feast feature store backed by Redis for sub-millisecond online feature serving and PostgreSQL for offline batch training.
-tags: [mlops, feature-store, feast, redis, streaming]
+tags: [model-engineering, feature-store, feast, redis, streaming]
 ---
 
 ## What is Training-Serving Skew?
