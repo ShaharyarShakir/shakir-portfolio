@@ -4,8 +4,8 @@ import { profileData } from './profile';
 export const about: AboutData = {
   name: profileData.name,
   initials: 'SS',
-  title: 'Engineer',
-  tagline: 'I sketch it, build it, and ship it, at every layer of the stack.',
+  title: 'Engineer, from bare metal to the browser',
+  tagline: 'I sketch it, build it, and ship it.',
   bio: profileData.lead,
   location: 'Pakistan',
   // Phrases of the bio that get pencil underlines.
