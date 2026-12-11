@@ -1,19 +1,23 @@
 <script lang="ts">
 	import { contact } from '$lib/data/contact';
-	import github from '$lib/data/github.json';
 	import { onMount } from 'svelte';
+	import { github } from './github.svelte';
 
 	const day = (iso: string) =>
 		new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-	const stats = [
-		['repos', github.repos],
-		['stars', github.stars],
-		['followers', github.followers],
-	];
+	const stats = $derived([
+		['repos', github.data.repos],
+		['stars', github.data.stars],
+		['followers', github.data.followers],
+	]);
 
 	// The prerendered page shows dates; "how long ago" is only right when counted in the browser.
 	let now = $state<number>();
 	onMount(() => void (now = Date.now()));
+	$effect(() => {
+		void github.data;
+		now = Date.now();
+	});
 
 	function when(iso: string) {
 		if (!now) return day(iso);
@@ -29,7 +33,7 @@
 	<div class="sheet">
 		<span class="tape" aria-hidden="true"></span>
 		<div class="top mono">
-			<span>from GitHub · {day(github.fetchedAt)}</span>
+			<span>from GitHub · {when(github.data.fetchedAt)}</span>
 			<a href={contact.github} target="_blank" rel="noreferrer">@{contact.githubUser} ↗</a>
 		</div>
 		<dl class="stats">
@@ -39,12 +43,12 @@
 		</dl>
 		<p class="mono">LANGUAGES ACROSS MY REPOS</p>
 		<div class="bar" aria-hidden="true">
-			{#each github.languages as language, i}
+			{#each github.data.languages as language, i}
 				<span class="fill-{i}" style:flex-grow={language.percent}></span>
 			{/each}
 		</div>
 		<ul class="legend">
-			{#each github.languages as language, i}
+			{#each github.data.languages as language, i}
 				<li><i class="fill-{i}" aria-hidden="true"></i>{language.name} <span class="mono">{language.percent}%</span></li>
 			{/each}
 		</ul>
@@ -56,7 +60,7 @@
 			git log --recently-pushed
 		</div>
 		<ol>
-			{#each github.recent as repo}
+			{#each github.data.recent as repo}
 				<li>
 					<a href={repo.url} target="_blank" rel="noreferrer">{repo.name}</a>
 					<span class="age">(<time datetime={repo.pushedAt}>{when(repo.pushedAt)}</time>)</span>
