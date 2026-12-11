@@ -4,7 +4,7 @@ import { profileData } from './profile';
 export const about: AboutData = {
   name: profileData.name,
   initials: 'SS',
-  title: 'DevOps · Full-Stack · AI · Web · Mobile · MLOps · Systems Engineer',
+  title: 'Engineer',
   tagline: 'I sketch it, build it, and ship it, at every layer of the stack.',
   bio: profileData.lead,
   location: 'Pakistan',
