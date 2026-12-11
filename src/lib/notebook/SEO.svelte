@@ -12,8 +12,8 @@
   };
 
   let {
-    title = 'Shaharyar Shakir | Web Developer, DevOps, MLOps & Mobile Developer',
-    description = 'Shaharyar Shakir is a Full-Stack Web Developer, DevOps Engineer, MLOps Specialist & React Native Mobile Developer based in Pakistan. Delivering scalable web apps, cloud pipelines, AI integrations, and mobile software.',
+    title = 'Shaharyar Shakir | Engineer',
+    description = 'Shaharyar Shakir is an engineer based in Pakistan, building web apps, cloud pipelines, AI integrations and mobile software.',
     keywords = 'Shaharyar Shakir, Web Developer Pakistan, DevOps Engineer Pakistan, MLOps Specialist, React Native Mobile Developer, Full Stack Web Development, Cloud Infrastructure, Docker, Kubernetes, SvelteKit, TypeScript, Python, Software Engineer Portfolio',
     ogImage = '/images/avatar.jpg',
     canonicalUrl = SITE_URL,
