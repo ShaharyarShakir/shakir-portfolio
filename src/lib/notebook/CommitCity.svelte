@@ -1,17 +1,19 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import { onMount } from 'svelte';
-	import github from '$lib/data/github.json';
 	import GitHubPanels from './GitHubPanels.svelte';
 	import Heading from './Heading.svelte';
+	import { github, watchGitHub } from './github.svelte';
 	import { figureStyle, loadFigureStyle, toggleFigureStyle } from './figureStyle.svelte';
 
-	const calendar = github.contributions;
-	const weeks = calendar?.weeks ?? [];
-	const counts = weeks.flat();
-	const start = calendar ? Date.parse(`${calendar.start}T12:00:00Z`) : 0;
-	const peak = Math.max(0, ...counts);
-	const busiest = counts.indexOf(peak);
+	const calendar = $derived(github.data.contributions);
+	const weeks = $derived(calendar?.weeks ?? []);
+	const counts = $derived(weeks.flat());
+	const start = $derived(calendar ? Date.parse(`${calendar.start}T12:00:00Z`) : 0);
+	const peak = $derived(Math.max(0, ...counts));
+	const busiest = $derived(counts.indexOf(peak));
+	/** Changes only when a building would, so the city is rebuilt for new commits and not for every refresh. */
+	const shape = $derived(`${start}:${counts.join()}`);
 	const level = (n: number) => (n === 0 ? 0 : Math.min(4, Math.ceil((n / peak) * 4)));
 
 	const dayOf = (index: number) =>
@@ -24,14 +26,16 @@
 		});
 	const plural = (n: number) => `${n.toLocaleString('en-GB')} ${n === 1 ? 'contribution' : 'contributions'}`;
 
-	const stats = calendar
-		? [
-				['contributions', calendar.total.toLocaleString('en-GB')],
-				['longest streak', `${calendar.longestStreak} days`],
-				['current streak', `${calendar.currentStreak} days`],
-				['busiest day', `${peak} commits`],
-			]
-		: [];
+	const stats = $derived(
+		calendar
+			? [
+					['contributions', calendar.total.toLocaleString('en-GB')],
+					['longest streak', `${calendar.longestStreak} days`],
+					['current streak', `${calendar.currentStreak} days`],
+					['busiest day', `${peak} commits`],
+				]
+			: [],
+	);
 
 	let selected = $state(-1);
 	/** A clicked day stays picked, with a note on its building, until let go. */
@@ -46,12 +50,21 @@
 	let pointer = $state({ x: 0, y: 0 });
 	const comic = $derived(figureStyle.comic);
 
+	// A day's place in the grid moves as weeks roll over, so new data lets go of the pick.
+	$effect(() => {
+		void shape;
+		selected = -1;
+		pinned = false;
+		note = null;
+	});
+
 	onMount(() => {
 		const motion = matchMedia('(prefers-reduced-motion: reduce)');
 		const readMotion = () => (still = motion.matches);
 		readMotion();
 		motion.addEventListener('change', readMotion);
 		loadFigureStyle();
+		const stopWatching = watchGitHub();
 
 		// Without WebGL the flat grid stays.
 		let observer: IntersectionObserver | undefined;
@@ -74,6 +87,7 @@
 			observer.observe(frame!);
 		}
 		return () => {
+			stopWatching();
 			observer?.disconnect();
 			motion.removeEventListener('change', readMotion);
 		};
@@ -126,6 +140,7 @@
 		>
 			{#if Stage}
 				<div class="canvas" aria-hidden="true">
+					{#key shape}
 					<Stage
 						{weeks}
 						{selected}
@@ -140,6 +155,7 @@
 						onmiss={() => (pinned = false)}
 						onnote={(at: { x: number; y: number } | null) => (note = at)}
 					/>
+					{/key}
 				</div>
 				{#if pinned && note && selected >= 0}
 					<span class="hand note" class:comic style="left:{note.x}px; top:{note.y}px" aria-hidden="true">

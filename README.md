@@ -62,7 +62,7 @@ bun run dev --port 5173
 | `bun run lint` | ESLint |
 | `bun run build` | Production build |
 | `bun run deploy` | Build and deploy with Wrangler |
-| `bun run github-data` | Refresh `src/lib/data/github.json` from the public GitHub API |
+| `bun run github-data` | Refresh the saved GitHub snapshot, shown until `/api/github` answers (live data needs `GITHUB_TOKEN`) |
 
 If a build fails because `.svelte-kit/cloudflare` is left over from an earlier one, delete that folder and build again.
 

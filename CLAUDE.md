@@ -11,6 +11,7 @@ reference before building a section. Placeholder data in the references is fake.
 - Real content only, from `src/lib/data/`. Never invent achievements, numbers, dates or experience; ask.
 - Rewriting existing text in the notebook voice needs approval first.
 - For now every section is shown, with missing content marked "to be added" (Shaharyar, 2026-11-29).
+- The commit city updates itself from `/api/github` (cached 10 minutes); `github.json` is the fallback (2026-12-11).
 - Projects: only the ones in `projects.ts`. A tiny kernel is in progress; Shaharyar will add it later.
 - Current phase: the rough site is live; features are added one at a time.
 - The site is at the `workers.dev` address in `contact.ts`; there is no custom domain (2026-12-05).
