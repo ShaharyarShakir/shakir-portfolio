@@ -37,6 +37,23 @@
 			: [],
 	);
 
+	// A phone gets the year as a flat calendar in three rows: the 3D city is unreadable that small.
+	const PER_ROW = 18;
+	const month = (index: number) => new Date(start + index * 86_400_000).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+	const rows = $derived(
+		Array.from({ length: Math.ceil(weeks.length / PER_ROW) }, (_, row) => {
+			const from = row * PER_ROW * 7;
+			const days = counts.slice(from, from + PER_ROW * 7);
+			return { from, days, label: `${month(from)} – ${month(from + days.length - 1)}` };
+		}),
+	);
+	let narrow = $state(false);
+
+	function tap(event: MouseEvent) {
+		const index = (event.target as HTMLElement).dataset.day;
+		if (index !== undefined) selected = Number(index);
+	}
+
 	let selected = $state(-1);
 	/** A clicked day stays picked, with a note on its building, until let go. */
 	let pinned = $state(false);
@@ -63,6 +80,10 @@
 		const readMotion = () => (still = motion.matches);
 		readMotion();
 		motion.addEventListener('change', readMotion);
+		const phone = matchMedia('(max-width: 600px)');
+		const readWidth = () => (narrow = phone.matches);
+		readWidth();
+		phone.addEventListener('change', readWidth);
 		loadFigureStyle();
 		const stopWatching = watchGitHub();
 
@@ -70,18 +91,8 @@
 		let observer: IntersectionObserver | undefined;
 		if (calendar && document.createElement('canvas').getContext('webgl2')) {
 			webgl = true;
-			let loading = false;
 			observer = new IntersectionObserver(
-				([entry]) => {
-					visible = entry.isIntersecting;
-					if (visible && !loading) {
-						loading = true;
-						import('$lib/3d/city/CityStage.svelte').then(
-							(module) => (Stage = module.default as unknown as Component<Record<string, unknown>>),
-							() => (loading = false),
-						);
-					}
-				},
+				([entry]) => (visible = entry.isIntersecting),
 				{ threshold: 0.2 },
 			);
 			observer.observe(frame!);
@@ -90,7 +101,19 @@
 			stopWatching();
 			observer?.disconnect();
 			motion.removeEventListener('change', readMotion);
+			phone.removeEventListener('change', readWidth);
 		};
+	});
+
+	// Loaded the first time it is on a wide screen, so turning a phone sideways brings it in.
+	let loading = false;
+	$effect(() => {
+		if (!webgl || !visible || narrow || loading) return;
+		loading = true;
+		import('$lib/3d/city/CityStage.svelte').then(
+			(module) => (Stage = module.default as unknown as Component<Record<string, unknown>>),
+			() => (loading = false),
+		);
 	});
 
 	function move(event: PointerEvent) {
@@ -129,7 +152,7 @@
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 		<div
 			class="city"
-			class:live={Stage}
+			class:live={Stage && !narrow}
 			bind:this={frame}
 			onpointermove={move}
 			onpointerleave={() => (pointer = { x: 0, y: 0 })}
@@ -138,7 +161,7 @@
 			role="group"
 			aria-label="Daily GitHub contributions over the past year. Use the arrow keys to move between days, and Enter to pick one."
 		>
-			{#if Stage}
+			{#if Stage && !narrow}
 				<div class="canvas" aria-hidden="true">
 					{#key shape}
 					<Stage
@@ -167,8 +190,19 @@
 			<div class="lots" aria-hidden="true">
 				{#each counts as n, i}<i class="l{level(n)}" class:busiest={i === busiest}></i>{/each}
 			</div>
+			<!-- A tap target only: keyboards use the arrow keys on the group around this. -->
+			<div class="calendar" aria-hidden="true" onclick={tap}>
+				{#each rows as row}
+					<span class="mono">{row.label}</span>
+					<div class="row" style:--weeks={PER_ROW}>
+						{#each row.days as n, i}
+							<i class="l{level(n)}" class:busiest={row.from + i === busiest} class:picked={row.from + i === selected} data-day={row.from + i}></i>
+						{/each}
+					</div>
+				{/each}
+			</div>
 		</div>
-		{#if webgl}
+		{#if webgl && !narrow}
 			<div class="controls">
 				{#if !still}<button class="btn" onclick={() => (run++, (selected = -1), (pinned = false))}>rebuild city</button>{/if}
 				{#if pinned}<button class="btn" onclick={() => (pinned = false)}>back to the whole year</button>{/if}
@@ -180,7 +214,7 @@
 				<span class="mono">{dayOf(selected)}</span>
 				<strong>{plural(counts[selected])}</strong>
 			{:else}
-				<span class="mono">hover to read a day, click to pick one, or use the arrow keys and Enter</span>
+				<span class="mono">{narrow ? 'tap a day to read it' : 'hover to read a day, click to pick one, or use the arrow keys and Enter'}</span>
 			{/if}
 		</div>
 		<dl class="stats">
@@ -224,29 +258,29 @@
 		opacity: 0;
 		pointer-events: none;
 	}
-	.lots i {
+	:is(.lots, .calendar) i {
 		display: block;
 		aspect-ratio: 1;
 		border: 1px solid var(--graphite);
 		opacity: 0.35;
 	}
-	.lots i.l1 {
+	:is(.lots, .calendar) i.l1 {
 		background: color-mix(in srgb, var(--accent) 25%, transparent);
 		opacity: 0.7;
 	}
-	.lots i.l2 {
+	:is(.lots, .calendar) i.l2 {
 		background: color-mix(in srgb, var(--accent) 45%, transparent);
 		opacity: 0.8;
 	}
-	.lots i.l3 {
+	:is(.lots, .calendar) i.l3 {
 		background: color-mix(in srgb, var(--accent) 70%, transparent);
 		opacity: 0.9;
 	}
-	.lots i.l4 {
+	:is(.lots, .calendar) i.l4 {
 		background: var(--accent);
 		opacity: 1;
 	}
-	.lots i.busiest {
+	:is(.lots, .calendar) i.busiest {
 		outline: 2px solid var(--ink);
 	}
 	/* The pinned day's handwritten note, over its building. */
@@ -318,5 +352,31 @@
 	}
 	.range {
 		margin: 10px 0 24px;
+	}
+	.calendar {
+		display: none;
+	}
+	@media (max-width: 600px) {
+		.city {
+			height: auto;
+		}
+		.lots {
+			display: none;
+		}
+		.calendar {
+			display: block;
+		}
+		.row {
+			display: grid;
+			grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+			grid-template-rows: repeat(7, auto);
+			grid-auto-flow: column;
+			gap: 2px;
+			margin: 4px 0 16px;
+		}
+		.calendar i.picked {
+			outline: 2px solid var(--ink);
+			opacity: 1;
+		}
 	}
 </style>
