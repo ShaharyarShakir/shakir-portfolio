@@ -37,6 +37,36 @@
 			: [],
 	);
 
+	// A phone shows one quarter at a time, so the buildings are big enough to read and tap.
+	const SPAN = 13;
+	let narrow = $state(false);
+	const pages = $derived(Math.max(1, Math.ceil(weeks.length / SPAN)));
+	let page = $state(Infinity);
+	const current = $derived(Math.min(page, pages - 1));
+	/** The first week shown; the newest quarter ends on today. */
+	const first = $derived(narrow ? Math.max(0, weeks.length - SPAN * (pages - current)) : 0);
+	const shown = $derived(narrow ? weeks.slice(first, first + SPAN) : weeks);
+	/** Flat index of the first day shown. */
+	const offset = $derived(weeks.slice(0, first).flat().length);
+	const length = $derived(shown.flat().length);
+	const month = (index: number) =>
+		new Date(start + index * 86_400_000).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+	const quarter = $derived(`${month(offset)} – ${month(offset + length - 1)}`);
+
+	/** Moves to the quarter holding a day, so arrow keys can walk the whole year. */
+	function follow(index: number) {
+		if (!narrow) return;
+		let week = 0;
+		for (let seen = 0; week < weeks.length && seen + weeks[week].length <= index; week++) seen += weeks[week].length;
+		page = pages - 1 - Math.floor((weeks.length - 1 - week) / SPAN);
+	}
+
+	function turn(by: number) {
+		page = Math.min(pages - 1, Math.max(0, current + by));
+		pinned = false;
+		selected = -1;
+	}
+
 	let selected = $state(-1);
 	/** A clicked day stays picked, with a note on its building, until let go. */
 	let pinned = $state(false);
@@ -63,6 +93,10 @@
 		const readMotion = () => (still = motion.matches);
 		readMotion();
 		motion.addEventListener('change', readMotion);
+		const phone = matchMedia('(max-width: 600px)');
+		const readWidth = () => (narrow = phone.matches);
+		readWidth();
+		phone.addEventListener('change', readWidth);
 		loadFigureStyle();
 		const stopWatching = watchGitHub();
 
@@ -90,6 +124,7 @@
 			stopWatching();
 			observer?.disconnect();
 			motion.removeEventListener('change', readMotion);
+			phone.removeEventListener('change', readWidth);
 		};
 	});
 
@@ -120,6 +155,7 @@
 		if (!step) return;
 		event.preventDefault();
 		selected = Math.min(counts.length - 1, Math.max(0, (selected < 0 ? busiest : selected) + step));
+		follow(selected);
 	}
 </script>
 
@@ -140,18 +176,18 @@
 		>
 			{#if Stage}
 				<div class="canvas" aria-hidden="true">
-					{#key shape}
+					{#key `${shape}:${first}:${shown.length}`}
 					<Stage
-						{weeks}
-						{selected}
+						weeks={shown}
+						selected={selected >= offset && selected < offset + length ? selected - offset : -1}
 						{pinned}
 						{visible}
 						{still}
 						{comic}
 						{pointer}
 						{run}
-						onselect={(i: number) => (selected = i)}
-						onpick={pick}
+						onselect={(i: number) => (selected = offset + i)}
+						onpick={(i: number) => pick(offset + i)}
 						onmiss={() => (pinned = false)}
 						onnote={(at: { x: number; y: number } | null) => (note = at)}
 					/>
@@ -165,13 +201,20 @@
 			{/if}
 			<!-- Readable before the city loads, and the whole picture without WebGL. -->
 			<div class="lots" aria-hidden="true">
-				{#each counts as n, i}<i class="l{level(n)}" class:busiest={i === busiest}></i>{/each}
+				{#each shown.flat() as n, i}<i class="l{level(n)}" class:busiest={offset + i === busiest}></i>{/each}
 			</div>
 		</div>
+		{#if narrow && pages > 1}
+			<div class="quarters">
+				<button class="btn" onclick={() => turn(-1)} disabled={current === 0} aria-label="Earlier quarter">←</button>
+				<span class="mono" aria-live="polite">{quarter}</span>
+				<button class="btn" onclick={() => turn(1)} disabled={current === pages - 1} aria-label="Later quarter">→</button>
+			</div>
+		{/if}
 		{#if webgl}
 			<div class="controls">
 				{#if !still}<button class="btn" onclick={() => (run++, (selected = -1), (pinned = false))}>rebuild city</button>{/if}
-				{#if pinned}<button class="btn" onclick={() => (pinned = false)}>back to the whole year</button>{/if}
+				{#if pinned}<button class="btn" onclick={() => (pinned = false)}>{narrow ? 'back to the quarter' : 'back to the whole year'}</button>{/if}
 				<button class="btn" onclick={toggleFigureStyle}>{comic ? 'simple pencil style' : 'comic style'}</button>
 			</div>
 		{/if}
@@ -180,7 +223,7 @@
 				<span class="mono">{dayOf(selected)}</span>
 				<strong>{plural(counts[selected])}</strong>
 			{:else}
-				<span class="mono">hover to read a day, click to pick one, or use the arrow keys and Enter</span>
+				<span class="mono">{narrow ? 'tap a building to read its day' : 'hover to read a day, click to pick one, or use the arrow keys and Enter'}</span>
 			{/if}
 		</div>
 		<dl class="stats">
@@ -276,6 +319,17 @@
 	.city:focus-visible {
 		outline: 2px solid var(--accent);
 		outline-offset: 4px;
+	}
+	.quarters {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-top: 12px;
+	}
+	.quarters button:disabled {
+		opacity: 0.35;
+		cursor: default;
 	}
 	.controls {
 		display: flex;

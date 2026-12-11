@@ -56,11 +56,14 @@
 					<span class="hand">fig. how it works</span>
 					{#if !entry.confirmed}<span class="mono">draft sketch</span>{/if}
 				</figcaption>
-				<div class="scroll">
-					{#key entry.slug}
+				{#key entry.slug}
+					<div class="plan wide">
 						<Sketch nodes={entry.nodes} edges={entry.edges} draw={seen} />
-					{/key}
-				</div>
+					</div>
+					<div class="plan tall">
+						<Sketch nodes={entry.nodes} edges={entry.edges} draw={seen} tall />
+					</div>
+				{/key}
 			</figure>
 
 			<div class="titleblock">
@@ -131,15 +134,13 @@
 		gap: 8px;
 	}
 	/* A fixed height, so the title block does not move between sheets. */
-	.scroll {
+	.plan {
 		display: flex;
 		align-items: center;
 		height: 170px;
-		overflow-x: auto;
 	}
-	.scroll :global(svg) {
-		flex: none;
-		max-height: 100%;
+	.tall {
+		display: none;
 	}
 	.notes {
 		display: grid;
@@ -202,9 +203,16 @@
 		.off {
 			display: none;
 		}
-		/* Phones swipe along the sketch instead of shrinking it. */
-		.scroll :global(svg) {
-			width: 560px;
+		/* Phones read the sketch top to bottom, so nothing is cut off or shrunk. */
+		.wide {
+			display: none;
+		}
+		.tall {
+			display: flex;
+			height: 240px;
+		}
+		figure {
+			padding-inline: 10px;
 		}
 		.titleblock {
 			grid-template-columns: minmax(0, 1fr);
@@ -213,15 +221,12 @@
 			border-left: 0;
 			border-top: 1px solid var(--ink);
 		}
-		/* One swipeable row, so fourteen names do not fill the screen. */
+		/* A plain list, so no name is cut off at the edge. */
 		.index {
-			flex-wrap: nowrap;
-			overflow-x: auto;
-			padding-block: 6px;
-			padding-inline: 6px;
+			flex-direction: column;
 		}
 		.index button {
-			flex: none;
+			text-align: left;
 		}
 	}
 </style>

@@ -203,8 +203,9 @@
 	const scale = new Vector3();
 	const colours = { ink: new Color(), accent: new Color() };
 
+	// The plot's edge is part of the picture, so it has to fit too.
 	const corners = [-1, 1].flatMap((x) =>
-		[0, 1].flatMap((y) => [-1, 1].map((z) => new Vector3((x * spanX) / 2, y * (4 + TALL), (z * spanZ) / 2))),
+		[0, 1].flatMap((y) => [-1, 1].map((z) => new Vector3(x * (spanX / 2 + margin), y * (4 + TALL), z * (spanZ / 2 + margin)))),
 	);
 	const probe = new Vector3();
 
