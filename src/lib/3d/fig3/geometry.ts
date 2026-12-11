@@ -100,10 +100,10 @@ function phone(u: number, y: number, w: number, slides: Screen['slides'], empty?
 
 const shot = (file: string, name: string) => ({ src: `/images/figures/${file}.webp`, name });
 
-const back = browser(-48, 104, -45, 196, [shot('barbhq', 'BarbHQ SaaS'), shot('brainrot-studio', 'Brainrot Studio')]);
-const near = browser(14, 0, 15, 178, [shot('gym-planner', 'AI Gym Planner'), shot('gossip', 'Gossip')]);
-const travel = phone(143, 14, 36, [shot('wanderwise', 'WanderWise AI')]);
-const blank = phone(-130, 0, 36, [], 'BarbHQ mobile app — screenshot to be added');
+const back = browser(-48, 104, -45, 196, [shot('dispatcher', 'Dispatcher HOS & ELD'), shot('document-copilot', 'Document Copilot')]);
+const near = browser(14, 0, 15, 178, [shot('crux', 'Crux'), shot('vmsan-ui', 'vmsan UI')]);
+const travel = phone(143, 14, 36, [], 'mobile app — screenshot to be added');
+const blank = phone(-130, 0, 36, [], 'mobile app — screenshot to be added');
 
 const all = [back, near, travel, blank];
 
