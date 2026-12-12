@@ -30,8 +30,12 @@
 		calendar
 			? [
 					['contributions', calendar.total.toLocaleString('en-GB')],
-					['longest streak', `${calendar.longestStreak} days`],
-					['current streak', `${calendar.currentStreak} days`],
+					...(calendar.currentStreak === calendar.longestStreak
+						? [['streak', `${calendar.longestStreak} days, unbroken`]]
+						: [
+								['longest streak', `${calendar.longestStreak} days`],
+								['current streak', `${calendar.currentStreak} days`],
+							]),
 					['busiest day', `${peak} commits`],
 				]
 			: [],

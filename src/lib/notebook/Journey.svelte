@@ -7,12 +7,11 @@
 	import Figure4, { figure as ai } from './Figure4.svelte';
 	import Figure5, { figure as mlops } from './Figure5.svelte';
 	import Figure6, { figure as devops } from './Figure6.svelte';
-	import Figure7, { figure as whole } from './Figure7.svelte';
 	import Heading from './Heading.svelte';
 	import { loadScrollTrigger } from './scroll';
 	import Wire from './Wire.svelte';
 
-	const figures = [systems, fullStack, webMobile, ai, mlops, devops, whole];
+	const figures = [systems, fullStack, webMobile, ai, mlops, devops];
 	/** Screens that can hold a whole figure under the header, for people who allow motion. */
 	const ROOM = '(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)';
 	/** How long the scroll must rest on a figure before it is drawn, so passing ones are skipped. */
@@ -129,7 +128,7 @@
 <svelte:window onscroll={read} onresize={read} />
 
 <section id="journey" class="wrap section">
-	<Heading id="journey" note="seven figures, sketched then compiled" />
+	<Heading id="journey" note="six figures, sketched then compiled" />
 	{#if pinned}
 		<div class="track" style="--count:{figures.length}" bind:this={track}>
 			{#each figures as { number }, i}
@@ -148,7 +147,7 @@
 				</Figure>
 			</div>
 		</div>
-		<!-- Only one figure is on the page at a time, so all seven are also listed for screen readers. -->
+		<!-- Only one figure is on the page at a time, so all six are also listed for screen readers. -->
 		<ol class="sr-only">
 			{#each figures as { name, caption }}
 				<li>{name}: {caption}</li>
@@ -161,7 +160,6 @@
 		<Figure4 />
 		<Figure5 />
 		<Figure6 />
-		<Figure7 />
 	{/if}
 </section>
 
@@ -169,7 +167,7 @@
 	.track {
 		--header: 59px;
 		/* The scroll each figure gets. */
-		--step: 90svh;
+		--step: 45svh;
 		position: relative;
 		height: calc(var(--count) * var(--step) + 100svh - var(--header));
 	}

@@ -7,8 +7,6 @@
 		new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 	const stats = $derived([
 		['repos', github.data.repos],
-		['stars', github.data.stars],
-		['followers', github.data.followers],
 	]);
 
 	// The prerendered page shows dates; "how long ago" is only right when counted in the browser.
@@ -64,7 +62,7 @@
 				<li>
 					<a href={repo.url} target="_blank" rel="noreferrer">{repo.name}</a>
 					<span class="age">(<time datetime={repo.pushedAt}>{when(repo.pushedAt)}</time>)</span>
-					<p>{repo.description ?? 'no description yet'}</p>
+					{#if repo.description}<p>{repo.description}</p>{/if}
 					{#if repo.language}
 						<p class="meta">{repo.language}{repo.stars ? ` · ★ ${repo.stars}` : ''}</p>
 					{/if}
