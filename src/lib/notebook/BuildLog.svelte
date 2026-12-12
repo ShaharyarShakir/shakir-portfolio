@@ -12,7 +12,6 @@
 				<span class="stamp">{item.stamp}</span>
 				<h3>{item.title}</h3>
 				<p class="muted">{item.body}</p>
-				<p class="mt-2">{#each item.tags as tag}<span class="tag">{tag}</span>{/each}</p>
 			</li>
 		{/each}
 	</ol>

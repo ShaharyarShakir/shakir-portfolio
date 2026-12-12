@@ -10,7 +10,6 @@
 		<span class="mono">ENTRY {entryNo('cover')} · SKETCH IT. BUILD IT. SHIP IT.</span>
 		<CoverName name={about.name} initials={about.initials} />
 		<p class="title mono">{about.title}</p>
-		<p class="lead">{about.tagline}</p>
 		<p class="available"><span class="dot"></span> Open to {about.availability.toLowerCase()}</p>
 		<p class="hand">scroll to turn the page ↓</p>
 	</div>
@@ -24,12 +23,6 @@
 		align-items: center;
 		gap: 32px;
 		padding-block: 36px 8px;
-	}
-	.lead {
-		font-size: clamp(17px, 1.6vw, 21px);
-		color: var(--graphite);
-		margin: 14px 0;
-		max-width: 520px;
 	}
 	.available {
 		margin-bottom: 20px;

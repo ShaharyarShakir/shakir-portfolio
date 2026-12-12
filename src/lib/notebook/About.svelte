@@ -6,8 +6,9 @@
 	import Polaroid from './Polaroid.svelte';
 
 	// Splitting on a captured group puts the phrases at the odd positions.
-	// The heading says who I am and the sticky note holds the facts, so the paragraph starts at "I'm an engineer".
-	const lead = about.bio.replace(/^[^.]+\. /, '');
+	// The heading says who I am, the cover says what I do and the sticky note holds the facts,
+	// so only the last sentence is left.
+	const lead = about.bio.replace(/^.*\. (?=I care)/, '');
 	const bio = lead.split(new RegExp(`(${about.underline.join('|')})`));
 
 	// Underlined in the prerendered page; erased only if they can be drawn again.
@@ -33,7 +34,6 @@
 	const notes = [
 		['studying', `BS CS, ${about.university}, ${about.graduationYear}`],
 		['building', profileData.currently.find((c) => c.key === 'Building')!.val],
-		['open to', about.availability],
 		['based in', about.location],
 	];
 </script>
