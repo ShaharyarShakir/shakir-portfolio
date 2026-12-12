@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { about, principles } from '$lib/data/about';
+	import { about } from '$lib/data/about';
 	import { profileData } from '$lib/data/profile';
 	import { onMount } from 'svelte';
 	import Heading from './Heading.svelte';
 	import Polaroid from './Polaroid.svelte';
 
 	// Splitting on a captured group puts the phrases at the odd positions.
-	// The heading already says who I am, so the paragraph starts at "a CS student".
-	const lead = about.bio.replace(/^I'm [^—]+— a /, 'A ');
+	// The heading says who I am and the sticky note holds the facts, so the paragraph starts at "I'm an engineer".
+	const lead = about.bio.replace(/^[^.]+\. /, '');
 	const bio = lead.split(new RegExp(`(${about.underline.join('|')})`));
 
 	// Underlined in the prerendered page; erased only if they can be drawn again.
@@ -29,14 +29,12 @@
 		return () => observer.disconnect();
 	});
 
-	const spec = [
-		['name', about.name],
+	/** Each fact once. */
+	const notes = [
+		['studying', `BS CS, ${about.university}, ${about.graduationYear}`],
+		['building', profileData.currently.find((c) => c.key === 'Building')!.val],
+		['open to', about.availability],
 		['based in', about.location],
-		['studying', 'BS Computer Science'],
-		['graduating', String(about.graduationYear)],
-		['university', about.university],
-		['coding since', '2023'],
-		['availability', about.availability],
 	];
 </script>
 
@@ -50,29 +48,11 @@
 			</p>
 			<aside class="sticky">
 				<div class="mono">CURRENTLY</div>
-				{#each profileData.currently as item}
-					<div class="line">{item.key.toLowerCase()}: {item.val}</div>
+				{#each notes as [key, value]}
+					<div class="line">{key}: {value}</div>
 				{/each}
 			</aside>
 		</div>
-	</div>
-	<div class="spec">
-		<div class="mono">SPEC SHEET</div>
-		{#each spec as [key, value]}
-			<div class="row">
-				<span>{key}</span>
-				{#if value}<span>{value}</span>{:else}<span><span class="pending">to be added</span></span>{/if}
-			</div>
-		{/each}
-	</div>
-	<div class="grid-cards">
-		{#each principles as p, i}
-			<div class="card">
-				<span class="mono">0{i + 1}</span>
-				<h3>{p.title}</h3>
-				<p class="muted">{p.body}</p>
-			</div>
-		{/each}
 	</div>
 </section>
 
@@ -112,21 +92,6 @@
 		font-family: var(--hand);
 		font-size: 28px;
 		line-height: 1.25;
-	}
-	.spec {
-		max-width: 640px;
-		margin-top: 48px;
-	}
-	.row {
-		display: grid;
-		grid-template-columns: 140px 1fr;
-		border-bottom: 1px solid var(--grid);
-		font-family: var(--mono);
-		font-size: 14px;
-		line-height: 2.4;
-	}
-	.row span:first-child {
-		color: var(--graphite);
 	}
 	@media (max-width: 760px) {
 		.layout {
