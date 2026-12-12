@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { about } from '$lib/data/about';
+	import { buildLog } from '$lib/data/buildlog';
 	import { profileData } from '$lib/data/profile';
 	import { onMount } from 'svelte';
 	import Heading from './Heading.svelte';
@@ -34,6 +35,8 @@
 	const notes = [
 		['studying', `BS CS, ${about.university}, ${about.graduationYear}`],
 		['building', profileData.currently.find((c) => c.key === 'Building')!.val],
+		['shipping', 'the 200 projects repo'],
+		['coding since', buildLog.find((entry) => entry.stamp === 'INIT')!.date],
 		['based in', about.location],
 	];
 </script>
@@ -81,7 +84,7 @@
 		background: var(--sticky);
 		color: var(--sticky-ink);
 		max-width: 440px;
-		padding: 20px 24px;
+		padding: 24px 28px;
 		margin-top: 32px;
 		transform: rotate(2deg);
 	}
@@ -90,8 +93,8 @@
 	}
 	.line {
 		font-family: var(--hand);
-		font-size: 28px;
-		line-height: 1.25;
+		font-size: clamp(26px, 2.4vw, 32px);
+		line-height: 1.35;
 	}
 	@media (max-width: 760px) {
 		.layout {
