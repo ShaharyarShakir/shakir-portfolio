@@ -35,7 +35,7 @@
 	const notes = [
 		['studying', `BS CS, ${about.university}, ${about.graduationYear}`],
 		['building', profileData.currently.find((c) => c.key === 'Building')!.val],
-		['shipping', 'the 200 projects repo'],
+		['open to', about.availability],
 		['coding since', buildLog.find((entry) => entry.stamp === 'INIT')!.date],
 		['based in', about.location],
 	];
