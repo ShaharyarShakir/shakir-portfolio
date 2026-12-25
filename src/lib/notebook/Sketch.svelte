@@ -32,7 +32,7 @@
 			: { x1: from.x + from.w, y1: from.y, x2: to.x, y2: to.y };
 </script>
 
-<svg class:draw class:tall viewBox="-2 {tall ? -2 : 0} {layout.width + 4} {layout.height + (tall ? 4 : 0)}" role="img" aria-label="Draft architecture: {edges.map(([a, b]) => `${a} to ${b}`).join(', ')}">
+<svg class:draw class:tall viewBox="-2 {tall ? -2 : 0} {layout.width + 4} {layout.height + (tall ? 4 : 0)}" role="img" aria-label="Architecture: {edges.map(([a, b]) => `${a} to ${b}`).join(', ')}">
 	{#each edges as [from, to]}
 		{@const end = link(layout.box[from], layout.box[to])}
 		{@const line = `M${end.x1} ${end.y1} L${end.x2} ${end.y2}`}

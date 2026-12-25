@@ -6,6 +6,11 @@
 
 	let { data } = $props();
 	const p = $derived(data.project);
+	const parts = $derived([
+		{ heading: 'The problem', text: p.caseStudy?.problem },
+		{ heading: 'How I built it', text: p.caseStudy?.build },
+		{ heading: 'What I learned', text: p.caseStudy?.learned },
+	]);
 </script>
 
 <SEO title={p.title} description={p.description} canonicalUrl="{SITE_URL}/projects/{p.slug}" />
@@ -23,10 +28,17 @@
 	<img class="shot" src={p.image} alt={p.imageAlt} />
 	<h3 class="mt-10">Architecture</h3>
 	{#if !p.confirmed}<p class="mono">draft drawn from the project description, not yet confirmed</p>{/if}
-	<div class="card mt-3"><Sketch nodes={p.nodes} edges={p.edges} /></div>
-	{#each ['The problem', 'How I built it', 'What I learned'] as heading}
+	<div class="card mt-3">
+		<div class="hidden sm:block"><Sketch nodes={p.nodes} edges={p.edges} /></div>
+		<div class="sm:hidden"><Sketch nodes={p.nodes} edges={p.edges} tall /></div>
+	</div>
+	{#each parts as { heading, text }}
 		<h3 class="mt-8">{heading}</h3>
-		<p class="mt-2"><span class="pending">to be written</span></p>
+		{#each text ?? [] as paragraph}
+			<p class="mt-3 max-w-2xl">{paragraph}</p>
+		{:else}
+			<p class="mt-2"><span class="pending">to be written</span></p>
+		{/each}
 	{/each}
 	<p class="mt-10"><a class="btn primary" href="/projects/{data.next.slug}">next: {data.next.title} →</a></p>
 </article>
