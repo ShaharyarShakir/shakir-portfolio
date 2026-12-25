@@ -3,6 +3,13 @@ export type Tech = {
   label: string;
 };
 
+/** One string per paragraph. A part left out shows as "to be written". */
+export type CaseStudy = {
+  problem?: string[];
+  build?: string[];
+  learned?: string[];
+};
+
 export type Project = {
   image: string;
   imageAlt: string;
@@ -11,6 +18,7 @@ export type Project = {
   techs: Tech[];
   href?: string;
   github?: string;
+  caseStudy?: CaseStudy;
 };
 
 export interface TimelineEntry {

@@ -1,8 +1,8 @@
 import type { ProjectSketch } from '$lib/types/notebook';
 
 /**
- * Architecture sketches drafted from each project card, not from its source code.
- * Every entry is a guess until `confirmed` is true.
+ * Architecture sketches. Until `confirmed` is true, an entry is a guess
+ * drafted from the project card, not from the source code.
  */
 export const projectSketches: ProjectSketch[] = [
   {
@@ -10,9 +10,9 @@ export const projectSketches: ProjectSketch[] = [
     title: 'Crux',
     layer: 'systems',
     also: [],
-    nodes: ['crux.toml', 'Resolver', 'Registry', 'Lockfile', 'CMake / Meson'],
-    edges: [['crux.toml', 'Resolver'], ['Registry', 'Resolver'], ['Resolver', 'Lockfile'], ['Lockfile', 'CMake / Meson']],
-    confirmed: false,
+    nodes: ['crux.toml', 'Registry', 'Resolver', 'Lockfile', 'Fetch + verify', 'CMake / Meson'],
+    edges: [['crux.toml', 'Resolver'], ['Registry', 'Resolver'], ['Resolver', 'Lockfile'], ['Lockfile', 'Fetch + verify'], ['Fetch + verify', 'CMake / Meson']],
+    confirmed: true,
   },
   {
     slug: 'os-ml',

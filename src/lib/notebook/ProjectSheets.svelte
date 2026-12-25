@@ -209,7 +209,8 @@
 		}
 		.tall {
 			display: flex;
-			height: 240px;
+			/* Room for five steps, the longest sketch. */
+			height: clamp(260px, 74vw, 320px);
 		}
 		figure {
 			padding-inline: 10px;
