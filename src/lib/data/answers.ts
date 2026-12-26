@@ -11,11 +11,16 @@ export const topicAnswers: { match: RegExp; answer: string }[] = [
 		answer:
 			'My package manager for C and C++. The point is that the same project builds the same way every time, with versions you can trust and a lockfile that records them. I wrote it in Rust.',
 	},
+	{
+		match: /\bvmgen\b|virtual machines?/,
+		answer:
+			'My tool for giving each project its own small virtual machine. One command reads the project, shows a plan and has the machine ready in seconds. The code stays in its folder and everything else runs inside, away from my own files.',
+	},
 	{ match: /\b(resume|résumé|cv)\b/, answer: `Here it is: ${SITE_URL}${about.resume}` },
 	{
 		match: /\b(devops|ci ?\/? ?cd|pipelines?|deploy\w*|infra\w*|kubernetes|docker|cloud|github actions)\b/,
 		answer:
-			'I like getting a change from a commit to a running service without hand-holding it. On VProfile, every build has to pass tests and a quality gate before it’s packaged and deployed to Kubernetes on AWS.',
+			'I like getting a change from a commit to a running service without hand-holding it. The same goes for my own machine: vmgen gives each project its own small virtual machine, so setting one up is a single command and one project can’t touch another’s files.',
 	},
 	{
 		match: /\b(contact|e-?mail|reach|github|linkedin|in touch|message you)\b/,
@@ -24,7 +29,7 @@ export const topicAnswers: { match: RegExp; answer: string }[] = [
 	{
 		match: /\b(best|favou?rite|recommend\w*)\b|\bprojects?\b.*\bfirst\b|look at first|which project/,
 		answer:
-			'Depends what you care about. For systems work, Crux. For delivery and infrastructure, VProfile. For AI, Document Copilot.',
+			'Depends what you care about. For systems work, Crux. For infrastructure, vmgen. For AI, Document Copilot.',
 	},
 ];
 
@@ -49,7 +54,7 @@ export const generalAnswers: typeof topicAnswers = [
 	{
 		match: /\b(built|build\w*|made|projects?|portfolio)\b/,
 		answer:
-			'Things that take a messy job and make it manageable: managing C and C++ dependencies, running containers, asking a database questions in plain English, chatting with your own documents. Type “projects” to open them.',
+			'Things that take a messy job and make it manageable: managing C and C++ dependencies, giving each project its own machine, getting answers with sources out of long company filings. Type “projects” to open them.',
 	},
 	{
 		match: /\b(you do|work(ing)? on|your work|skills?|engineer\w*)\b/,

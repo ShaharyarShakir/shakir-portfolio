@@ -10,7 +10,9 @@ reference before building a section. Placeholder data in the references is fake.
 - Contact details and the site URL live only in `src/lib/data/contact.ts`. Import them; never retype a value.
 - Real content only, from `src/lib/data/`. Never invent achievements, numbers, dates or experience; ask.
 - Rewriting existing text in the notebook voice needs approval first.
-- For now every section is shown, with missing content marked "to be added" (Shaharyar, 2026-11-29).
+- Don't show empty slots or "to be added" on the live site; leave the part out until it has content (2026-12-26).
+- Case studies are written from each project's source, never from memory; Shaharyar reviews them in the pull request (2026-12-26).
+- The resume is separate from the hobby projects here; don't suggest adding them to it (2026-12-26).
 - The commit city updates itself from `/api/github` (cached 10 minutes); `github.json` is the fallback (2026-12-11).
 - Projects: only the ones in `projects.ts`. A tiny kernel is in progress; Shaharyar will add it later.
 - Current phase: the rough site is live; features are added one at a time.
