@@ -1,8 +1,8 @@
 import type { ProjectSketch } from '$lib/types/notebook';
 
 /**
- * Architecture sketches. Until `confirmed` is true, an entry is a guess
- * drafted from the project card, not from the source code.
+ * Architecture sketches, checked against each project's source on 2026-12-26.
+ * Set `confirmed: false` for one drafted from the project card alone.
  */
 export const projectSketches: ProjectSketch[] = [
   {
@@ -15,13 +15,22 @@ export const projectSketches: ProjectSketch[] = [
     confirmed: true,
   },
   {
+    slug: 'vmgen',
+    title: 'vmgen',
+    layer: 'devops',
+    also: ['systems'],
+    nodes: ['Project folder', 'vmgen up', 'Shared tools', 'Virtual machine', 'localhost'],
+    edges: [['Project folder', 'vmgen up'], ['vmgen up', 'Virtual machine'], ['Shared tools', 'vmgen up'], ['Virtual machine', 'localhost']],
+    confirmed: true,
+  },
+  {
     slug: 'os-ml',
     title: 'OS overhead in ML inference',
     layer: 'systems',
     also: ['ai'],
     nodes: ['PyTorch model', 'C engine', 'Native Linux', 'Linux VM', 'Bare metal'],
     edges: [['PyTorch model', 'C engine'], ['C engine', 'Native Linux'], ['C engine', 'Linux VM'], ['C engine', 'Bare metal']],
-    confirmed: false,
+    confirmed: true,
   },
   {
     slug: 'vmsan-ui',
@@ -30,24 +39,24 @@ export const projectSketches: ProjectSketch[] = [
     also: ['full-stack', 'web', 'devops'],
     nodes: ['Browser', 'Next.js server', 'Manager (root)', 'Firecracker'],
     edges: [['Browser', 'Next.js server'], ['Next.js server', 'Manager (root)'], ['Manager (root)', 'Firecracker']],
-    confirmed: false,
+    confirmed: true,
   },
   {
     slug: 'document-copilot',
     title: 'Document Copilot',
     layer: 'ai',
     also: ['full-stack'],
-    nodes: ['React UI', 'FastAPI', 'pgvector', 'OpenAI', 'Supabase'],
-    edges: [['React UI', 'FastAPI'], ['FastAPI', 'pgvector'], ['FastAPI', 'OpenAI'], ['FastAPI', 'Supabase']],
-    confirmed: false,
+    nodes: ['React UI', 'FastAPI', 'Hybrid search', 'Gemini agent', 'Citation check'],
+    edges: [['React UI', 'FastAPI'], ['FastAPI', 'Gemini agent'], ['Hybrid search', 'Gemini agent'], ['Gemini agent', 'Citation check']],
+    confirmed: true,
   },
   {
     slug: 'dispatcher',
     title: 'Dispatcher HOS & ELD',
     layer: 'full-stack',
     also: ['web'],
-    nodes: ['React UI', 'Django API', 'Mapbox', 'ELD log generator'],
-    edges: [['React UI', 'Django API'], ['React UI', 'Mapbox'], ['Django API', 'ELD log generator']],
-    confirmed: false,
+    nodes: ['React UI', 'Django API', 'Route lookup', 'Hours planner', 'Daily logs'],
+    edges: [['React UI', 'Django API'], ['Django API', 'Route lookup'], ['Route lookup', 'Hours planner'], ['Hours planner', 'Daily logs']],
+    confirmed: true,
   },
 ];

@@ -12,7 +12,7 @@ export const profileData: ProfileData = {
     {
       year: '2026 — now',
       title: 'building in public',
-      body: 'actively engineering from bare metal to the browser. shipping the 200 projects repo, applying to remote roles, and sharpening skills daily.',
+      body: 'actively engineering from bare metal to the browser. applying to remote roles, and sharpening skills daily.',
       tags: ['engineering'],
     },
     {
@@ -42,7 +42,7 @@ export const profileData: ProfileData = {
   ],
   currently: [
     { key: 'Studying', val: 'BS CS — 2028' },
-    { key: 'Building', val: 'SaaS product' },
+    { key: 'Building', val: 'vmgen and Crux' },
     { key: 'Targeting', val: 'Remote roles & Internships' },
     { key: 'Location', val: 'Pakistan 🇵🇰' },
   ],

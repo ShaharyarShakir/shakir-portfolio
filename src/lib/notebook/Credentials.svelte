@@ -1,26 +1,20 @@
 <script lang="ts">
 	import { about } from '$lib/data/about';
 	import { credentials } from '$lib/data/credentials';
-	import type { Credential } from '$lib/types/notebook';
 	import Heading from './Heading.svelte';
 
-	// A kind with nothing in it keeps an empty slot. An empty slot claims no achievement.
-	const slots: { kind: Credential['kind']; data?: Credential }[] = (['certification', 'win', 'talk'] as const).flatMap((kind) => {
-		const found = credentials.filter((c) => c.kind === kind);
-		return found.length ? found.map((data) => ({ kind, data })) : [{ kind }];
-	});
 	let selected = $state(0);
-	const current = $derived(slots[selected]);
+	const current = $derived(credentials[selected]);
 </script>
 
 <section id="credentials" class="wrap section">
-	<Heading id="credentials" note="hackathons, certs and small wins" />
+	<Heading id="credentials" note="certificates you can verify" />
 	<div class="layout">
 		<div class="stamps">
-			{#each slots as slot, i}
-				<button class="seal" class:cert={slot.kind === 'certification'} class:empty={!slot.data} aria-pressed={selected === i} onclick={() => (selected = i)}>
-					<span>{slot.kind}</span>
-					<b>{slot.data?.title ?? 'to be added'}</b>
+			{#each credentials as credential, i}
+				<button class="seal" class:cert={credential.kind === 'certification'} aria-pressed={selected === i} onclick={() => (selected = i)}>
+					<span>{credential.kind}</span>
+					<b>{credential.title}</b>
 				</button>
 			{/each}
 		</div>
@@ -29,12 +23,12 @@
 			<p class="muted">awarded to</p>
 			<h3>{about.name}</h3>
 			<dl>
-				<dt>title</dt><dd>{current.data?.title ?? '—'}</dd>
-				<dt>issuer</dt><dd>{current.data?.issuer ?? '—'}</dd>
-				<dt>date</dt><dd>{current.data?.date ?? '—'}</dd>
-				<dt>what I learned</dt><dd>{#if current.data && !current.data.learned}<span class="pending">to be added</span>{:else}{current.data?.learned ?? '—'}{/if}</dd>
+				<dt>title</dt><dd>{current.title}</dd>
+				<dt>issuer</dt><dd>{current.issuer}</dd>
+				<dt>date</dt><dd>{current.date}</dd>
+				{#if current.learned}<dt>what I learned</dt><dd>{current.learned}</dd>{/if}
 				<dt>verify</dt>
-				<dd>{#if current.data?.link}<a href={current.data.link} target="_blank" rel="noopener">verify credential ↗</a>{:else}—{/if}</dd>
+				<dd><a href={current.link} target="_blank" rel="noopener">verify credential ↗</a></dd>
 			</dl>
 		</div>
 	</div>
@@ -75,9 +69,6 @@
 		color: var(--blue);
 		border-color: var(--blue);
 		transform: rotate(5deg);
-	}
-	.seal.empty {
-		border-style: dashed;
 	}
 	.seal[aria-pressed='true'] {
 		background: var(--card);
