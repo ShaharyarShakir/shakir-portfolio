@@ -38,10 +38,22 @@
 		<dt>EDU</dt>
 		<dd>BS Computer Science · graduating {about.graduationYear} · {#if about.university}{about.university}{:else}<span class="pending">university to be added</span>{/if}</dd>
 		<dt>LINKS</dt>
-		<dd>
-			<div><a data-print={contact.email} href="mailto:{contact.email}">{contact.email}</a></div>
-			<div><a data-print={contact.github.replace('https://', '')} href={contact.github}>{contact.github.replace('https://', '')}</a></div>
-			<div><a data-print={contact.linkedin.replace('https://', '')} href={contact.linkedin}>{contact.linkedin.replace('https://', '')}</a></div>
+		<dd class="links">
+			<div>
+				<a data-print={contact.email} href="mailto:{contact.email}" aria-label="Email" title="Email">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 7 8.5-7" /></svg>
+				</a>
+			</div>
+			<div>
+				<a data-print={contact.github.replace('https://', '')} href={contact.github} aria-label="GitHub" title="GitHub">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg>
+				</a>
+			</div>
+			<div>
+				<a data-print={contact.linkedin.replace('https://', '')} href={contact.linkedin} aria-label="LinkedIn" title="LinkedIn">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" /></svg>
+				</a>
+			</div>
 		</dd>
 	</dl>
 	<div class="actions no-print">
@@ -129,6 +141,38 @@
 		font-size: 12px;
 		color: var(--graphite);
 	}
+	dd a {
+		color: var(--accent);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	.links a {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border: 1px solid var(--graphite);
+		border-radius: 6px;
+		text-decoration: none;
+	}
+	.links a:hover {
+		background: var(--card);
+		border-color: var(--accent);
+	}
+	.links svg {
+		width: 22px;
+		height: 22px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
@@ -193,6 +237,21 @@
 		}
 	}
 	@media print {
+		.links {
+			display: block;
+		}
+		.links a {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			width: auto;
+			height: auto;
+			border: none;
+		}
+		.links svg {
+			width: 16px;
+			height: 16px;
+		}
 		a[data-print]::after {
 			content: ' — ' attr(data-print);
 			font-family: var(--mono);
